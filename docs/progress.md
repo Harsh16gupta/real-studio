@@ -1,0 +1,21 @@
+# Development progress
+
+Append one entry per tested increment. Keep the latest state in [status](status.md) and dependencies in the [tracker](../specs/README.md). Keep private production notes in the workspace. Use the [history of this log](https://github.com/Harsh16gupta/real-studio/commits/main/docs/progress.md) to find the commits that added each entry.
+
+## Baseline through 2026-12-14
+
+- **000 · Verified.** [Planning CLI and production sheets](https://github.com/Harsh16gupta/real-studio/commit/104d01e) and [Fedora setup](https://github.com/Harsh16gupta/real-studio/commit/7f29fe8) passed 12 tests and a clean setup check.
+- **006 · Partial.** [Pinterest tools](https://github.com/Harsh16gupta/real-studio/commit/6ff1149) passed offline and simulated API checks. An authorized board test remains open.
+- **020 · Pilot.** Muse Spark 1.3 Contributor reviewed a synthetic brief. The request used low effort. This was a review only. Actual usage and a coding benchmark remain unverified.
+- **Planning.** [24 tracked specs and sprint handoff](https://github.com/Harsh16gupta/real-studio/commit/7c8ccc0) passed the 29-test suite.
+
+## 2026-12-14 · Astra handoff and helper effort
+
+- Updated the [sprint prompt](../prompts/continue.md) and persistent instructions. Future Muse delegations default to high effort and can use extra-high for difficult work. No model was invoked to test those settings.
+- Verification — `make check` passed lint, formatting and 29 tests, including documentation links and tracker dependencies.
+- Open — live Pinterest access, helper allowance and a full helper coding evaluation. None blocks local media preflight.
+- Next — [001 · Media preflight](../specs/001-preflight.md). Check actual tool capabilities with temporary inputs.
+
+## Entry format
+
+Use a dated heading with the spec ID and outcome. Record what changed, which checks ran and their results, any helper contribution and requested versus confirmed effort, remaining manual or live checks, blockers and the next action. Record usage only when observable. Link earlier evidence where helpful.

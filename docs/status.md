@@ -2,6 +2,8 @@
 
 **Foundation delivered.** A local Python CLI creates private song and reel sheets. The sheets, style defaults, Codex skills and review prompts support assisted editing. Tests cover repeat runs, multiple reels, path safety and parallel creation. Run `make check` from the checkout.
 
+See the [development log](progress.md) for completed increments, evidence and open checks. The [Astra prompt](../prompts/continue.md) now requests high or extra-high effort for eligible Muse helper tasks.
+
 **Next** — [001 · Media preflight](../specs/001-preflight.md). Use the [spec index](../specs/README.md) for dependencies. Complete one slice at a time.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.

@@ -1,6 +1,6 @@
 # Real Studio
 
-**[Track every specification](specs/README.md) · [Copy the next-session prompt](prompts/continue.md) · [Check current status](docs/status.md)**
+**[Track every specification](specs/README.md) · [Copy the Astra prompt](prompts/continue.md) · [Development log](docs/progress.md) · [Check current status](docs/status.md)**
 
 Plan music reels on a private Fedora machine. Keep the song, artist footage and edit decisions there. This public repository holds the tooling, creative workflow and a previously released collection.
 
