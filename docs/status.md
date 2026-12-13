@@ -6,7 +6,7 @@
 
 ## Latest checks
 
-On Fedora, 89 tests passed both with optional speech installed and in a clean environment without it. Headless Chrome passed the local owner journey at desktop and phone widths. A private 18.3 s illustrated study produced a 549-frame music master and silent remux with identical video hashes. The ZIP was extracted and verified. No physical device or normal-speed human listening test has been recorded.
+The 91-test suite passed on Fedora with the usual fonts and with Fontconfig restricted to Noto Serif. Apple Silicon preflight passed at 1080 × 1920. The revised suite still needs a native Mac rerun. Headless Chrome passed the local owner journey at desktop and phone widths. A private 18.3 s illustrated study produced a 549-frame music master and silent remux with identical video hashes. The ZIP was extracted and verified. No physical device or normal-speed human listening test has been recorded.
 
 The engine uses local tools. Optional speech suggestions need correction. Live Pinterest and stock tests need authorized credentials. No paid helper fallback, public server, social integration or publishing job is enabled.
 

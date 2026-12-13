@@ -183,3 +183,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - 012 · [Support approved foreground mattes and tagged SDR conversion](https://github.com/Harsh16gupta/real-studio/commit/335700fdfe8dd41e8318ad4b67b580891b6be302)
 - 010 · [Offer opt-in offline CPU word timing without overwriting lyrics](https://github.com/Harsh16gupta/real-studio/commit/2b9a5354dde7ded18c47796f604ac1810a4909c7)
 - 018 · [Exercise real loopback journeys and detect capable PATH tools](https://github.com/Harsh16gupta/real-studio/commit/234d0aed68cc0ff7eb9a021a94557c428a58d6ba)
+
+## 2026-12-14 · 014 · Portable font and cache checks
+
+- Reproduced the Mac report on Fedora by exposing only Noto Serif through Fontconfig. The old lossless track test failed on its second revision because it also required Noto Sans.
+- Changed the render test to vary type size and verify different preview hashes while reusing the picture and audio analysis. Added separate tests for a simulated font file update and refusal of a missing family. Documented macOS prerequisites. Production font validation is unchanged.
+- Verification — `make check` passed lint, formatting and 91 tests with both normal and restricted font discovery. No helper used. The original Mac run passed preflight and 88 of 89 tests. Next — rerun the updated suite on macOS. The private 005 review remains open.

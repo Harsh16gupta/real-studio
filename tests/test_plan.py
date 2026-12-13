@@ -44,3 +44,9 @@ def test_permissions_and_missing_glyph(edit, clip):
     edit["shots"][0]["asset"] = intake(clip, "reference", "example")["id"]
     with pytest.raises(ValueError, match="approved"):
         resolve(Plan(**edit))
+
+
+def test_reject_font_substitution(edit):
+    edit["style"]["font"] = "Real Studio Absent Fixture Family"
+    with pytest.raises(ValueError, match="Missing font"):
+        resolve(Plan(**edit))

@@ -14,7 +14,15 @@ Plan music reels on a private Fedora machine. Keep the song, artist footage and 
 
 ## Start locally
 
-On Linux with uv and Make installed, run these from the checkout. Setup installs Python 3.12 and locked dependencies inside the checkout. The first setup needs internet access.
+The media tests use Noto Serif. Install other families as needed for your own edits. On macOS with Homebrew and Make, prepare the terminal with these commands. Repeat the PATH export in each new shell.
+
+```sh
+brew install uv ffmpeg-full fontconfig
+brew install --cask font-noto-serif
+export PATH="$(brew --prefix ffmpeg-full)/bin:$PATH"
+```
+
+With uv and Make installed, run these from the checkout. Setup installs Python 3.12 and locked dependencies inside the checkout. The first setup needs internet access.
 
 ```sh
 make setup
@@ -29,7 +37,8 @@ Media commands prefer explicit preflight paths, then repository-local `.tools/bi
 Both commands share one [song brief](src/real_studio/templates/song.md) and create separate [edit sheets](src/real_studio/templates/edit.md). Repeat a command to find existing files without changing them. Use short lowercase IDs. The default folder is `~/Videos/Real Studio/productions/song-01`. To change it, set `REAL_STUDIO_HOME` to an absolute private directory outside Git. Planning needs no media tools, provider keys or model connection.
 
 ## Find the right page
-n- [Media command guide](docs/cli.md)
+
+- [Media command guide](docs/cli.md)
 
 - [Production workflow](docs/workflow.md) and [requests to use in chat](prompts/production.md)
 - [Design system](docs/design-system.md) and [style defaults](configs/styles.toml)
