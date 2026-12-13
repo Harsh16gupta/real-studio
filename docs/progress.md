@@ -85,3 +85,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - Shot picture overrides support end anchors, exposure, annotated match cuts and directional wipes. `loop` joins the preview tail and head.
 - `make check` passed 71 tests. Inspected frames 9, 59, 60, 66, 71 and 72. A 12-frame wipe retained 120 total frames. Moving text to 69% cleared the crossing. Tested missing handles and HDR rejection. Local only.
 - Directional wipes use a straight edge. Foreground masks, face and skin review and calibrated color matching remain open. Next — 013 · Propose distinct treatments on fixed music and respect locks.
+
+## 2026-12-14 · 013 · Paired concepts
+
+- `treatments` ranks a sustained shot and a response cut from scene tags or manual IDs, sharing the opening deliberately. Both produce editable plans and decision records.
+- `make check` passed 73 tests. Compared two validated variants with a shared source offset and 120 frames, tested conflicting locks, missing selects, duplicate content and all five style mappings. Local only.
+- Ranking uses prior use and tags. Action continuity and artistic preference need director review. Next — 014 · Add durable resumable batch jobs.

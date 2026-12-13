@@ -13,6 +13,7 @@ from . import pinterest
 from .audio import moments
 from .catalog import intake
 from .cues import cues
+from .direction import treatments
 from .picture import loop
 from .plan import validate
 from .preflight import preflight
@@ -97,3 +98,4 @@ register(moments)
 register(cues)
 register(typeproof)
 register(loop)
+register(treatments)

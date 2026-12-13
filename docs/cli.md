@@ -62,3 +62,7 @@ Use `real-studio typeproof REVISION 700` inside an active line. Inspect both PNG
 ## Picture
 
 Add an outgoing shot's `"picture":{"end_x":0.7,"exposure":0.03,"transition":"wipeleft","handle":400,"note":"Follow the passing window edge"}`. A wipe extends the outgoing picture into the next shot. Check `picture.json` for cut fallback and transfer assumptions. Match cuts are director-aligned hard cuts. Exposure is an additive brightness correction before the grade. Use SDR and inspect faces manually. Run `real-studio loop REVISION RUN_ID` with the last directory name from a preview.
+
+## Concepts
+
+Choose an approved direction and music window in the song sheet, then validate the timed plan. `real-studio treatments REVISION "opening window" "train passing" 2100` searches scene tags and proposes a hold and a cut at 2100 ms. Pass `--technique` for the reference observation or `--hero` and `--reply` for manual source IDs starting at zero. The pair shares an opening intentionally. A fresh reply ranks above a hold, a reused reply below it. Review continuity before rendering. Style inherits unless explicitly replaced with `--style` and a configured name. Check installed fonts first.
