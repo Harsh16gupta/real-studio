@@ -252,3 +252,7 @@ Fedora ran four focused draft and choreography tests including a fractional cloc
 ## 2026-12-14 · 042 · Reviewed private archive
 
 Fedora passed three focused export and render tests. Rejected stale and incomplete sign-offs. Extracted two 1080 × 1920 fixture pairs at samples 7–66157, checked matching video hashes and silent stream absence. Inspected four covers, added a dark subtitle edge and checked the bright crossing again. Only synthetic review records, no helper. Next expand 035/036 and human review. Leave 043 held out. Fedora make check passed 108 tests.
+
+## 2026-12-14 · 036 · Foreground occlusion
+
+Four focused Fedora tests passed. Compared frames 5, 9 and 13 with a moving synthetic stripe and a low-confidence fallback. The stripe concealed successive letters while the fallback left the whole line readable. AAC matched. Rejected stale transforms, source and mask digests. No helper. Next improve subject tracking, phrase ranking on continuous mixes, reference interpretation and multi-shot direction. Keep 005, 016, 024 and 043 open. Fedora make check passed 109 tests.

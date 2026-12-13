@@ -16,6 +16,7 @@ from .director import direct
 from .hooks import audition, choose, song_map
 from .inspiration import research
 from .media import INPUT, digest, probe, run, tool
+from .occlusion import Track, picture_filter
 from .plan import Line, fingerprint, font_info, store_json
 from .preflight import SAMPLE
 from .render import stamp
@@ -164,6 +165,7 @@ def render_draft(
     )
     brief.save()
     scene.save()
+    picture, occlusion = picture_filter(shot, stream, graph, frames, final)
     output = folder / ("music.mp4" if final else "preview.mp4")
     run(
         tool("ffmpeg"),
@@ -173,12 +175,9 @@ def render_draft(
         *args,
         "-i",
         audio,
-        "-map",
-        f"0:{stream}",
+        *picture,
         "-map",
         "1:a:0",
-        "-vf",
-        f"fps=30,{graph},trim=end_frame={frames},ass=text.ass:shaping=complex,format=yuv420p",
         "-c:v",
         "libx264",
         "-threads",
@@ -221,6 +220,7 @@ def render_draft(
         brief=brief.revision,
         hook=hook.revision,
         source=shot,
+        occlusion=occlusion,
         frames=frames,
         turn_ms=turn,
         seed=seed,
@@ -249,6 +249,7 @@ def produce(
     query: str = "drifting horizon",
     inspiration: str | None = None,
     copy: str = "Stay|a little|longer.",
+    track: Path | None = None,
     cue_revision: str | None = None,
     quote: str | None = None,
     occurrence: int | None = None,
@@ -266,6 +267,17 @@ def produce(
         raise ValueError("Preview supports 1–60 seconds")
     briefs = direct(hook, project, query, inspiration)
     shots = research(query, math.ceil(duration * 1000))
+    if track:
+        mask = Track.model_validate_json(track.read_bytes())
+        matches = [
+            r
+            for r in shots["candidates"]
+            if r["id"] == mask.source and r["start"] == mask.start
+        ]
+        if not matches:
+            raise ValueError("Stale tracking source")
+        mask.resolve(matches[0], round(duration * 30))
+        shots["candidates"] = [dict(matches[0], track=mask.model_dump())]
     root = private_path("productions", "v2", "drafts")
     root.mkdir(parents=True, exist_ok=True)
     dest = root / uuid4().hex

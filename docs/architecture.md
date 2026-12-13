@@ -44,7 +44,7 @@ Compare a small pilot against the same acceptance tests run locally. Record task
 
 ## V2 engine contracts
 
-Planned interfaces for [the three tracks](roadmap.md). Establish minimal strict schemas and synthetic examples before concurrent edits. Reuse v1 IDs and validators where compatible. Keep these artifacts in the private workspace.
+Initial interfaces for [the three tracks](roadmap.md). Establish minimal strict schemas and synthetic examples before concurrent edits. Reuse v1 IDs and validators where compatible. Keep these artifacts in the private workspace.
 
 | Producer → consumer | Record | Minimum content |
 | --- | --- | --- |

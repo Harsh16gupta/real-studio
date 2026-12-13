@@ -56,6 +56,8 @@ def deliver(collection: str, review: Path):
             sources = [asset(song.master, "music")]
             if record["source"]:
                 sources.append(asset(record["source"]["id"], "footage"))
+                if track := record["source"].get("track"):
+                    sources.append(asset(track["matte"], "footage"))
             if any(not s["evidence"].strip() for s in sources):
                 raise ValueError("Missing source evidence")
             folder = root / name

@@ -55,7 +55,7 @@
 | [033](033-typography-as-picture.md) | C · Typography as picture | 004, 011 | Active · editorial hold and rise rendered |
 | [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Active · timed words, rests and line fallback |
 | [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Active · matched landscape hold |
-| [036](036-subject-aware-motion.md) | C · Subject-aware motion | 035 | Planned |
+| [036](036-subject-aware-motion.md) | C · Subject-aware motion | 035 | Active · supplied matte and fallback verified |
 | [037](037-creative-critic.md) | Lead · Creative critic | 024, 030, 035 | Active · loop and level checks |
 | [038](038-bounded-revision.md) | Lead · Bounded revision | 037 | Active · bounded type child |
 | [039](039-conversational-editing.md) | Lead · Conversational editing | 038 | Active · two motion requests and undo |

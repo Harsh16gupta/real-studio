@@ -48,3 +48,7 @@ D15 · Round absolute cue offsets to the nearest output frame with ties to even.
 ## 2026-12-14 · 042 · Reviewed private archive
 
 D16 · Bind review assertions to a specific manifest digest. Recheck source approval, type, render version, WAV and encoded audio before promoting any private ZIP. Use the existing packet and profile verifier.
+
+## 2026-12-14 · 036 · Foreground occlusion
+
+D17 · Require a matte tied to the approved source, framing and selected interval. Below 0.8 supplied confidence, keep the lettering visible and report the downgrade. This threshold is provisional.

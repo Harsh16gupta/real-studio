@@ -4,7 +4,7 @@
 
 ## Next build · V2
 
-**V2 development active.** Follow the [Fedora and Mac handoff](development.md). Start [one Astra session](../prompts/continue.md) with the [three-track plan](roadmap.md). Astra owns 024 and the [contracts](architecture.md#v2-engine-contracts). Music starts at 027, Creative at 025 and Visual at 033 plus 031 offline. Follow the [tracker](../specs/README.md) for live dependencies. The first integrated proof uses one locked hook, an original type-only draft and a cinematic draft.
+**V2 development active.** Follow the [Fedora and Mac handoff](development.md). Start [one Astra session](../prompts/continue.md) with the [three-track plan](roadmap.md). Astra owns 024 and the [contracts](architecture.md#v2-engine-contracts). The first three-engine fixture pair has rendered on Fedora. Follow the [tracker](../specs/README.md) for live dependencies. The first integrated proof used one locked hook, an original type-only draft and a cinematic draft.
 
 **Creative reviews still open** — [005](../specs/005-preview.md) and [016](../specs/016-benchmark.md) need verified footage, normal-speed listening and phone review. Preserve the [original release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) and rehearsals. Reserve the next unseen song for 043. No publication.
 
@@ -23,6 +23,8 @@ The private browser can generate song-only drafts, lock trims, revisit takes and
 `produce --cue-revision` projects supplied cues into the selected interval. Verified word timings can drive individual entrances. Mixed-script rendering still needs suitable font selection and language review.
 
 `deliver` verifies explicit review records and approved sources, then creates a private full-resolution ZIP. Only synthetic review fixtures have exercised this route. No actual creative approval or publication.
+
+`produce --track` composites a supplied portrait matte over lettering with a confidence fallback. Automatic subject tracking, actual performer edges and intentional occlusion still need review.
 
 ## Latest checks
 
