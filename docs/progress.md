@@ -97,3 +97,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `batch` serializes workers, validates stage hashes and resumes from saved preparation, analysis and output manifests. New exports always use unique directories.
 - `make check` passed 76 tests. Simulated cancellation, failure, disk exhaustion, corrupt analysis, concurrent callers and a type-only change. Observed one 120-frame export and a cache hit, about 2.45 s and 183176 KiB child high-water mark. Local only.
 - Picture caching covers decisions, not intermediate frames. Interrupted encodes restart that export. Worker lock applies to batch jobs in one workspace. Next — 015 · Build a private QA and review archive.
+
+## 2026-12-14 · 015 · Private delivery archive
+
+- `package` rechecks media, measures sound and visual holds and writes covers, replay, review, credits, a draft caption and checksums.
+- `make check` passed 78 tests. Verified extracted file digests, inspected the center cover at 360 × 640, checked real libass alpha bounds and tested silence, truncation, a hold and checksum mismatch. Local only.
+- Phone and creative sign-off pending. Missing catalog attribution remains visible. No publication. Next — 016 · Rehearse three matched comparisons with private material.

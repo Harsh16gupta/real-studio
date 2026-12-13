@@ -21,8 +21,8 @@ The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) �
 | [012](012-picture.md) | Continuity, transitions and grade | 005 | Basic transitions tested, subject review pending |
 | [013](013-direction.md) | Creative variations and overrides | 004, 007, 009 | Local proposals tested, creative review pending |
 | [014](014-jobs.md) | Caching, recovery and batch jobs | 005 | Batch stages tested, intermediate picture reuse pending |
-| [015](015-delivery.md) | Review and delivery package | 005 | Ready for fixture work |
-| [016](016-benchmark.md) | Sirhaana v2 creative benchmark | 011, 012, 015 | Planned |
+| [015](015-delivery.md) | Review and delivery package | 005 | Private archive tested, review pending |
+| [016](016-benchmark.md) | Sirhaana v2 creative benchmark | 011, 012, 015 | Rehearsal ready |
 | [017](017-private-access.md) | Private studio and remote intake | 002 | Ready |
 | [018](018-review-ui.md) | Audition and edit in a browser | 005, 009, 017 | Planned |
 | [019](019-campaign.md) | Multi-song catalog and campaigns | 013, 014, 015, 016 | Planned |

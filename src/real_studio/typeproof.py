@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from PIL import ImageFont
+from PIL import Image
 
 from .media import run, tool
 from .plan import Plan, resolve, snapshot
@@ -16,19 +16,40 @@ from .workspace import private_path
 
 def placement(plan, data):
     warnings = []
-    for i, line in enumerate(plan.lines):
-        name = line.font or plan.style.font
-        font = ImageFont.truetype(data["fonts"][name]["path"], plan.style.size)
-        parts = line.text.splitlines()
-        y = plan.style.y * 1920
-        height = len(parts) * plan.style.size * 0.68
-        if (
-            not parts
-            or max(font.getlength(p) for p in parts) > 940
-            or y - height < 150
-            or y + height > 1580
-        ):
-            warnings.append(i)
+    if not plan.lines:
+        return warnings
+    # Compare fully revealed libass coverage with the same canvas used by the master.
+    with TemporaryDirectory(dir=private_path()) as tmp:
+        folder = Path(tmp)
+        (folder / "fonts").mkdir()
+        for info in data["fonts"].values():
+            shutil.copyfile(info["path"], folder / "fonts" / Path(info["path"]).name)
+        for i, line in enumerate(plan.lines):
+            proof = plan.model_copy(deep=True)
+            proof.lines = [line.model_copy(update={"start": 0, "end": 1000})]
+            if proof.style.motion == "reveal":
+                proof.style.motion = None
+            (folder / "check.ass").write_text(subtitles(proof))
+            alpha = run(
+                tool("ffmpeg"),
+                "-v",
+                "error",
+                "-f",
+                "lavfi",
+                "-i",
+                "color=black@0:s=1080x1920,format=rgba",
+                "-vf",
+                "ass=check.ass:fontsdir=fonts:alpha=1:shaping=complex,alphaextract",
+                "-frames:v",
+                "1",
+                "-f",
+                "rawvideo",
+                "-",
+                cwd=folder,
+            )
+            box = Image.frombytes("L", (1080, 1920), alpha).getbbox()
+            if not box or box[0] < 70 or box[2] > 1010 or box[1] < 150 or box[3] > 1580:
+                warnings.append(i)
     return warnings
 
 

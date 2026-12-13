@@ -13,6 +13,7 @@ from . import pinterest
 from .audio import moments
 from .catalog import intake
 from .cues import cues
+from .delivery import package
 from .direction import treatments
 from .jobs import batch
 from .picture import loop
@@ -101,3 +102,4 @@ register(typeproof)
 register(loop)
 register(treatments)
 register(batch)
+register(package)

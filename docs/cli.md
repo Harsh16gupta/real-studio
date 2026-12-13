@@ -70,3 +70,7 @@ Choose an approved direction and music window in the song sheet, then validate t
 ## Resume jobs
 
 `real-studio batch REVISION_A REVISION_B --request preview` serializes batch work under the workspace lock. Use `prepare` for analysis and decision records or `final` for the music and silent pair. Repeat to recheck and reuse verified stages. Inspect `productions/jobs` for status. The child memory metric is the process-wide high-water mark. Type changes reuse picture decisions and song analysis. Rendering still recomposes the picture. Avoid concurrent direct render calls during batch work.
+
+## Review package
+
+`real-studio package REVISION PREVIEW_RUN_ID MASTER_RUN_ID /private/review.md` decodes and verifies both runs, extracts three covers, joins the loop and writes a private ZIP with checksums. Include only notes intended for this private archive. Inspect the report for missing attribution, unresolved permission, clipping, rendered type outside the safe area and still or dark spans. The draft caption is generic. The archive records pending creative and phone approval and makes no publication request.
