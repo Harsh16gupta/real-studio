@@ -69,7 +69,7 @@ Choose an approved direction and music window in the song sheet, then validate t
 
 ## Resume jobs
 
-`real-studio batch REVISION_A REVISION_B --request preview` serializes batch work under the workspace lock. Use `prepare` for analysis and decision records or `final` for the music and silent pair. Repeat to recheck and reuse verified stages. Inspect `productions/jobs` for status. The child memory metric is the process-wide high-water mark. Type changes reuse picture decisions and song analysis. Rendering still recomposes the picture. Avoid concurrent direct render calls during batch work.
+`real-studio batch REVISION_A REVISION_B --request preview` serializes batch work under the workspace lock. Use `prepare` for analysis and decision records or `final` for the music and silent pair. Repeat to recheck and reuse verified stages. Inspect `productions/jobs` for status. The child memory metric is the process-wide high-water mark. Type changes reuse verified FFV1 picture frames and song analysis. Allow extra space for lossless tracks under `cache/picture`. Avoid concurrent direct render calls during batch work.
 
 ## Review package
 

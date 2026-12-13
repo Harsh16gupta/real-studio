@@ -50,12 +50,8 @@ def subtitles(plan):
     return header
 
 
-def encode(plan, data, folder, final):
+def picture_inputs(plan, data, folder, final):
     size = (1080, 1920) if final else (540, 960)
-    for info in data["fonts"].values():
-        (folder / "fonts").mkdir(exist_ok=True)
-        shutil.copyfile(info["path"], folder / "fonts" / Path(info["path"]).name)
-    (folder / "text.ass").write_text(subtitles(plan))
     args = [tool("ffmpeg"), "-v", "error", "-xerror", "-filter_complex_threads", "2"]
     graph = []
     streams = [asset(s.asset, verify=False) for s in plan.shots]
@@ -72,13 +68,79 @@ def encode(plan, data, folder, final):
             f"{filters},format=yuv420p,tpad=stop_mode=clone:stop_duration=0.1,"
             f"trim=end_frame={count},settb=1/({plan.fps}),setpts=N[v{i}]"
         )
-    music = asset(plan.music, verify=False)
-    stream = music["streams"]["audio"]
-    n = len(plan.shots)
-    args.extend([*INPUT, "-i", music["path"]])
     chain = join_tracks(plan, graph, extra)
     if plan.style.grade == "midnight":
         chain += ",colorbalance=rs=-0.025:bs=0.055:rh=0.035:bh=-0.025:pl=1"
+    return args, graph, chain + ",format=yuv420p"
+
+
+def cache_picture(plan, data, folder, final):
+    """Lossless graded frames without text or sound, at the target frame rate."""
+    args, graph, chain = picture_inputs(plan, data, folder, final)
+    graph.append(chain + "[out]")
+    path = folder / "picture.mkv"
+    run(
+        *args,
+        "-filter_complex",
+        ";".join(graph),
+        "-map",
+        "[out]",
+        "-map_metadata",
+        "-1",
+        "-c:v",
+        "ffv1",
+        "-threads",
+        "2",
+        "-r",
+        plan.fps,
+        path,
+        timeout=3600,
+    )
+    count = run(
+        tool("ffprobe"),
+        "-v",
+        "error",
+        "-count_frames",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "stream=nb_read_frames",
+        "-of",
+        "csv=p=0",
+        path,
+        timeout=1800,
+    )
+    if int(count) != data["frames"]:
+        raise ValueError("Incomplete cached picture")
+    return path
+
+
+def encode(plan, data, folder, final, track=None):
+    for info in data["fonts"].values():
+        (folder / "fonts").mkdir(exist_ok=True)
+        shutil.copyfile(info["path"], folder / "fonts" / Path(info["path"]).name)
+    (folder / "text.ass").write_text(subtitles(plan))
+    if track:
+        shutil.copyfile(track.with_suffix(".json"), folder / "picture.json")
+        args = [
+            tool("ffmpeg"),
+            "-v",
+            "error",
+            "-xerror",
+            "-filter_complex_threads",
+            "2",
+            "-i",
+            track,
+        ]
+        graph = []
+        chain = f"[0:v]settb=1/({plan.fps}),setpts=N"
+        n = 1
+    else:
+        args, graph, chain = picture_inputs(plan, data, folder, final)
+        n = len(plan.shots)
+    music = asset(plan.music, verify=False)
+    stream = music["streams"]["audio"]
+    args.extend([*INPUT, "-i", music["path"]])
     if plan.lines:
         chain += ",ass=text.ass:fontsdir=fonts:shaping=complex"
     graph.append(chain + ",format=yuv420p[out]")
@@ -190,6 +252,10 @@ def verify(path, plan, final, silent=False):
 
 def render(revision: str, final: bool = False):
     """Render a preview or --final music and silent pair from a validated revision."""
+    return render_resolved(revision, final)
+
+
+def render_resolved(revision, final, track=None):
     data = snapshot(revision)
     plan = Plan.model_validate(data["plan"])
     if resolve(plan) != data:
@@ -201,7 +267,7 @@ def render(revision: str, final: bool = False):
     }
     with TemporaryDirectory(dir=dest.parent) as tmp:
         folder = Path(tmp)
-        music = encode(plan, data, folder, final)
+        music = encode(plan, data, folder, final, track)
         files = {music.name: verify(music, plan, final)}
         if final:
             silent = folder / "silent.mp4"

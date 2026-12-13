@@ -127,3 +127,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `campaign` groups ranked revision-specific decisions, repeated footage, hooks and covers, separating editorial and artist copy. No scheduling or rendering.
 - `make check` passed 84 tests. Inspected ten distinct synthetic masters with colliding titles, one skipped, one pending permissions and seven repeat flags. A fresh process recovered the identical matrix. Tested withdrawn clearance and revision mismatch. Local only.
 - Production rollout is gated on creative review of 016. The operator must verify the agreement and provide the cover hash. Next — 020 · Record the included-use gate and close the local sprint audit.
+
+## 2026-12-14 · 014 · Reuse lossless picture frames
+
+- Batch preview and final jobs now cache separately verified FFV1 picture tracks before type and audio. Edits can reuse the same graded frames.
+- `make check` passed 85 tests. A two-shot 120-frame wipe took 2.24 s for picture preparation. A font-only revision reused those frames and completed the output stage in 0.29 s. The cached and direct compressed picture hashes matched. Added a fractional-rate corruption and recovery test. Local only.
+- Lossless tracks use additional disk space. Interrupted stages restart at the last fully verified boundary. Next — 012 · Check foreground masks and transfer handling before handoff.

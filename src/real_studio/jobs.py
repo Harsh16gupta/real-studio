@@ -11,7 +11,7 @@ from typing import Literal
 from .catalog import asset
 from .media import digest, run, tool
 from .plan import Plan, fingerprint, resolve, snapshot
-from .render import render, subtitles
+from .render import cache_picture, render_resolved, subtitles
 from .workspace import private_path
 
 
@@ -40,7 +40,7 @@ def stage(key, name, execute, job, log):
         row = json.loads(manifest.read_bytes())
     except (OSError, ValueError):
         row = {}
-    if isinstance(row, dict) and valid(row):
+    if isinstance(row, dict) and row.get("key") == key and valid(row):
         job[name] = dict(row, reused=True)
         replace(log, job)
         return row
@@ -104,15 +104,26 @@ def execute_job(revision, request):
 
     cached("analysis", data["hashes"][plan.music], analysis)
 
+    def build_track(key):
+        dest = private_path("cache", "picture", key + ".mkv")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=dest.parent) as tmp:
+            path = cache_picture(plan, data, Path(tmp), request == "final")
+            path.with_suffix(".json").replace(dest.with_suffix(".json"))
+            path.replace(dest)
+        return [dest, dest.with_suffix(".json")]
+
     def output(key):
-        result = render(revision, request == "final")
+        result = render_resolved(revision, request == "final", track)
         return [
             result["directory"] / f
             for f in [*result["files"], "qa.json", "picture.json", "text.ass"]
         ]
 
     if request != "prepare":
-        cached(request, [revision, job["picture"]["key"], job["text"]["key"]], output)
+        frames = cached("frames", [job["picture"]["key"], request], build_track)
+        track = next(Path(k) for k in frames["files"] if k.endswith(".mkv"))
+        cached(request, [revision, frames["key"], job["text"]["key"]], output)
     return dict(log=log, **job)
 
 

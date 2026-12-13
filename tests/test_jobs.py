@@ -41,3 +41,24 @@ def test_cancel_and_resume(room, tmp_path, error):
     out.write_text("verified")
     assert stage("key", "test", lambda: [out], {}, log)["status"] == "done"
     assert stage("key", "test", fail, {}, log)["status"] == "done"
+
+
+def test_lossless_track(edit, tmp_path):
+    edit["fps"] = "30000/1001"
+    path = tmp_path / "edit"
+    path.write_text(json.dumps(edit))
+    first = validate(path)["revision"]
+    a = batch([first])[0]
+    track = next(Path(k) for k in a["frames"]["files"] if k.endswith(".mkv"))
+    stamp = track.stat().st_mtime_ns
+    edit["style"]["font"] = "Noto Sans"
+    edit["parent"] = first
+    path.write_text(json.dumps(edit))
+    second = validate(path)["revision"]
+    b = batch([second])[0]
+    assert b["frames"]["reused"] and not b["text"]["reused"]
+    assert track.stat().st_mtime_ns == stamp
+    track.write_bytes(b"corrupt")
+    rebuilt = batch([second])[0]
+    assert not rebuilt["frames"]["reused"] and rebuilt["preview"]["reused"]
+    assert track.stat().st_size > 1000
