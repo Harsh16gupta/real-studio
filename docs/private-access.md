@@ -13,3 +13,7 @@ Files are limited to 512 MiB. Use trusted self-contained media. The server probe
 Open `http://127.0.0.1:8787/` in the browser on the host or the same forwarded port. Enter the terminal code. Choose a file and its role, fill in the credit and permission record, and check clearance only for authorized material. Repeat with the same metadata to resume. The browser hashes the complete file before chunking. Large files need enough device memory. Plain intake on the CLI remains available.
 
 Select a music master and one shot. Use automatic windows, exact seconds or manual trim, audition the result, then enter lines in edit milliseconds, one per row, as `start | end | text`. The shot must cover the selected length. Render a private preview, adjust type or swap the shot, then save another draft. Compare at cue carries the playhead between overlapping drafts. The browser shows the newest revision for a track on selection. Reload after a conflicting edit in another tab. Use the CLI for multi-shot planning and delivery. Sign out on shared devices.
+
+## Repeat the browser check
+
+With local Chrome or Chromium, Noto Serif and the media prerequisites, run `make browser-check`. The first run needs network access for the isolated Playwright dependency. The journey uses a temporary synthetic workspace and an ephemeral loopback port. It checks keyboard login, import, audition, two drafts, reload, matched comparison and logout at desktop and phone widths.

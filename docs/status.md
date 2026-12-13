@@ -2,7 +2,7 @@
 
 See the [tracker](../specs/README.md) and [development log](progress.md) for checks and dependencies.
 
-**Next** — 020 · Confirm the skip record and check the final handoff.
+**Next** — 020 · Record the blocked helper evaluation and provide the next review task.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.
 
@@ -60,3 +60,5 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 - **012** — An approved 9:16 matte can drive a foreground wipe. Fully tagged supported SDR inputs use FFmpeg color conversion to BT.709. Unknown transfer remains an explicit assumption. Real face and skin, calibrated display and performer-mask approval remain open.
 
 - **010** — `transcribe` and the browser can propose uncertain line and word timings with a local faster-whisper model. No downloads at inference. Existing lyrics remain separate. AI output needs word, language and onset correction. No supplied isolated vocal stem or listening sign-off.
+
+- **018** — `make browser-check` runs an isolated Chrome journey against Waitress. Media integration tests use working PATH tools when local binaries are absent. No real remote-device or human listening check. Chrome and media prerequisites are documented.

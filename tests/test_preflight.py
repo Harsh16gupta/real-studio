@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
@@ -36,9 +35,7 @@ def test_failure_cleanup(stage, tmp_path, monkeypatch):
     assert home.is_file() or not list(home.iterdir())
 
 
-def test_actual_preview(tmp_path, monkeypatch):
-    if not Path(".tools/bin/ffmpeg").exists():
-        pytest.skip("requires local media tools")
+def test_actual_preview(tmp_path, monkeypatch, media_tools):
     monkeypatch.setenv("REAL_STUDIO_HOME", str(tmp_path))
     result = CliRunner().invoke(app, ["preflight", "--profile", "preview"])
     assert result.exit_code == 0 and "decode pass" in result.stdout

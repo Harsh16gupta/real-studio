@@ -1,8 +1,7 @@
-from pathlib import Path
-
 import pytest
 
-from real_studio.media import run, tool
+from real_studio.media import LOCAL, run, tool
+from real_studio.preflight import inspect_file, sample
 
 
 @pytest.fixture
@@ -12,10 +11,21 @@ def room(monkeypatch, tmp_path):
     return home
 
 
+@pytest.fixture(scope="session")
+def media_tools(tmp_path_factory):
+    if (LOCAL / "ffmpeg").exists():
+        return
+    try:
+        folder = tmp_path_factory.mktemp("capability")
+        path = sample(folder, tool("ffmpeg"), "360x640")
+        inspect_file(path, tool("ffprobe"), "360x640")
+        run(tool("ffmpeg"), "-v", "error", "-xerror", "-i", path, "-f", "null", "-")
+    except ValueError:
+        pytest.skip("FFmpeg preflight unavailable. Install compatible tools to run media tests")
+
+
 @pytest.fixture
-def clip(tmp_path, room):
-    if not Path(".tools/bin/ffmpeg").is_file():
-        pytest.skip("requires local media build")
+def clip(tmp_path, room, media_tools):
     path = tmp_path / "ਪੰਜਾਬी clip.mp4"
     run(
         tool("ffmpeg"),

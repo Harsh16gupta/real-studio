@@ -145,3 +145,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `transcribe` and the browser can propose uncertain line and word timings with a local faster-whisper model. No downloads at inference. Existing lyrics remain separate.
 - `make check` passed 89 tests. Verified public Tiny files against a pinned upstream revision and ran offline CPU INT8 on synthetic speech and a permitted private excerpt. The model substituted a word and merged four sung lines into two. Chrome at both widths preserved existing text and accepted proposals into a blank field. No remote inference or helper.
 - AI output needs word, language and onset correction. No supplied isolated vocal stem or listening sign-off. Next — 020 · Confirm the skip record and check the final handoff.
+
+## 2026-12-14 · 018 · Reproducible browser journey
+
+- `make browser-check` runs an isolated Chrome journey against Waitress. Media integration tests use working PATH tools when local binaries are absent.
+- `make check` passed 89 tests locally and in a clean archive with PATH media tools, a fresh virtual environment, offline dependency cache and no optional speech package. `make browser-check` passed at 1360 and 390 px. The final masked 1080p batch produced 120 matched video frames. Local only.
+- No real remote-device or human listening check. Chrome and media prerequisites are documented. Next — 020 · Record the blocked helper evaluation and provide the next review task.
