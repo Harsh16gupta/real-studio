@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reel Quality Review"
+  short_description: "Check cut timing, phone readability and final exports"
+  default_prompt: "Use $reel-quality-review to compare these cuts and give timestamped fixes."

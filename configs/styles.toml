@@ -1,0 +1,60 @@
+# Editorial starting points. Pixel units at 1080 × 1920. Override per shot.
+[cinematic]
+font = "Instrument Serif"
+text = "#FFF4E2"
+accent = "#DCA974"
+size_px = 94
+tracking_px = 1
+anchor_y = 0.64
+motion = "Reveal the second line on a breath"
+transition = "Cut on a matching gesture"
+grade = "Soft highlights and natural skin"
+pacing = "Hold through an expression"
+
+[nature]
+font = "DM Sans"
+text = "#FCFBF2"
+accent = "#C9DEBE"
+size_px = 58
+tracking_px = 2
+anchor_y = 0.32
+motion = "Fade and hold"
+transition = "Match horizon and camera direction"
+grade = "Preserve sky and foliage detail"
+pacing = "One landscape per musical thought"
+
+[midnight]
+font = "Instrument Serif"
+text = "#F2EFE9"
+accent = "#EAC283"
+size_px = 82
+tracking_px = 1
+anchor_y = 0.40
+motion = "Stationary line with sung word emphasis"
+transition = "Move behind a passing object"
+grade = "Deep blue shadows and one warm light"
+pacing = "Let the pause play"
+
+[kinetic]
+font = "Archivo Black"
+text = "#FFFEF8"
+accent = "#FF653B"
+size_px = 128
+tracking_px = 0
+anchor_y = 0.49
+motion = "Scale a keyword on the accented syllable"
+transition = "Reveal the next shot inside a word"
+grade = "Clean contrast with one saturated accent"
+pacing = "Contrast short bursts with rests"
+
+[relatable-pov]
+font = "Manrope"
+text = "#FFFCF6"
+accent = "#FFE2A8"
+size_px = 62
+tracking_px = 0
+anchor_y = 0.37
+motion = "Clear the opening thought before the vocal"
+transition = "Reveal the answer on the musical change"
+grade = "Everyday color and a warm highlight"
+pacing = "Allow a full read before the reveal"

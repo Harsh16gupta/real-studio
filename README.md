@@ -1,6 +1,30 @@
 # Real Studio
 
-Music reel studies.
+Plan music reels on a private Fedora machine. Keep the song, artist footage and edit decisions there. This public repository holds the tooling, creative workflow and a previously released collection.
+
+**Today** you can attach a song, optional lyrics and clips in a connected chat. Say which clips can appear in an edit and which are references. A person or Codex working on the machine can fill in the production sheets and prepare edits. The CLI currently creates the sheets. Automated editing and the browser interface are planned.
+
+**Later** a private browser interface will upload from a phone or PC, audition song excerpts, compare drafts, and request changes. The same local engine will serve the CLI and the interface.
+
+## Start locally
+
+On Linux with uv and Make installed, run these from the checkout.
+
+```sh
+make setup
+.venv/bin/real-studio start song-01 --reel midnight
+.venv/bin/real-studio start song-01 --reel performance
+make check
+```
+
+Both commands share one [song brief](src/real_studio/templates/song.md) and create separate [edit sheets](src/real_studio/templates/edit.md). Repeat a command to find existing files without changing them. Use short lowercase IDs. The default folder is `~/Videos/Real Studio/productions/song-01`. To change it, set `REAL_STUDIO_HOME` to an absolute private directory outside Git. Planning needs no media tools, provider keys or model connection.
+
+## Find the right page
+
+- [Production workflow](docs/workflow.md) and [requests to use in chat](prompts/production.md)
+- [Design system](docs/design-system.md) and [style defaults](configs/styles.toml)
+- [Current status](docs/status.md), [roadmap](docs/roadmap.md) and [next specifications](specs/README.md)
+- [Architecture and storage](docs/architecture.md) and [Codex instructions](AGENTS.md)
 
 ## Sirhaana · EHSAAS MUSIC
 
@@ -17,6 +41,6 @@ Music reel studies.
 | [Duaa](https://github.com/Harsh16gupta/real-studio/releases/download/sirhaana-001/05-Duaa.mp4) | 18.4 s | Golden Devanagari and Roman Hindi |
 | [Thikaana](https://github.com/Harsh16gupta/real-studio/releases/download/sirhaana-001/06-Thikaana.mp4) | 23.1 s | A portrait of home |
 
-The full edits are 1080 × 1920 at 30 fps. Both ZIPs include approximate lyric timings and footage sources. Use the release assets for the videos. A Git clone contains only the index.
+The full edits are 1080 × 1920 at 30 fps. Both ZIPs include approximate lyric timings and footage sources. Use the release assets for the videos. Cloning the repository does not fetch release assets.
 
 The music and reference footage belong to their respective rights holders. This collection does not grant permission to reuse third-party material.

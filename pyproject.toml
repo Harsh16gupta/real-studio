@@ -1,0 +1,26 @@
+[project]
+name = "real-studio"
+version = "0.1.0"
+description = "Local production planning for music reels"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["typer>=0.15,<1"]
+
+[project.scripts]
+real-studio = "real_studio.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[tool.ruff]
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

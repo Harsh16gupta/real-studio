@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reference Analysis"
+  short_description: "Find timecoded techniques to adapt from a reference"
+  default_prompt: "Use $reference-analysis to study the typography and musical cues in this reel."

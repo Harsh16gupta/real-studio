@@ -1,0 +1,4 @@
+interface:
+  display_name: "Creative Direction"
+  short_description: "Choose a song excerpt and plan the shots and type"
+  default_prompt: "Use $creative-direction to propose three distinct edits for this song."
