@@ -272,3 +272,7 @@ Fedora ran five focused tests and make browser-check at 1360 and 390 px. With on
 ## 2026-12-14 · 026 · Complete-library retrieval and flash checks
 
 Nine focused Fedora tests passed, including retrieval beyond 100 scenes, missing sources and removing a reference without affecting matching footage. Inspected proxy frames 2, 3, 4, 9 and 10. A flash at 300 ms stayed in the first shot and a sustained change at 1000 ms began the next. No helper. Next 030/040 creative allocation and wider reference evaluation. Keep 043 held out. Fedora make check passed 115 tests.
+
+## 2026-12-14 · 040 · Hook-focused review order
+
+Two focused Fedora tests covered eight choices on one lock, a 7/3 split from five available hooks, rejection, restart and duplicate handling. Those larger matrices used synthetic records. Four actual private candidates yielded three distinct selections with the same 350400 source samples and one reported shortage. No helper. Next deepen 026/030 reference-led direction and 040 generation, verify on Mac and pursue 005/016/024 human comparisons when eligible. Do not open the held-out song for development. Fedora make check passed 117 tests.

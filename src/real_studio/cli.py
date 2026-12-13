@@ -13,6 +13,7 @@ from . import pinterest
 from .audio import moments
 from .campaign import campaign
 from .catalog import intake
+from .collections import assemble
 from .critique import critique, revise
 from .cues import cues
 from .delivery import package
@@ -125,3 +126,4 @@ register(critique)
 register(revise)
 register(deliver)
 register(unindex)
+register(assemble)

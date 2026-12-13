@@ -68,3 +68,7 @@ D20 · Permit one automatic response edit when the loop difference exceeds 0.12.
 ## 2026-12-14 · 026 · Complete-library retrieval and flash checks
 
 D21 · Filter across all reference scenes and verify a source once per query. Ignore unavailable sources during planning. Collapse one-frame flashes only on automatic reference scans. Keep manually marked edits and independent production sources intact.
+
+## 2026-12-14 · 040 · Hook-focused review order
+
+D22 · Keep explicitly requested hook allocations intact. Require a reason to use another hook or repeat the hero footage. Report gaps instead of reusing a premise or making up an additional interval.

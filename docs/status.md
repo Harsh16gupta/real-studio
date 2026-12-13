@@ -34,6 +34,8 @@ The synthetic song-only workflow now selects a hook, retrieves local observation
 
 `techniques` searches across the indexed reference collection with optional master-time filtering. Flash, bar, endpoint and missing-audio flags are estimates. OCR, camera intent and semantic understanding remain open.
 
+`assemble` selects existing takes by hook allocation and preserves exact ranges. Duplicate premises and repeated hero footage are checked separately. Broader autonomous concept generation is still pending.
+
 ## Latest checks
 
 The latest Fedora test count is in the [progress log](progress.md). The previous 91-test suite also passed with Fontconfig restricted to Noto Serif. Apple Silicon preflight passed at 1080 × 1920. The revised suite still needs a native Mac rerun. Headless Chrome passed the local owner journey at desktop and phone widths. A private 18.3 s illustrated study produced a 549-frame music master and silent remux with identical video hashes. The ZIP was extracted and verified. No physical device or normal-speed human listening test has been recorded.

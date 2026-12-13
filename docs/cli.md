@@ -130,3 +130,9 @@ With the default horizon search, `produce` also checks for an approved, distinct
 Every new collection includes technical reviews in `collection.json`. In automatic mode a large last-to-first image change on a cut can trigger one split-screen alternative. It must have identical encoded audio, pass the technical gates, reduce measured seam difference and leave fewer findings. A selected replacement keeps the earlier take in `original`. Explicit layouts stay locked. Use `--no-improve` to measure without revising. Frame similarity cannot determine whether a dramatic cut was creatively preferable.
 
 Use `techniques --query "flash silent" --at 300` to filter by observed descriptors and a master timestamp in milliseconds. The 10 fps proxy flags one-frame excursions that return to the prior view, possible letterboxing, similar endpoints and absent audio streams. Manual cuts win. Rescan older references for these flags. `unindex REFERENCE_ID` removes scene retrieval entries without deleting original media, independently cleared footage or prior edit snapshots. Use `scan` to restore an entry.
+
+## Hook-focused review order
+
+Run `real-studio assemble REQUEST.json` on previously rendered takes. Supply version 2, an ordered `allocations` list with the hook revision in `hook` and a positive `count`, plus `reason` for any additional hook. Each entry in `candidates` names a `collection` directory ID and `variation` in preference order. Set `rejected` to true to exclude an edit. Give a `reuse_reason` for deliberate repeated hero footage.
+
+The immutable order keeps source samples and artifact hashes, reports duplicate premises and unfilled counts, and can be regenerated from the same request. It selects existing takes only. It does not render new concepts to fill gaps.
