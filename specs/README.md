@@ -44,14 +44,14 @@
 | [022](022-publication.md) | Optional publication handoff | 015, 019 | Deferred |
 | [023](023-analytics.md) | Performance review | 019 | Deferred |
 | [024](024-benchmark.md) | Lead · Reconstruct the V1 baseline | — | Active · six originals reconciled, playback pending |
-| [025](025-bulk-inspiration-intake.md) | B · Bulk inspiration intake | 002, 017 | Active · observation contract |
-| [026](026-reference-analysis-and-search.md) | B · Reference analysis and search | 025 | Planned |
+| [025](025-bulk-inspiration-intake.md) | B · Bulk inspiration intake | 002, 017 | Active · 100-file local restart tested |
+| [026](026-reference-analysis-and-search.md) | B · Reference analysis and search | 025 | Active · timecoded motion and palette |
 | [027](027-song-map.md) | A · Song map | 009, 010 | Active · acoustic families and supplied cues |
 | [028](028-hook-selection-and-locks.md) | A · Hook selection and locks | 027 | Active · exact locks and WAV auditions |
 | [029](029-creative-memory.md) | B · Creative memory | 026 | Planned |
 | [030](030-creative-director.md) | B · Creative director | 028, 029 | Planned |
-| [031](031-visual-research.md) | C · Visual research | 008 | Active · offline only |
-| [032](032-shot-ranking-and-acquisition.md) | C · Shot ranking and acquisition | 007, 031 | Planned |
+| [031](031-visual-research.md) | C · Visual research | 008 | Active · local tag search |
+| [032](032-shot-ranking-and-acquisition.md) | C · Shot ranking and acquisition | 007, 031 | Active · approved takes and handle checks |
 | [033](033-typography-as-picture.md) | C · Typography as picture | 004, 011 | Active · canvas contract |
 | [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Planned |
 | [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Planned |

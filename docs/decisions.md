@@ -24,3 +24,7 @@ D09 · Link strict V2 records by typed content digest. Keep the v1 renderer sche
 ## 2026-12-14 · 027 and 028 · Acoustic hook auditions
 
 D10 · Normalize phrase tails locally so a loud repeat does not shorten the softer occurrence. Abstain on a lone unsupported span. Keep meaning and vocal delivery unscored.
+
+## 2026-12-14 · 025, 026, 031 and 032 · Private libraries
+
+D11 · Reuse full decode metadata for byte-identical references while retaining each original path as provenance. Only approved footage enters offline shot selection.

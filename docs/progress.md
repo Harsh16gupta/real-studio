@@ -228,3 +228,7 @@ Fedora baseline passed 96 tests. Focused contract and evidence checks passed, in
 ## 2026-12-14 · 027 and 028 · Acoustic hook auditions
 
 Fedora focused audio tests passed at 44.1 and 48 kHz, including exact trims, changed cues and duplicate quotes. Inspected a 25.5 s synthetic melody map. A global threshold split the repeats into different families. Local normalization grouped both and returned samples 840000–1190400. No helper. Listening and continuous-mix segmentation remain pending. Next exercise 025 and 026 alongside offline footage selection. Fedora make check passed 100 tests.
+
+## 2026-12-14 · 025, 026, 031 and 032 · Private libraries
+
+Fedora ran six focused intake and library tests. Interrupted a 100-entry import, resumed with two verified contents, 97 duplicates and one failure, then recovered the failed entry. Inspected a separate 8.5 s generated landscape through both roles. The reference observation and approved candidate have different IDs. No helper or live service. Next integrate 029/030 and 033–035 with the synthetic melody. Fedora make check passed 102 tests.

@@ -92,3 +92,7 @@ Use `uv sync --locked --extra speech` with the checkout Python, then put a compa
 ## V2 hook auditions
 
 Run `real-studio hooks MUSIC_ID` for one acoustic recommendation. Inspect the private map for zero-based phrase indices and use `--occurrence 0` to pin one. Supply `--cue-revision HASH --quote "words"` for a corrected line, adding the occurrence index for repeats. For arbitrary exact boundaries pass both `--start` and `--end` in **source samples**, end exclusive. The WAV must decode to precisely this length. The acoustic fallback uses pause edges, relative energy and zero crossings. Continuous or weak material may need a manual choice.
+
+## Offline V2 libraries
+
+Use `real-studio inspire FOLDER` on a dedicated local tree of reference files. Rerun after interruption or add `--retry` for failed entries only. Originals are copied privately. `real-studio techniques --query opening` lists timecoded observations from the first 100 ranked reference scenes. Interpretations are tentative. For production use `real-studio research "drifting horizon" 7300` to check an approved, tagged, scanned take for 7300 ms. The shortlist uses motion, edge checks and manual tags. Verify action, faces and crop yourself. No remote search runs.

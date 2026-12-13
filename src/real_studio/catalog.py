@@ -155,7 +155,12 @@ def intake(
         raise ValueError("Expected a regular file")
     before = path.stat()
     key = digest(path)
-    streams = metadata(path)
+    # A verified reference with identical bytes needs no second full decode.
+    cached = None
+    if role == "reference":
+        with database() as db:
+            cached = db.execute("SELECT streams FROM content WHERE hash=?", (key,)).fetchone()
+    streams = json.loads(cached[0]) if cached else metadata(path)
     after = path.stat()
     if (before.st_ino, before.st_size, before.st_ctime_ns) != (
         after.st_ino,
