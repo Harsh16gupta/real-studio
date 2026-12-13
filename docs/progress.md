@@ -19,3 +19,9 @@ Append one entry per tested increment. Keep the latest state in [status](status.
 ## Entry format
 
 Use a dated heading with the spec ID and outcome. Record what changed, which checks ran and their results, any helper contribution and requested versus confirmed effort, remaining manual or live checks, blockers and the next action. Record usage only when observable. Link earlier evidence where helpful.
+
+## 2026-12-14 · 001 · Media preflight
+
+- Run `real-studio preflight --json` to exercise libass, libx264, AAC, probing and full decode. Use `--font` for each required family.
+- `make check` passed 34 tests. Checked the 1080 × 1920 CPU export, preview script shaping in three scripts, simulated encode and decode failures and cleanup. Requested Muse high or xhigh for difficult work. Catalog supports both. No execution or usage confirmed because included-only billing and isolation could not be established.
+- Acceleration is listed only. Instrument Serif is absent on the test host. Next — 002 · Implement private intake.

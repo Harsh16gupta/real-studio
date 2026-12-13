@@ -18,10 +18,13 @@ On Linux with uv and Make installed, run these from the checkout. Setup installs
 
 ```sh
 make setup
+.venv/bin/real-studio preflight --profile preview
 .venv/bin/real-studio start song-01 --reel midnight
 .venv/bin/real-studio start song-01 --reel performance
 make check
 ```
+
+Media commands prefer explicit preflight paths, then repository-local `.tools/bin`, then PATH. Supply FFmpeg and FFprobe with libass, libx264 and AAC. Preflight downloads nothing.
 
 Both commands share one [song brief](src/real_studio/templates/song.md) and create separate [edit sheets](src/real_studio/templates/edit.md). Repeat a command to find existing files without changing them. Use short lowercase IDs. The default folder is `~/Videos/Real Studio/productions/song-01`. To change it, set `REAL_STUDIO_HOME` to an absolute private directory outside Git. Planning needs no media tools, provider keys or model connection.
 

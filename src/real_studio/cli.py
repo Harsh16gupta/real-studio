@@ -7,6 +7,7 @@ from typing import Annotated
 import typer
 
 from . import pinterest
+from .preflight import preflight
 from .workspace import check_id, private_folder
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -55,3 +56,6 @@ def start(
     except (OSError, RuntimeError, ValueError) as error:
         typer.echo(f"Cannot prepare production sheets. {error}", err=True)
         raise typer.Exit(1) from error
+
+
+app.command()(preflight)
