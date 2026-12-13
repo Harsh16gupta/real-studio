@@ -11,6 +11,7 @@ import typer
 
 from . import pinterest
 from .catalog import intake
+from .plan import validate
 from .preflight import preflight
 from .selects import select
 from .workspace import check_id, private_folder
@@ -80,3 +81,4 @@ def register(command):
 
 register(intake)
 register(select)
+register(validate)

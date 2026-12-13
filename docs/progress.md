@@ -37,3 +37,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `select` produces three private frames, display-space crop, scale warning, clearance and prior use by hash.
 - `make check` passed 41 tests. Inspected moving edge subject at 0, 2000 and 3966 ms on landscape and rotated 1080p fixtures. Fixed final-frame rounding after an empty seek. Local only.
 - Black-border detection is advisory. Normalize non-square pixels before editing. Next — 004 · Validate immutable edit plans.
+
+## 2026-12-14 · 004 · Immutable plans
+
+- `validate` resolves a strict v1 plan, checks role, bounds, glyphs and parent locks, and saves a hash-addressed snapshot.
+- `make check` passed 50 tests. Inspected a 120-frame snapshot, actual font version, both crops and three source hashes. Tested repeat validation, fractional fps, invalid fields, missing glyph, reference rejection and typography-only edits. Local only.
+- The fixture explicitly selects Noto Serif. Font availability and licenses remain per production. Next — 005 · Render and compare a Midnight preview and final pair.

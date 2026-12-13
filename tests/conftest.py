@@ -36,3 +36,22 @@ def clip(tmp_path, room):
         path,
     )
     return path
+
+
+@pytest.fixture
+def edit(clip):
+    from real_studio.catalog import intake
+
+    def source(role):
+        return intake(clip, role, "fixture", approved=True, evidence="test")["id"]
+
+    shot = source("footage")
+    return dict(
+        version=1,
+        music=source("music"),
+        offset=50,
+        locks=["music", "shots"],
+        shots=[dict(asset=shot, start=0, end=501), dict(asset=shot, start=501, end=1100)],
+        lines=[dict(start=50, end=1000, text="Test")],
+        style=dict(font="Noto Serif"),
+    )

@@ -10,8 +10,8 @@ The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) �
 | [001](001-preflight.md) | Media preflight | 000 | Verified locally |
 | [002](002-intake.md) | Private local intake | 001 | Verified locally |
 | [003](003-selects.md) | Vertical shot selection | 002 | Verified locally |
-| [004](004-plan.md) | Editable reel plan | 002 | Ready |
-| [005](005-preview.md) | One Midnight draft | 001, 003, 004 | Planned |
+| [004](004-plan.md) | Editable reel plan | 002 | Verified locally |
+| [005](005-preview.md) | One Midnight draft | 001, 003, 004 | Ready |
 | [006](006-pinterest.md) | Pinterest references | 000 | Offline verified, live pending |
 | [007](007-library.md) | Scene catalog and search | 002, 003 | Ready |
 | [008](008-stock.md) | Optional stock search | 002, 003 | External access pending |

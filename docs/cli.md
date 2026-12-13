@@ -14,3 +14,19 @@ Use the returned source ID, never the hash, in edit decisions. Default intake in
 ## Select a shot
 
 `real-studio select ID 0 4000 --x 0.86` inspects four seconds starting at zero, anchored near the right edge. Use normalized subject coordinates `--x` and `--y`, or `--wide` for a padded fit. Inspect the returned private PNG. Scale above 1 requires enlargement. Border warnings can also indicate a dark scene. Times throughout are integer milliseconds with an exclusive end.
+
+## Validate an edit
+
+Save a private JSON file using IDs from approved imports. Use `real-studio validate /absolute/path/edit.json`. The returned revision identifies the exact resolved plan. Change a copy of the input and add `"parent"` with the previous revision ID to carry locks forward.
+
+```json
+{
+  "version": 1, "music": "music-id", "offset": 500, "fps": "30/1",
+  "shots": [{"asset": "footage-id", "start": 0, "end": 4000, "source": 200, "x": 0.5}],
+  "lines": [{"start": 300, "end": 2600, "text": "A passing light"}],
+  "style": {"font": "Noto Serif", "grade": "midnight", "y": 0.4},
+  "locks": ["music", "offset"]
+}
+```
+
+Shot and line times are relative to the edit. `source` and `offset` are measured from the original video and music respectively. Use a line's optional `font` for a separate script. Choose a family installed through fontconfig that covers the entire line. Use separate timed lines for different families. The baseline accepts square pixels and a portrait profile. See [the schema](../src/real_studio/plan.py) for defaults and allowed fields.
