@@ -1,6 +1,12 @@
 # One song, many edits
 
-Use the same questions on every production. Change the answers with the music. Quality takes priority over the number of exports. Start with a song alone if necessary.
+Start with the song. Ask for no footage by default. A connected operator can direct the work today. The [V2 engines](roadmap.md) will automate these decisions. The current single-shot browser still needs a clip to render.
+
+## Choose the hook before the visuals
+
+Honor a specified range or phrase. For a repeated line, audition the occurrences before locking one. Otherwise listen through the master and recommend the strongest one or two self-contained moments with reasons. Mark uncertain choices. Do not spread edits evenly across the song.
+
+Plan several ideas around the primary hook. Allocate a secondary only when it has a purpose. Record the source, boundaries and intended number of treatments per hook. Compare a typography-led idea with a cinematic one. Reject differences limited to color or font swaps. Preserve approved music during visual revisions.
 
 ## Once per song
 
@@ -11,7 +17,7 @@ Run `real-studio start <song-id>` in the activated environment. Work in the priv
 | S1 · Inventory | Record master version, artist, language, available rights and separate source clips from inspiration. Preserve originals. | Hash files and gather source notes. |
 | S2 · Listen | Mark vocal entries, rests, transitions, emotional turn and possible ends in master time. Compare artist text with the recording. | Inspect footage while lyrics are checked. |
 | S3 · Direction | Pick a recurring image, audience, one visual rule and a cliché to avoid. Shortlist excerpts with reasons. Respect a fixed duration or offer alternatives. | Explore different stories against the same cue map. |
-| S4 · Set review | After the cuts exist, remove duplicates, choose the strongest versions and note what to carry into the next song. | Prepare credits, covers and handoff notes. |
+| S4 · Set review | After the cuts exist, remove redundant treatments while retaining intentional hook repeats, choose the strongest versions and note what to carry into the next song. | Prepare credits, covers and handoff notes. |
 
 For an artist campaign, confirm the recording version, credits, release date and agreed wording. An editorial fan post and an official announcement can use the same production stages. Label them accurately.
 

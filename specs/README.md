@@ -19,7 +19,7 @@
 
 | ID | Deliverable | Depends on | Status |
 | --- | --- | --- | --- |
-| [000](000-foundation.md) | Production planning foundation | — | Verified |
+| [000](000-foundation.md) | Production planning foundation | — | Verified with hook-aware planning sheets |
 | [001](001-preflight.md) | Media preflight | 000 | Verified locally |
 | [002](002-intake.md) | Private local intake | 001 | Verified locally |
 | [003](003-selects.md) | Vertical shot selection | 002 | Verified locally |

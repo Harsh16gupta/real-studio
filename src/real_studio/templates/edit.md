@@ -3,11 +3,11 @@
 Shared brief in [song.md](../../song.md) · revision · parent revision · decisions to preserve
 
 ## R1 · Story
-- [ ] Set excerpt in/out in master milliseconds. Describe the first frame, turn and ending.
+- [ ] Link the hook ID and preserve locked master in/out points. Describe the first frame, turn and ending.
 - [ ] Choose a format, style, exact or flexible duration, and any original opening copy.
 
 ## R2 · Shots
-- [ ] Confirm rights per asset and 9:16 detail after crop. Check subject and light continuity.
+- [ ] For a type-only design, describe the original canvas. For footage, confirm rights per asset and 9:16 detail after crop. Check subject and light continuity.
 
 | Timeline ms | Source ID and in/out | Crop / movement | Musical cue | Reason to cut |
 | --- | --- | --- | --- | --- |

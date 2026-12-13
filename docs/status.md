@@ -16,7 +16,7 @@ The engine uses local tools. Optional speech suggestions need correction. Live P
 
 ## Foundation evidence · 000–020
 
-- **000** — CLI, templates and three local skills delivered. Installation and tests verified on Fedora.
+- **000** — CLI, templates and three local skills delivered. New sheets record hook IDs, choices and planned variations. These are editorial notes until 028 implements automatic locks. Installation and tests verified on Fedora.
 - **001** — Run `real-studio preflight --json` to exercise libass, libx264, AAC, probing and full decode. Use `--font` for each required family. Acceleration is listed only. Instrument Serif is absent on the test host.
 - **002** — `intake` records one content hash and separate source IDs, permissions and attribution. `--copy` verifies a managed original. Evidence records are operator assertions. Browser transfers have separate tests in 017.
 - **003** — `select` produces three private frames, display-space crop, scale warning, clearance and prior use by hash. Black-border detection is advisory. Normalize non-square pixels before editing.

@@ -23,6 +23,10 @@ def test_keep_decisions_and_isolate_reels(home):
     rain = song.parent / "reels/rain/edit.md"
     assert (rain.parent / "../../song.md").samefile(song)
     assert "track-01 / rain" in rain.read_text()
+    assert "Owner intent and locks" in song.read_text()
+    assert "Planned variations" in song.read_text()
+    assert "Link the hook ID" in rain.read_text()
+    assert "type-only design" in rain.read_text()
     song.write_text("Locked take 2")
     rain.write_text("Hold the last frame")
     assert runner.invoke(app, args).exit_code == 0

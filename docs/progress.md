@@ -214,3 +214,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - The first planning push used grouped documents. The subsequent full run caught a failing index test. Restored one numbered file per spec and the existing dependency order without changing the tests. The three tracks remain visible above the index.
 - Replaced the earlier Midnight sprint instructions with one resumable Astra prompt and documented clean main handoffs, host-specific checks and private storage. Reorganized the README around current capabilities and the V2 target.
 - Fedora passed lint, formatting and 96 tests after correction. Verified 225 local links including anchors, all 44 numbered rows, dependency order and the original release section. No helper used. Mac execution remains unverified. Next — align newly generated production sheets with the hook decisions.
+
+## 2026-12-14 · 000 · Hook decisions in production sheets
+
+- Updated production requests and new song and reel sheets to capture hook priority, owner locks, intentional repeats and variations, including compositions built around type. Existing sheets remain untouched. These are planning aids only.
+- Generated a synthetic song and reel in a temporary workspace, inspected both sheets and confirmed a second invocation kept them. Extended regression assertions. Fedora passed lint, formatting, 96 tests and 225 local link checks. No helper used. Native macOS and creative sign-off remain pending.
+- Next — run prompts/continue.md in one Astra session. Establish shared fixtures, begin 024 and advance 027, 025, 033 and offline 031 in parallel where feasible. Keep the unseen song for 043.
