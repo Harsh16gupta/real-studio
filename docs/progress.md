@@ -121,3 +121,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - Private browser review connects uploads, waveform trimming, exact auditions, timed lines, type and shot revisions, feedback, matched comparison, links and downloads.
 - `make check` passed 82 tests. Headless Chrome at 1360 and 390 px exercised keyboard sign-in, uploads, 2.5 s audition, two 540 × 960 drafts, refresh, comparison at 1 s and logout. API tests cover stale writes, invalid timing, path denial and unauthenticated playback. Local only.
 - One shot per browser draft. Physical phone, remote tunnel and independent accessibility review remain open. Next — 019 · Exercise campaign planning with ten synthetic songs. Keep production rollout gated on 016.
+
+## 2026-12-14 · 019 · Campaign planning rehearsal
+
+- `campaign` groups ranked revision-specific decisions, repeated footage, hooks and covers, separating editorial and artist copy. No scheduling or rendering.
+- `make check` passed 84 tests. Inspected ten distinct synthetic masters with colliding titles, one skipped, one pending permissions and seven repeat flags. A fresh process recovered the identical matrix. Tested withdrawn clearance and revision mismatch. Local only.
+- Production rollout is gated on creative review of 016. The operator must verify the agreement and provide the cover hash. Next — 020 · Record the included-use gate and close the local sprint audit.

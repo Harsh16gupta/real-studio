@@ -76,3 +76,7 @@ Choose an approved direction and music window in the song sheet, then validate t
 `real-studio package REVISION PREVIEW_RUN_ID MASTER_RUN_ID /private/review.md` decodes and verifies both runs, extracts three covers, joins the loop and writes a private ZIP with checksums. Include only notes intended for this private archive. Inspect the report for missing attribution, unresolved permission, clipping, rendered type outside the safe area and still or dark spans. The draft caption is generic. The archive records pending creative and phone approval and makes no publication request.
 
 See [private transfer setup](private-access.md) for local authenticated intake.
+
+## Campaign rehearsal
+
+`real-studio campaign /private/choices.json` reads a JSON array of preferred revisions. Each row needs a unique `song` ID, `title`, ISO `release` date, validated `revision`, `hook`, SHA-256 `cover_hash` and integer `priority` from 0 to 100. Optional `skip` preserves the item outside review. Set `cleared` and the exact `approved_revision` only after review. Provide `repeat_reason` for a deliberate visual or hook repeat. A separate `agreement` reference and `artist_copy` are required for official wording. Keep `editorial` independent and verify it manually. Neither review queue grants permission to post.

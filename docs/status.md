@@ -2,7 +2,7 @@
 
 See the [tracker](../specs/README.md) and [development log](progress.md) for checks and dependencies.
 
-**Next** — 019 · Exercise campaign planning with ten synthetic songs. Keep production rollout gated on 016.
+**Next** — 020 · Record the included-use gate and close the local sprint audit.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.
 
@@ -54,3 +54,5 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 - **017** — `serve` provides a single-owner upload API with expiring sessions, bounded resumable chunks and verified intake receipts. No port is opened by default on installation. Real remote device verification and independent security review remain pending. Keep local or use an authenticated private tunnel.
 
 - **018** — Private browser review connects uploads, waveform trimming, exact auditions, timed lines, type and shot revisions, feedback, matched comparison, links and downloads. One shot per browser draft. Physical phone, remote tunnel and independent accessibility review remain open.
+
+- **019** — `campaign` groups ranked revision-specific decisions, repeated footage, hooks and covers, separating editorial and artist copy. No scheduling or rendering. Production rollout is gated on creative review of 016. The operator must verify the agreement and provide the cover hash.

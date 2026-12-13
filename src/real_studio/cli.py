@@ -11,6 +11,7 @@ import typer
 
 from . import pinterest
 from .audio import moments
+from .campaign import campaign
 from .catalog import intake
 from .cues import cues
 from .delivery import package
@@ -105,3 +106,4 @@ register(treatments)
 register(batch)
 register(package)
 app.command("serve")(studio_server)
+register(campaign)
