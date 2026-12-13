@@ -43,16 +43,16 @@
 | [021](021-discovery.md) | Trend and reference discovery | 007 | Deferred |
 | [022](022-publication.md) | Optional publication handoff | 015, 019 | Deferred |
 | [023](023-analytics.md) | Performance review | 019 | Deferred |
-| [024](024-benchmark.md) | Lead · Reconstruct the V1 baseline | — | Ready |
-| [025](025-bulk-inspiration-intake.md) | B · Bulk inspiration intake | 002, 017 | Ready |
+| [024](024-benchmark.md) | Lead · Reconstruct the V1 baseline | — | Active · six originals reconciled, playback pending |
+| [025](025-bulk-inspiration-intake.md) | B · Bulk inspiration intake | 002, 017 | Active · observation contract |
 | [026](026-reference-analysis-and-search.md) | B · Reference analysis and search | 025 | Planned |
-| [027](027-song-map.md) | A · Song map | 009, 010 | Ready |
+| [027](027-song-map.md) | A · Song map | 009, 010 | Active · map contract |
 | [028](028-hook-selection-and-locks.md) | A · Hook selection and locks | 027 | Planned |
 | [029](029-creative-memory.md) | B · Creative memory | 026 | Planned |
 | [030](030-creative-director.md) | B · Creative director | 028, 029 | Planned |
-| [031](031-visual-research.md) | C · Visual research | 008 | Ready offline |
+| [031](031-visual-research.md) | C · Visual research | 008 | Active · offline only |
 | [032](032-shot-ranking-and-acquisition.md) | C · Shot ranking and acquisition | 007, 031 | Planned |
-| [033](033-typography-as-picture.md) | C · Typography as picture | 004, 011 | Ready |
+| [033](033-typography-as-picture.md) | C · Typography as picture | 004, 011 | Active · canvas contract |
 | [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Planned |
 | [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Planned |
 | [036](036-subject-aware-motion.md) | C · Subject-aware motion | 035 | Planned |

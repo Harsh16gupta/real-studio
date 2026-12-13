@@ -220,3 +220,7 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - Updated production requests and new song and reel sheets to capture hook priority, owner locks, intentional repeats and variations, including compositions built around type. Existing sheets remain untouched. These are planning aids only.
 - Generated a synthetic song and reel in a temporary workspace, inspected both sheets and confirmed a second invocation kept them. Extended regression assertions. Fedora passed lint, formatting, 96 tests and 225 local link checks. No helper used. Native macOS and creative sign-off remain pending.
 - Next — run prompts/continue.md in one Astra session. Establish shared fixtures, begin 024 and advance 027, 025, 033 and offline 031 in parallel where feasible. Keep the unseen song for 043.
+
+## 2026-12-14 · 024 · Baseline and V2 records
+
+Fedora baseline passed 96 tests. Focused contract and evidence checks passed, including changed, missing and mistimed inputs. All six private exports matched the recorded hashes and 30 fps frame counts. Inspected contact sheets, type events and edit recipes, saved observations and alternatives separately and rechecked all seven hashes. No listening or phone approval. Requested OpenCode Go Muse Spark 1.3 Contributor high or xhigh. Both listed, included usage, fallback controls and isolation unverified. No dispatch or substitute. Next implement 027/028 and 025 with offline 031 and 033. Fedora make check passed 98 tests.

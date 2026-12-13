@@ -16,3 +16,7 @@ Decisions change the next build. Historical [test results](progress.md), source 
 | D08 · Ownership | One Fedora checkout | Fedora and macOS share public code via main. One Astra lead integrates and pushes. Each host retains its own private workspace. |
 
 The draft V2 numbering overlapped existing 021–023. Keep those stable. Use [024–043](../specs/README.md) for new work. Future performance feedback stays in 023. Social discovery and posting remain deferred.
+
+## 2026-12-14 · 024 · Baseline and V2 records
+
+D09 · Link strict V2 records by typed content digest. Keep the v1 renderer schema separate and derive both scenes from one half-open sample range to avoid independent rounding.
