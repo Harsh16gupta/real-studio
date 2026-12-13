@@ -8,14 +8,14 @@ The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) �
 | --- | --- | --- | --- |
 | [000](000-foundation.md) | Production planning foundation | — | Verified |
 | [001](001-preflight.md) | Media preflight | 000 | Verified locally |
-| [002](002-intake.md) | Private local intake | 001 | Ready |
-| [003](003-selects.md) | Vertical shot selection | 002 | Planned |
-| [004](004-plan.md) | Editable reel plan | 002 | Planned |
+| [002](002-intake.md) | Private local intake | 001 | Verified locally |
+| [003](003-selects.md) | Vertical shot selection | 002 | Ready |
+| [004](004-plan.md) | Editable reel plan | 002 | Ready |
 | [005](005-preview.md) | One Midnight draft | 001, 003, 004 | Planned |
 | [006](006-pinterest.md) | Pinterest references | 000 | Offline verified, live pending |
 | [007](007-library.md) | Scene catalog and search | 002, 003 | Planned |
 | [008](008-stock.md) | Optional stock search | 002, 003 | External access pending |
-| [009](009-excerpts.md) | Musical moments and duration | 002 | Planned |
+| [009](009-excerpts.md) | Musical moments and duration | 002 | Ready |
 | [010](010-lyrics.md) | Editable multilingual lyric cues | 002, 009 | Planned |
 | [011](011-typography.md) | Advanced lyric motion | 005 | Planned |
 | [012](012-picture.md) | Continuity, transitions and grade | 005 | Planned |
@@ -23,7 +23,7 @@ The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) �
 | [014](014-jobs.md) | Caching, recovery and batch jobs | 005 | Planned |
 | [015](015-delivery.md) | Review and delivery package | 005 | Planned |
 | [016](016-benchmark.md) | Sirhaana v2 creative benchmark | 011, 012, 015 | Planned |
-| [017](017-private-access.md) | Private studio and remote intake | 002 | Planned |
+| [017](017-private-access.md) | Private studio and remote intake | 002 | Ready |
 | [018](018-review-ui.md) | Audition and edit in a browser | 005, 009, 017 | Planned |
 | [019](019-campaign.md) | Multi-song catalog and campaigns | 013, 014, 015, 016 | Planned |
 | [020](020-helper.md) | Optional development helper evaluation | 000 | Blocked on usage confirmation |

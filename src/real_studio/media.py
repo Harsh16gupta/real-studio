@@ -37,8 +37,7 @@ def probe(path: Path, binary=None):
             binary or tool("ffprobe"),
             "-v",
             "error",
-            "-protocol_whitelist",
-            "file",
+            *INPUT,
             "-show_streams",
             "-show_format",
             "-of",
@@ -46,3 +45,19 @@ def probe(path: Path, binary=None):
             path.absolute(),
         )
     )
+
+
+def digest(path: Path) -> str:
+    import hashlib
+
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+# Only self-contained media containers. No playlists, scripts or external resources.
+INPUT = (
+    "-protocol_whitelist",
+    "file",
+    "-format_whitelist",
+    "mov,mp4,m4a,3gp,3g2,mj2,matroska,webm,avi,wav,flac,mp3,ogg,aac,aiff,mpeg,mpegts",
+)

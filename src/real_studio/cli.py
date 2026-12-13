@@ -1,5 +1,8 @@
 """Create private production sheets without modifying media or prior decisions."""
 
+import json
+import sqlite3
+from functools import wraps
 from importlib.resources import files
 from pathlib import Path
 from typing import Annotated
@@ -7,6 +10,7 @@ from typing import Annotated
 import typer
 
 from . import pinterest
+from .catalog import intake
 from .preflight import preflight
 from .workspace import check_id, private_folder
 
@@ -59,3 +63,18 @@ def start(
 
 
 app.command()(preflight)
+
+
+def register(command):
+    @wraps(command)
+    def invoke(*args, **kwargs):
+        try:
+            typer.echo(json.dumps(command(*args, **kwargs), ensure_ascii=False, default=str))
+        except (OSError, sqlite3.Error, ValueError, RuntimeError) as exc:
+            typer.echo(f"{command.__name__} failed. {exc}", err=True)
+            raise typer.Exit(1) from exc
+
+    app.command()(invoke)
+
+
+register(intake)

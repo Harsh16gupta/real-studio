@@ -29,6 +29,7 @@ Media commands prefer explicit preflight paths, then repository-local `.tools/bi
 Both commands share one [song brief](src/real_studio/templates/song.md) and create separate [edit sheets](src/real_studio/templates/edit.md). Repeat a command to find existing files without changing them. Use short lowercase IDs. The default folder is `~/Videos/Real Studio/productions/song-01`. To change it, set `REAL_STUDIO_HOME` to an absolute private directory outside Git. Planning needs no media tools, provider keys or model connection.
 
 ## Find the right page
+n- [Media command guide](docs/cli.md)
 
 - [Production workflow](docs/workflow.md) and [requests to use in chat](prompts/production.md)
 - [Design system](docs/design-system.md) and [style defaults](configs/styles.toml)

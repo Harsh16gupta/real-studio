@@ -15,6 +15,8 @@ def private_path(*parts: str) -> Path:
     if not root.is_absolute():
         raise ValueError("REAL_STUDIO_HOME must be an absolute directory.")
     root = root.resolve()
+    if any(Path(p).name != p or p in ("", ".", "..") for p in parts):
+        raise ValueError("Invalid private path component")
     folder = root.joinpath(*parts)
     if folder.resolve() != folder or any(
         (p / ".git").exists() for p in (folder, *folder.parents)

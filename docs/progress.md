@@ -25,3 +25,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - Run `real-studio preflight --json` to exercise libass, libx264, AAC, probing and full decode. Use `--font` for each required family.
 - `make check` passed 34 tests. Checked the 1080 × 1920 CPU export, preview script shaping in three scripts, simulated encode and decode failures and cleanup. Requested Muse high or xhigh for difficult work. Catalog supports both. No execution or usage confirmed because included-only billing and isolation could not be established.
 - Acceleration is listed only. Instrument Serif is absent on the test host. Next — 002 · Implement private intake.
+
+## 2026-12-14 · 002 · Private intake
+
+- `intake` records one content hash and separate source IDs, permissions and attribution. `--copy` verifies a managed original.
+- `make check` passed 38 tests. Inspected SQLite roles and compared source and copy SHA-256. Tested Unicode, repeats, interrupted copy, damaged and missing files. Local execution only.
+- Evidence records are operator assertions. No live uploads. Next — 003 and 004 · Build contact sheets and validated plans. Music analysis can use the same IDs.

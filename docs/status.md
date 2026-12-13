@@ -2,7 +2,7 @@
 
 See the [tracker](../specs/README.md) and [development log](progress.md) for checks and dependencies.
 
-**Next** — 002 · Implement private intake.
+**Next** — 003 and 004 · Build contact sheets and validated plans. Music analysis can use the same IDs.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.
 
@@ -22,3 +22,5 @@ The private workflow can continue via accessible chat attachments. The page can 
 OpenCode lists the requested Muse Contributor model and high and xhigh variants. Included usage and fallback controls are unconfirmed. No helper was run this sprint.
 
 - **001** — Run `real-studio preflight --json` to exercise libass, libx264, AAC, probing and full decode. Use `--font` for each required family. Acceleration is listed only. Instrument Serif is absent on the test host.
+
+- **002** — `intake` records one content hash and separate source IDs, permissions and attribution. `--copy` verifies a managed original. Evidence records are operator assertions. No live uploads.
