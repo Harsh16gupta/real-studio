@@ -109,3 +109,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - Three illustrated rehearsals and three child revisions use matched master intervals. Private review notes record timecoded differences against earlier edits.
 - `make check` passed 78 tests. All six private previews decoded at 30 fps. Examined opening, middle and late samples for each comparison and retained originals. No helper or media publication.
 - Rehearsals only. Original takes, handwritten treatment, performer mask, normal-speed audio, spelling, phone preference and creative sign-off remain pending. Next — 017 · Implement authenticated resumable intake and verify local failures.
+
+## 2026-12-14 · 017 · Loopback transfer service
+
+- `serve` provides a single-owner upload API with expiring sessions, bounded resumable chunks and verified intake receipts. No port is opened by default on installation.
+- `make check` passed 81 tests. Inspected an authenticated synthetic transfer. Tested reconnect, duplicate chunks, invalid type, bad checksum, traversal, unauthorized requests and quota exhaustion. Fixed an unsupported 507 error mapping. Local only.
+- Real remote device verification and independent security review remain pending. Keep local or use an authenticated private tunnel. Next — 018 · Build the private review and revision interface.

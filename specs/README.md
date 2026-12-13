@@ -23,8 +23,8 @@ The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) �
 | [014](014-jobs.md) | Caching, recovery and batch jobs | 005 | Batch stages tested, intermediate picture reuse pending |
 | [015](015-delivery.md) | Review and delivery package | 005 | Private archive tested, review pending |
 | [016](016-benchmark.md) | Sirhaana v2 creative benchmark | 011, 012, 015 | Rehearsed only, creative acceptance pending |
-| [017](017-private-access.md) | Private studio and remote intake | 002 | Ready |
-| [018](018-review-ui.md) | Audition and edit in a browser | 005, 009, 017 | Planned |
+| [017](017-private-access.md) | Private studio and remote intake | 002 | Loopback API tested, device pending |
+| [018](018-review-ui.md) | Audition and edit in a browser | 005, 009, 017 | Ready for local testing |
 | [019](019-campaign.md) | Multi-song catalog and campaigns | 013, 014, 015, 016 | Planned |
 | [020](020-helper.md) | Optional development helper evaluation | 000 | Blocked on usage confirmation |
 | [021](021-discovery.md) | Trend and reference discovery | 007 | Deferred |

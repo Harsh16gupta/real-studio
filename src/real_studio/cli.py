@@ -22,6 +22,7 @@ from .preflight import preflight
 from .render import render
 from .scenes import scan, search
 from .selects import select
+from .server import studio_server
 from .stock import stock
 from .typeproof import typeproof
 from .workspace import check_id, private_folder
@@ -103,3 +104,4 @@ register(loop)
 register(treatments)
 register(batch)
 register(package)
+app.command("serve")(studio_server)

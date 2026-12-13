@@ -74,3 +74,5 @@ Choose an approved direction and music window in the song sheet, then validate t
 ## Review package
 
 `real-studio package REVISION PREVIEW_RUN_ID MASTER_RUN_ID /private/review.md` decodes and verifies both runs, extracts three covers, joins the loop and writes a private ZIP with checksums. Include only notes intended for this private archive. Inspect the report for missing attribution, unresolved permission, clipping, rendered type outside the safe area and still or dark spans. The draft caption is generic. The archive records pending creative and phone approval and makes no publication request.
+
+See [private transfer setup](private-access.md) for local authenticated intake.

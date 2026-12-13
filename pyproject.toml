@@ -5,10 +5,12 @@ description = "Local production planning for music reels"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "flask>=3.1,<4",
     "fonttools>=4,<5",
     "pillow>=11,<14",
     "pydantic>=2.10,<3",
     "typer>=0.15,<1",
+    "waitress>=3,<4",
 ]
 
 [project.scripts]
