@@ -13,7 +13,7 @@ from .audio import moments
 from .catalog import database
 from .jobs import batch, replace
 from .pinterest import normalize
-from .plan import Line, Strict, Time, store_json, validate
+from .plan import Line, Strict, Time, save_plan, store_json
 from .speech import transcribe
 from .workspace import check_id, private_path
 
@@ -51,14 +51,15 @@ def attach(app):
     @app.get("/library")
     def library():
         with database() as db:
-            rows = db.execute("""SELECT id,role,attribution,streams FROM asset
-              JOIN content USING(hash) WHERE approved=1 AND role IN ('music','footage')
+            rows = db.execute("""SELECT id,role,attribution,label,streams FROM asset
+              JOIN content USING(hash) LEFT JOIN browser_upload ON asset_id=asset.id
+              WHERE (approved=1 OR asset_id IS NOT NULL) AND role IN ('music','footage')
               ORDER BY asset.rowid DESC""")
             return [
                 dict(
                     id=r["id"],
                     role=r["role"],
-                    label=r["attribution"],
+                    label=r["label"] or r["attribution"],
                     duration=json.loads(r["streams"])[
                         "audio" if r["role"] == "music" else "video"
                     ]["ms"],
@@ -149,7 +150,7 @@ def attach(app):
                 locks=["music"],
             )
             path = private_path("productions", "review", "inputs", uuid4().hex + ".json")
-            rev = validate(store_json(path, plan))["revision"]
+            rev = save_plan(store_json(path, plan), preview=True)["revision"]
             if entry.parent == rev:
                 abort(409)
             result = batch([rev])[0]["preview"]

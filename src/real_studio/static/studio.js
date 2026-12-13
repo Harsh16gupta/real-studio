@@ -5,13 +5,13 @@ const say = text => el("status").textContent = text;
 let versions = [], selected = 0, wave = [], assets = [];
 const value = id => el(id).value;
 const number = id => Number(value(id));
-async function api(path, body, method = body === undefined ? "GET" : "POST") {
+async function api(path, body, method = body === undefined ? "GET" : "POST", invalid) {
   const response = await fetch(path, {method, body, headers: {"X-Studio":"1"}});
   if (!response.ok) {
     if (response.status === 401) session(false);
-    const messages = {401:"Enter the current terminal code.",409:"Revision or upload conflict. Refresh before continuing.",
+    const messages = {400:invalid,401:"Enter the current terminal code.",409:"Revision or upload conflict. Refresh before continuing.",
       422:"Checksum mismatch. Select the original file again.",507:"Not enough disk space."};
-    throw Error(messages[response.status] || "Check the file, permission, font and timing. Both tracks must cover the edit.");
+    throw Error(messages[response.status] || "Check the file, font and timing. Both tracks must cover the edit.");
   }
   return response.json();
 }
@@ -27,7 +27,7 @@ function handle(fn) {
     const button = event?.submitter;
     if (button) button.disabled = true;
     try {await fn();} catch (e) {say(e.message);}
-    finally {if (button) button.disabled = false;}
+    finally {if (button) button.disabled = false; updateControls();}
   };
 }
 const form = (id,fn) => el(id).onsubmit = handle(fn);
@@ -36,24 +36,83 @@ form("login", async () => {
   await load();
 });
 el("logout").onclick = handle(async () => {await api("/logout","");location.reload();});
-async function load() {
-  assets = await api("/library");
-  session(true);
-  for (const field of ["music","footage"]) {
-    el(field).replaceChildren(...assets.filter(a => a.role === field)
-      .map(a => new Option((a.label || field)+" · "+a.id.slice(0,6)+" · "+(a.duration/1000).toFixed(2)+" s",a.id)));
-  }
-  await historyForTrack();
-  say(assets.length ? "Private library ready." : "Import approved music and footage to begin.");
+const durationOf = field => assets.find(a=>a.id===value(field))?.duration || 0;
+const seconds = ms => Number((ms/1000).toFixed(3))+" s";
+const renderButton = document.querySelector("#edit .primary");
+let rendering = false;
+function updateControls() {
+  const song = value("music"), clip = value("footage");
+  el("audition").hidden = el("edit").hidden = !song;
+  el("guide").textContent = !song ? "Add a song to choose a section and listen to it."
+    : !clip ? "You can listen now. Add a video clip to render a reel." : "";
+  el("guide").hidden = !!(song && clip);
+  const remaining = durationOf("footage") - number("source");
+  const length = number("end") - number("start");
+  let issue = "";
+  if (song && (length <= 0 || number("start") < 0 || number("end") > durationOf("music")))
+    issue = "Choose a section inside the song with the end after the start.";
+  else if (clip && remaining <= 0) issue = "Move the video start inside the clip.";
+  else if (clip && length > remaining)
+    issue = "Trim the song selection to "+seconds(remaining)+" or choose a longer video.";
+  el("window").textContent = seconds(number("start"))+" – "+seconds(number("end"));
+  el("timing").textContent = issue;
+  el("timing").hidden = !issue;
+  renderButton.disabled = rendering || !song || !clip || !!issue;
 }
-form("upload", async () => {
-  const f = el("file").files[0];
-  if (f.size > 512*1024*1024) throw Error("Choose a file up to 512 MiB.");
+function automaticLength() {
+  const remaining = durationOf("footage") - number("source");
+  return Math.min(18000, durationOf("music"), remaining > 0 ? remaining : Infinity);
+}
+function changeClip() {
+  el("source").value = 0;
+  if (value("music") && !versions.length && audio.hidden && value("mode")==="auto")
+    trim(0,automaticLength());
+  updateControls();
+}
+el("footage").onchange = changeClip;
+el("source").oninput = updateControls;
+
+async function load(added) {
+  assets = await api("/library");
+  const song = value("music");
+  for (const field of ["music","footage"]) {
+    const list = assets.filter(a => a.role === field);
+    const chosen = list.find(a => a.id === added) || list.find(a => a.id === value(field));
+    const kind = field==="music" ? "Song" : "Clip";
+    el(field).replaceChildren(...list.map((a,i) =>
+      new Option((a.label || kind+" "+(list.length-i))+" · "+seconds(a.duration),a.id)));
+    if (chosen) el(field).value = chosen.id;
+    el(field).parentElement.hidden = !list.length;
+  }
+  if (added && !assets.some(a=>a.id===added)) throw Error("Upload saved. Restart the studio to refresh your library.");
+  if (!added || song !== value("music")) await historyForTrack();
+  else if (added === value("footage")) changeClip();
+  updateControls();
+  session(true);
+  say("");
+}
+const addButtons = document.querySelectorAll(".add");
+for (const button of addButtons) button.onclick = () => {
+  const file = el("file");
+  file.dataset.role = button.dataset.role;
+  file.accept = {music:"audio/*,video/*",footage:"video/*",reference:"audio/*,video/*"}[button.dataset.role];
+  file.value = "";
+  file.click();
+};
+el("file").onchange = handle(async () => {
+  const file = el("file"), f = file.files[0];
+  if (!f) return;
+  for (const button of addButtons) button.disabled = true;
+  try {await upload(f,file.dataset.role);}
+  finally {for (const button of addButtons) button.disabled = false;}
+});
+async function upload(f,role) {
+  if (!f.size || f.size > 512*1024*1024) throw Error("Choose a nonempty file up to 512 MiB.");
   say("Verifying original…");
   const hash = await crypto.subtle.digest("SHA-256",await f.arrayBuffer());
   const sha256 = Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,"0")).join("");
-  const metadata = {sha256,size:f.size,role:value("role"),attribution:value("credit"),
-    evidence:value("evidence"),approved:el("approved").checked};
+  const label = Array.from(f.name.replace(/\.[^.]+$/, "").replace(/[\\/\x00-\x1f]/g," ").trim()).slice(0,200).join("");
+  const metadata = {sha256,size:f.size,role,label};
   let state = await api("/uploads",JSON.stringify(metadata));
   const url = "/uploads/"+state.id;
   while (state.offset < f.size) {
@@ -61,11 +120,15 @@ form("upload", async () => {
     state = await api(url+"?offset="+state.offset,f.slice(state.offset,state.offset+1048576),"PUT");
   }
   say("Checking streams…");
-  await api(url,""); el("upload").reset(); await load();
-  say(metadata.approved ? "Verified and added to the library." : "Saved without edit clearance.");
-});
+  const expected = {music:"a song with an audio track",footage:"a playable video clip",reference:"playable audio or video"};
+  const receipt = await api(url,"","POST","Couldn’t open this file. Choose "+expected[role]+".");
+  if (role==="reference") {say("Reference saved separately.");return;}
+  await load(receipt.asset);
+  say(role==="music" ? "Song selected." : "Video selected.");
+}
 function paint() {
   const canvas = document.querySelector("canvas"), ctx = canvas.getContext("2d");
+  canvas.hidden = !wave.length;
   ctx.clearRect(0,0,canvas.width,canvas.height);
   const peak = Math.max(.001,...wave);
   const bins = wave.length ? wave : Array(180).fill(0);
@@ -78,16 +141,37 @@ function paint() {
 function trim(a,b) {
   el("start").value=el("left").value=a;
   el("end").value=el("right").value=b;
-  paint();
+  paint();updateControls();
 }
-el("mode").onchange=()=>el("duration").disabled=value("mode")!=="exact";
+el("mode").onchange=()=>{
+  const exact = value("mode")==="exact";
+  el("duration").disabled = el("duration").parentElement.hidden = !exact;
+  el("window").hidden = exact;
+  el("timeline").hidden = value("mode")!=="trim";
+  if(exact) {
+    el("duration").value = automaticLength()/1000;
+    el("duration").oninput();
+  }
+};
+el("duration").oninput=()=>{
+  audio.pause();audio.hidden=true;el("choices").replaceChildren();
+  const length=Math.round(number("duration")*1000);
+  const start=Math.max(0,Math.min(number("start"),durationOf("music")-length));
+  trim(start,start+length);
+};
 for (const id of ["left","right","start","end"]) el(id).oninput=()=>{
   el("mode").value="trim";el("mode").onchange();
+  audio.pause();audio.hidden=true;el("choices").replaceChildren();
   trim(number(id==="left"?"left":"start"),number(id==="right"?"right":"end"));
 };
 form("audition",async ()=>{
   const music=value("music"), options={music};
-  if(value("mode")==="exact")options.duration=Math.round(number("duration")*1000);
+  if(value("mode")==="auto")options.duration=automaticLength();
+  if(value("mode")==="exact") {
+    options.duration=Math.round(number("duration")*1000);
+    if(!options.duration || options.duration>durationOf("music"))
+      throw Error("Choose a duration up to "+seconds(durationOf("music"))+".");
+  }
   if(value("mode")==="trim")Object.assign(options,{start:number("start"),end:number("end")});
   say("Analyzing music…");
   const response=await api("/auditions",JSON.stringify(options));
@@ -95,9 +179,10 @@ form("audition",async ()=>{
   wave=response.wave;
   function choose(row) {
     trim(row.start,row.end);audio.src="/listen/"+row.audition;audio.hidden=false;
-    say((response.weak?"Weak onset evidence. ":"")+row.entrance+" · peak at "+row.peak_ms+" ms · "+row.ending);
+    say("Selected "+seconds(row.start)+" – "+seconds(row.end)+".");
+    audio.play().catch(()=>say("Press play to hear your selection."));
   }
-  el("choices").replaceChildren(...response.candidates.map(row=>{
+  el("choices").replaceChildren(...(response.candidates.length>1 ? response.candidates : []).map(row=>{
     const b=document.createElement("button"); b.type="button";
     b.textContent=(row.start/1000).toFixed(2)+" – "+(row.end/1000).toFixed(2)+" s";
     b.onclick=()=>choose(row);return b;
@@ -108,21 +193,22 @@ async function historyForTrack() {
   wave=[];audio.pause();audio.hidden=true;el("choices").replaceChildren();
   const id=value("music"), length=assets.find(a=>a.id===id)?.duration || 1000;
   el("left").max=el("right").max=length;
-  trim(0,Math.min(18000,length));
+  el("proposal").textContent="";el("accept").hidden=true;
+  el("mode").value="auto";el("mode").onchange();
   const rows=id?await api("/drafts/"+id):[];
   if(value("music")!==id)return;
   versions=rows;
-  el("versions").replaceChildren(...rows.map((r,i)=>new Option("Draft "+(rows.length-i)+" · "+r.revision.slice(0,8),i)));
+  el("versions").replaceChildren(...rows.map((r,i)=>new Option("Draft "+(rows.length-i),i)));
   el("count").textContent=rows.length+" SAVED";
   show(0,false);
 }
 el("music").onchange=handle(historyForTrack);
 function show(i,compare) {
   const row=versions[i];
-  el("empty").hidden=!!row;video.hidden=el("download").hidden=!row;
+  el("review").hidden=!row;el("empty").hidden=!!row;video.hidden=el("download").hidden=!row;
   el("feedback").textContent=row?.note || "";
   el("compare").disabled=versions.length<2;
-  if(!row){video.removeAttribute("src");video.load();el("edit").reset();return;}
+  if(!row){video.removeAttribute("src");video.load();el("edit").reset();trim(0,automaticLength());return;}
   const cue=compare ? versions[selected].start/1000 + video.currentTime : row.start/1000;
   if(compare && (cue*1000<row.start || cue*1000>=row.end))throw Error("No shared cue at this position.");
   const playing=compare && !video.paused;
@@ -146,9 +232,14 @@ form("edit",async ()=>{
   const data={parent:versions[0]?.revision || null,music:value("music"),footage:value("footage"),
     start:number("start"),end:number("end"),source:number("source"),lines,font:value("font"),
     size:number("size"),y:number("y")/100,note:value("note")};
-  if(!data.music || !data.footage)throw Error("Select approved music and a shot.");
+  if(rendering || !data.music || !data.footage || !el("timing").hidden)return;
   say("Rendering and checking the draft…");
-  await api("/drafts",JSON.stringify(data)); await historyForTrack();say("Draft saved privately.");
+  rendering=true;
+  try {
+    await api("/drafts",JSON.stringify(data));
+    if (value("music")===data.music) await historyForTrack();
+    say("Draft saved privately.");
+  } finally {rendering=false;}
 });
 form("reference",async ()=>{
   const rows=await api("/references/"+encodeURIComponent(value("song")));

@@ -69,7 +69,7 @@ def stage(key, name, execute, job, log):
 def execute_job(revision, request):
     data = snapshot(revision)
     plan = Plan.model_validate(data["plan"])
-    if resolve(plan) != data:
+    if resolve(plan, preview=request == "preview") != data:
         raise ValueError("Changed inputs require revalidation")
     versions = [run(tool(k), "-version").decode().split()[2] for k in ("ffmpeg", "ffprobe")]
     code = fingerprint([digest(p) for p in sorted(Path(__file__).parent.glob("*.py"))])
@@ -99,7 +99,9 @@ def execute_job(revision, request):
     def analysis(key):
         from .audio import analyze
 
-        path, _ = analyze(asset(plan.music, "music", verify=False))
+        path, _ = analyze(
+            asset(plan.music, "music", verify=False, preview=request == "preview")
+        )
         return [path]
 
     cached("analysis", data["hashes"][plan.music], analysis)

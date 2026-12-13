@@ -32,6 +32,8 @@ def database():
               id TEXT PRIMARY KEY, hash TEXT REFERENCES content(hash), path TEXT,
               role TEXT, origin TEXT, attribution TEXT, evidence TEXT, approved INTEGER,
               UNIQUE(hash,path,role,origin,attribution,evidence,approved))""")
+            db.execute("""CREATE TABLE IF NOT EXISTS browser_upload(
+              asset_id TEXT PRIMARY KEY REFERENCES asset(id), label TEXT NOT NULL)""")
             yield db
     finally:
         db.close()
@@ -113,15 +115,20 @@ def managed(path, key):
     return dest
 
 
-def asset(identifier, role=None, verify=True):
+def asset(identifier, role=None, verify=True, *, preview=False):
     with database() as db:
         row = db.execute(
-            "SELECT * FROM asset JOIN content USING(hash) WHERE id=?", (identifier,)
+            """SELECT asset.*, streams, browser_upload.asset_id AS uploaded
+            FROM asset JOIN content USING(hash)
+            LEFT JOIN browser_upload ON asset_id=asset.id WHERE asset.id=?""",
+            (identifier,),
         ).fetchone()
     if not row:
         raise ValueError("Unknown asset")
     result = dict(row)
-    if role and (row["role"] != role or not row["approved"]):
+    uploaded = result.pop("uploaded")
+    private_preview = preview and uploaded and role in ("music", "footage")
+    if role and (row["role"] != role or not (row["approved"] or private_preview)):
         raise ValueError(f"Requires approved {role} with separate evidence")
     if verify and digest(Path(row["path"])) != row["hash"]:
         raise ValueError("Source has changed. Import a new version")

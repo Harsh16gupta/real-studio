@@ -55,7 +55,7 @@ def transcribe(
         from faster_whisper import WhisperModel
     except ImportError as exc:
         raise ValueError("Install the optional speech extra or import cues") from exc
-    src = asset(identifier, "music")
+    src = asset(identifier, "music", preview=True)
     stream = src["streams"]["audio"]
     if end is None:
         end = stream["ms"]

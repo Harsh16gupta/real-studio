@@ -1,7 +1,7 @@
 :root{color-scheme:dark;--line:#374041;--amber:#f1bb81;--muted:#abbab9}
 *{box-sizing:border-box} [hidden]{display:none!important}
 body{margin:auto;max-width:1180px;background:#101618;color:#fbf5ea;font:16px/1.45 system-ui,sans-serif;padding:0 4vw 5rem}
-header,.bar,.check{display:flex;align-items:center;gap:1rem;justify-content:space-between}
+header,.bar{display:flex;align-items:center;gap:1rem;justify-content:space-between}
 header{border-bottom:1px solid var(--line);padding:1.1rem 0;font-weight:650;letter-spacing:-.4px;font-size:1.3rem}
 .mark,a,summary,#status{color:var(--amber)}
 .small,#count{font:600 .73rem/1.5 ui-monospace,monospace;letter-spacing:2px;color:#abc7c3}
@@ -17,7 +17,6 @@ aside{position:sticky;top:3.2rem}
 label{display:block;color:var(--muted);font-size:.85rem;margin:.55rem 0}
 input,select,button,textarea{color:inherit;font:inherit;min-height:43px;border:1px solid #465252;background:#12191b;border-radius:8px;padding:.55rem .7rem}
 input,textarea,select,audio{display:block;width:100%;margin-top:.32rem;color:#f6f4ea;font-size:1rem;accent-color:var(--amber)}
-input[type=checkbox]{width:auto;margin:0}.check{justify-content:start}
 button{font-weight:600;cursor:pointer}button:disabled,input:disabled{opacity:.48}
 :focus-visible{outline:3px solid #93d9d0;outline-offset:3px}
 button:hover:enabled{border-color:var(--amber)}.primary{color:#211812;background:var(--amber);border:0;width:100%;margin-top:.65rem}
@@ -29,3 +28,15 @@ video{width:100%;height:100%;min-height:0}#empty{font:italic 1.1rem Georgia;colo
 #links a{display:block;margin:.8rem 0}#feedback,#links{overflow-wrap:anywhere}
 @media(max-width:740px){main{display:flex;flex-direction:column}section,aside{width:100%}aside{position:static}header .small{display:none}#login{margin-top:6vh}.bar{gap:.35rem}.screen{max-height:58vh}}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#e7ceab;font-size:.96rem}
+.add{width:100%;color:var(--amber);background:#262421;border-color:#776048;min-height:50px}
+.add:hover:enabled{background:#322d26}
+#sources>*{min-width:0}
+#guide,details p{color:var(--muted);font-size:.92rem;margin:.6rem 0 1rem}
+#timing{color:var(--amber);font-size:.92rem}
+#edit details{margin:.55rem 0;border-bottom:none;padding:.65rem 0}
+#edit .primary{min-height:50px}
+#status:empty{margin:0;background:none}
+button:disabled{cursor:default}
+@media(max-width:520px){#sources{grid-template-columns:1fr}#sources label{margin-bottom:0}.trio{grid-template-columns:1fr 1fr}.trio label:first-child{grid-column:1/-1}}
+#window{align-self:end;min-height:43px;display:flex;align-items:center;justify-content:center;color:var(--muted);margin-bottom:.55rem;font-variant-numeric:tabular-nums}
+#audition>button{width:100%;margin-top:.45rem}

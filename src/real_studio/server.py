@@ -20,7 +20,7 @@ from pydantic import Field
 from waitress import create_server
 from werkzeug.exceptions import HTTPException
 
-from .catalog import intake
+from .catalog import database, intake
 from .jobs import replace
 from .media import digest
 from .plan import Key, Strict
@@ -35,9 +35,14 @@ class Transfer(Strict):
     sha256: Key
     size: int = Field(gt=0, le=MAX_SIZE)
     role: Literal["music", "footage", "reference"]
+    label: str = Field(default="", max_length=200, pattern=r"^[^/\\\x00-\x1f]*$")
     attribution: str = Field(default="", max_length=250)
     evidence: str = Field(default="", max_length=500)
     approved: bool = False
+
+    def identity(self):
+        # A rename should resume the same transfer, without changing the saved label.
+        return self.model_dump(exclude={"label"})
 
 
 class InsufficientStorage(HTTPException):
@@ -50,9 +55,48 @@ def reserve(path, size):
         raise InsufficientStorage()
 
 
+def register_upload(db, receipt, label):
+    # A receipt identifies one completed source, even if several roles share its bytes.
+    db.execute(
+        """INSERT OR IGNORE INTO browser_upload(asset_id,label)
+        SELECT id, ? FROM asset WHERE id=? AND hash=? AND origin='private upload'
+        AND role IN ('music','footage')""",
+        (label, receipt["asset"], receipt["sha256"]),
+    )
+
+
+def recover_uploads():
+    """Index receipts from earlier versions without changing source permissions."""
+    with database() as db:
+        missing = db.execute("""SELECT 1 FROM asset LEFT JOIN browser_upload ON asset_id=id
+            WHERE origin='private upload' AND role IN ('music','footage')
+            AND asset_id IS NULL LIMIT 1""").fetchone()
+        if not missing:
+            return
+        for path in private_path("inbox", "transfers").glob("*/receipt.json"):
+            if not re.fullmatch("[0-9a-f]{32}", path.parent.name):
+                continue
+            try:
+                receipt = json.loads(
+                    private_path(
+                        "inbox", "transfers", path.parent.name, "receipt.json"
+                    ).read_bytes()
+                )
+                if receipt["id"] != path.parent.name:
+                    continue
+                if not re.fullmatch("[0-9a-f]{32}", receipt["asset"]) or not re.fullmatch(
+                    "[0-9a-f]{64}", receipt["sha256"]
+                ):
+                    continue
+                register_upload(db, receipt, "")
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+
+
 def create_app(passcode, port=8787):
     if len(passcode) < 24:
         raise ValueError("Use a random access code")
+    recover_uploads()
     app = Flask(__name__)
     app.config.update(MAX_CONTENT_LENGTH=CHUNK, TRUSTED_HOSTS=["127.0.0.1", "localhost"])
     sessions = {}
@@ -120,13 +164,17 @@ def create_app(passcode, port=8787):
         root = private_path("inbox", "transfers")
         root.mkdir(exist_ok=True, parents=True, mode=0o700)
         with transfers:
+            identity = spec.identity()
             for p in root.iterdir():
                 if not re.fullmatch("[0-9a-f]{32}", p.name) or p.is_symlink() or not p.is_dir():
                     continue
                 meta = private_path("inbox", "transfers", p.name, "request.json")
                 partial = private_path("inbox", "transfers", p.name, "data")
                 receipt = private_path("inbox", "transfers", p.name, "receipt.json")
-                if meta.exists() and json.loads(meta.read_bytes()) == spec.model_dump():
+                if (
+                    meta.exists()
+                    and Transfer.model_validate_json(meta.read_bytes()).identity() == identity
+                ):
                     if receipt.exists():
                         return json.loads(receipt.read_bytes())
                     if partial.exists():
@@ -199,6 +247,8 @@ def create_app(passcode, port=8787):
             )
             result = dict(id=uid, offset=offset, asset=item["id"], sha256=spec.sha256)
             replace(file("receipt.json"), result)
+            with database() as db:
+                register_upload(db, result, spec.label)
             path.unlink()
             return result
 

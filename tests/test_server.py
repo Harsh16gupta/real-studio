@@ -131,3 +131,83 @@ def test_auto_port_matches_login_origin(monkeypatch):
     assert result.exit_code == 0
     assert f"http://127.0.0.1:{bound[0]}" in result.output
     assert "Session code" in result.output
+
+
+def upload(client, clip, role, **kwargs):
+    data = clip.read_bytes()
+    started = begin(client, data, role=role, **kwargs)
+    assert started.status_code == 201
+    url = "/uploads/" + started.json["id"]
+    assert client.put(url + "?offset=0", data=data).status_code == 200
+    result = client.post(url)
+    assert result.status_code == 200
+    return result.json
+
+
+def test_browser_preview_only(client, clip):
+    from real_studio.catalog import intake
+    from real_studio.jobs import batch
+    from real_studio.render import render
+
+    music = upload(client, clip, "music", label="New song")["asset"]
+    shot = upload(client, clip, "footage", label="Clip")["asset"]
+    reference = upload(client, clip, "reference")["asset"]
+    other = intake(clip, "footage", "private upload")["id"]
+    library = client.get("/library").json
+    assert {a["id"]: a["label"] for a in library} == {music: "New song", shot: "Clip"}
+    for ident in (music, shot):
+        row = asset(ident)
+        assert not any(row[k] for k in ("approved", "evidence", "attribution"))
+    for ident in (shot, reference, other):
+        assert client.post("/auditions", json={"music": ident}).status_code == 400
+    draft = dict(
+        music=music,
+        footage=shot,
+        start=0,
+        end=1000,
+        lines=[],
+        font="Noto Serif",
+        size=82,
+        y=0.4,
+        note="",
+    )
+    for ident in (reference, other, music):
+        assert client.post("/drafts", json=draft | dict(footage=ident)).status_code == 400
+    revision = client.post("/drafts", json=draft).json["revision"]
+    with pytest.raises(ValueError, match="approved music"):
+        batch([revision], request="final")
+    with pytest.raises(ValueError, match="approved music"):
+        render(revision, final=True)
+    approved = intake(clip, "music", "test", approved=True, evidence="fixture")["id"]
+    revision = client.post("/drafts", json=draft | dict(music=approved)).json["revision"]
+    with pytest.raises(ValueError, match="approved footage"):
+        render(revision, final=True)
+
+
+def test_old_song_recovered_on_restart(client, clip, room):
+    import json
+
+    from real_studio.catalog import database
+
+    old = upload(client, clip, "music")
+    meta = room / "inbox" / "transfers" / old["id"] / "request.json"
+    info = json.loads(meta.read_bytes())
+    info.pop("label")
+    meta.write_text(json.dumps(info))
+    with database() as db:
+        db.execute("DROP TABLE browser_upload")
+    assert client.get("/library").json == []
+    server.create_app("z" * 32)
+    assert client.get("/library").json == [
+        dict(id=old["asset"], role="music", label="", duration=2000)
+    ]
+    assert client.post("/auditions", json=dict(music=old["asset"])).status_code == 200
+    assert begin(client, clip.read_bytes(), role="music", label="Renamed").json == old
+    assert not asset(old["asset"])["approved"]
+
+
+def test_upload_label_and_approval(client):
+    for label in ("/tmp/a", "a\\b", "song\nname", "x" * 201):
+        assert begin(client, b"a", label=label).status_code == 400
+    assert begin(client, b"a", role="music", approved=True).status_code == 400
+    assert begin(client, b"a", role="reference", approved=True, evidence="a").status_code == 400

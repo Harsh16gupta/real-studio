@@ -156,7 +156,7 @@ def snapshot(key):
     return data
 
 
-def resolve(plan):
+def resolve(plan, *, preview=False):
     data = plan.model_dump()
     if not plan.style.motion:
         data["style"].pop("motion")
@@ -170,14 +170,14 @@ def resolve(plan):
         for k in prior["locks"]:
             if prior[k] != data[k] or k not in plan.locks:
                 raise ValueError(f"Locked parent field {k}")
-    music = asset(plan.music, "music")
+    music = asset(plan.music, "music", preview=preview)
     if plan.offset + plan.length > music["streams"]["audio"]["ms"]:
         raise ValueError("offset exceeds master range")
     sources = {plan.music: music}
     crops = []
     for i, s in enumerate(plan.shots):
         if s.asset not in sources:
-            sources[s.asset] = asset(s.asset, "footage")
+            sources[s.asset] = asset(s.asset, "footage", preview=preview)
         if s.asset == plan.music:
             raise ValueError("shots require a separate footage record")
         video = sources[s.asset]["streams"]["video"]
@@ -208,7 +208,11 @@ def resolve(plan):
 
 def validate(path: Path):
     """Resolve a private plan and print its immutable revision ID."""
-    result = resolve(Plan.model_validate_json(path.read_bytes()))
+    return save_plan(path, preview=False)
+
+
+def save_plan(path, *, preview):
+    result = resolve(Plan.model_validate_json(path.read_bytes()), preview=preview)
     revision = fingerprint(result)
     location = store_json(private_path("productions", "plans", revision + ".json"), result)
     return dict(revision=revision, snapshot=location, frames=result["frames"])

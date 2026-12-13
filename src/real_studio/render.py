@@ -269,7 +269,7 @@ def render(revision: str, final: bool = False):
 def render_resolved(revision, final, track=None):
     data = snapshot(revision)
     plan = Plan.model_validate(data["plan"])
-    if resolve(plan) != data:
+    if resolve(plan, preview=not final) != data:
         raise ValueError("Sources or fonts changed. Revalidate the plan")
     dest = private_path("productions", "renders", revision, uuid4().hex)
     dest.parent.mkdir(parents=True, exist_ok=True)

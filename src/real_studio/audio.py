@@ -151,7 +151,7 @@ def moments(
     end: int | None = None,
 ):
     """Rank excerpts or audition exact locked boundaries in master milliseconds."""
-    src = asset(identifier, "music")
+    src = asset(identifier, "music", preview=True)
     path, data = analyze(src)
     stream = src["streams"]["audio"]
     rate = int(stream["sample_rate"])

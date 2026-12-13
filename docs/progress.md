@@ -195,3 +195,10 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - Reserved the loopback socket before creating the session and passed that socket to Waitress. Busy ports now produce a recovery message without a code. `serve --port 0` selects an available port and uses it for both the browser URL and login checks.
 - Verification — launched the CLI on Fedora using port 8788 and an automatically assigned port. Both served the page and accepted login. Duplicate starts failed cleanly without affecting either active server. `make check` passed lint, formatting and 93 tests. No helper used.
 - Next — confirm startup on the Mac. Physical remote-device verification and the private 005 creative review remain open.
+
+## 2026-12-14 · 017 and 018 · Simplify private imports and recover hidden songs
+
+- Replaced the role, credit and clearance form with Add song and Add video. Kept reference uploads separate. Show file labels or numbered legacy entries, preserve edits on video import, and explain missing or short clips. Manual timing and styling controls open on demand.
+- Indexed completed browser receipts by source ID and hash, including earlier transfers. Auditions, local timing suggestions and previews can use these sources without writing any approval or attribution. CLI plan validation, final rendering and delivery retain their approval checks.
+- Verification — Fedora passed lint, formatting, 96 tests and JavaScript syntax checks. Headless Chrome at 1360 and 390 pixels exercised song-only playback, invalid timing, adding a video with lyrics in place, reference separation, two 540 × 960 drafts, reload, comparison and logout. Synthetic tests covered legacy receipt recovery and refused final renders for unapproved music and footage.
+- No helper used. Included-only OpenCode Go usage remained unconfirmed. Next — check the updated library against the existing Mac workspace. Physical phone review and the private 005 creative review remain open.
