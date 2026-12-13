@@ -17,7 +17,7 @@ def handles(plan, videos):
         transition = p.transition if p else "cut"
         frames = 0
         warning = ""
-        if transition.startswith("wipe"):
+        if transition.startswith("wipe") or transition == "mask":
             frames = plan.frame(s.end + p.handle) - plan.frame(s.end)
             if (
                 i + 1 == len(videos)
@@ -50,6 +50,9 @@ def framing_for(shot, crop, stream, size, count):
     ):
         raise ValueError("Convert HDR or unsupported transfer to SDR BT.709 before rendering")
     graph = framing(crop, *size)
+    tags = ("color_space", "color_transfer", "color_primaries")
+    if all(stream.get(k, "unknown") != "unknown" for k in tags):
+        graph += ",colorspace=all=bt709:range=tv"
     p = shot.picture
     if p and (p.end_x is not None or p.end_y is not None):
         if shot.wide:
@@ -75,6 +78,23 @@ def join_tracks(plan, graph, extra):
     current = "v0"
     fps = Fraction(plan.fps)
     for i, s in enumerate(plan.shots[:-1]):
+        if extra[i] and s.picture.transition == "mask":
+            boundary = plan.frame(s.end)
+            graph.extend(
+                [
+                    f"[{current}]split[pre{i}][tail{i}]",
+                    f"[pre{i}]trim=end_frame={boundary}[before{i}]",
+                    f"[tail{i}]trim=start_frame={boundary},setpts=PTS-STARTPTS,format=gbrp[a{i}]",
+                    f"[v{i + 1}]split[head{i}][rest{i}]",
+                    f"[head{i}]trim=end_frame={extra[i]},format=gbrp[b{i}]",
+                    f"[rest{i}]trim=start_frame={extra[i]},setpts=PTS-STARTPTS[after{i}]",
+                    f"[a{i}][b{i}][matte{i}]maskedmerge,format=yuv420p[mix{i}]",
+                    f"[before{i}][mix{i}][after{i}]concat=n=3:v=1:a=0,"
+                    f"settb=1/({plan.fps}),setpts=N[j{i}]",
+                ]
+            )
+            current = f"j{i}"
+            continue
         if extra[i]:
             duration = extra[i] / float(fps)
             offset = plan.frame(s.end) / float(fps)

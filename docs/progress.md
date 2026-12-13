@@ -133,3 +133,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - Batch preview and final jobs now cache separately verified FFV1 picture tracks before type and audio. Edits can reuse the same graded frames.
 - `make check` passed 85 tests. A two-shot 120-frame wipe took 2.24 s for picture preparation. A font-only revision reused those frames and completed the output stage in 0.29 s. The cached and direct compressed picture hashes matched. Added a fractional-rate corruption and recovery test. Local only.
 - Lossless tracks use additional disk space. Interrupted stages restart at the last fully verified boundary. Next — 012 · Check foreground masks and transfer handling before handoff.
+
+## 2026-12-14 · 012 · Foreground mattes and tagged SDR
+
+- An approved 9:16 matte can drive a foreground wipe. Fully tagged supported SDR inputs use FFmpeg color conversion to BT.709. Unknown transfer remains an explicit assumption.
+- `make check` passed 86 tests. Checked a moving curved edge at frames 59, 60, 64, 66, 69 and 72. The 120-frame edit retained its duration. Tested 25 fps tagged input mixed with 30 fps, matte permission rejection and the HDR remedy. Local only.
+- Real face and skin, calibrated display and performer-mask approval remain open. Next — 020 · Close the included-use check and audit the public handoff.

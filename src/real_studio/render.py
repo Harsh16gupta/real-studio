@@ -68,6 +68,17 @@ def picture_inputs(plan, data, folder, final):
             f"{filters},format=yuv420p,tpad=stop_mode=clone:stop_duration=0.1,"
             f"trim=end_frame={count},settb=1/({plan.fps}),setpts=N[v{i}]"
         )
+    index = len(plan.shots)
+    for i, s in enumerate(plan.shots):
+        if extra[i] and s.picture.matte:
+            matte = asset(s.picture.matte, "footage", verify=False)
+            args.extend([*INPUT, "-threads", "1", "-i", matte["path"]])
+            graph.append(
+                f"[{index}:{matte['streams']['video']['index']}]"
+                f"fps={plan.fps},scale={size[0]}:{size[1]},format=gray,format=gbrp,"
+                f"trim=end_frame={extra[i]},settb=1/({plan.fps}),setpts=N[matte{i}]"
+            )
+            index += 1
     chain = join_tracks(plan, graph, extra)
     if plan.style.grade == "midnight":
         chain += ",colorbalance=rs=-0.025:bs=0.055:rh=0.035:bh=-0.025:pl=1"
@@ -137,7 +148,7 @@ def encode(plan, data, folder, final, track=None):
         n = 1
     else:
         args, graph, chain = picture_inputs(plan, data, folder, final)
-        n = len(plan.shots)
+        n = args.count("-i")
     music = asset(plan.music, verify=False)
     stream = music["streams"]["audio"]
     args.extend([*INPUT, "-i", music["path"]])

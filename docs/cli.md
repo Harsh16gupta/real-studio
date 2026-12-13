@@ -80,3 +80,5 @@ See [private transfer setup](private-access.md) for local authenticated intake.
 ## Campaign rehearsal
 
 `real-studio campaign /private/choices.json` reads a JSON array of preferred revisions. Each row needs a unique `song` ID, `title`, ISO `release` date, validated `revision`, `hook`, SHA-256 `cover_hash` and integer `priority` from 0 to 100. Optional `skip` preserves the item outside review. Set `cleared` and the exact `approved_revision` only after review. Provide `repeat_reason` for a deliberate visual or hook repeat. A separate `agreement` reference and `artist_copy` are required for official wording. Keep `editorial` independent and verify it manually. Neither review queue grants permission to post.
+
+For a foreground wipe, set an outgoing shot's `picture.transition` to `mask`, `picture.handle` to the overlap in milliseconds and `picture.matte` to a separately approved 9:16 footage ID. White reveals the incoming shot. The matte starts at zero. Review source transfer notes before grading. Fully tagged supported SDR inputs are converted to BT.709. Supply normalized SDR originals when tags are incomplete.

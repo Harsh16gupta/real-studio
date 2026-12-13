@@ -2,7 +2,7 @@
 
 See the [tracker](../specs/README.md) and [development log](progress.md) for checks and dependencies.
 
-**Next** — 012 · Check foreground masks and transfer handling before handoff.
+**Next** — 020 · Close the included-use check and audit the public handoff.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.
 
@@ -41,7 +41,6 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 
 - **011** — `typeproof` compares an opening-word accent and a masked phrase at a shared frame. Two FFV1 alpha layers, clean preview and advisory safe-area checks are private. Remotion unavailable. Layer approval, phone playback and cross-backend resource comparison remain open.
 
-- **012** — Shot picture overrides support end anchors, exposure, annotated match cuts and directional wipes. `loop` joins the preview tail and head. Directional wipes use a straight edge. Foreground masks, face and skin review and calibrated color matching remain open.
 
 - **013** — `treatments` ranks a sustained shot and a response cut from scene tags or manual IDs, sharing the opening deliberately. Both produce editable plans and decision records. Ranking uses prior use and tags. Action continuity and artistic preference need director review.
 
@@ -57,3 +56,5 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 - **019** — `campaign` groups ranked revision-specific decisions, repeated footage, hooks and covers, separating editorial and artist copy. No scheduling or rendering. Production rollout is gated on creative review of 016. The operator must verify the agreement and provide the cover hash.
 
 - **014** — Batch preview and final jobs now cache separately verified FFV1 picture tracks before type and audio. Edits can reuse the same graded frames. Lossless tracks use additional disk space. Interrupted stages restart at the last fully verified boundary.
+
+- **012** — An approved 9:16 matte can drive a foreground wipe. Fully tagged supported SDR inputs use FFmpeg color conversion to BT.709. Unknown transfer remains an explicit assumption. Real face and skin, calibrated display and performer-mask approval remain open.

@@ -18,7 +18,7 @@ The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) �
 | [009](009-excerpts.md) | Musical moments and duration | 002 | Technical checks passed, listening pending |
 | [010](010-lyrics.md) | Editable multilingual lyric cues | 002, 009 | Imports passed, onset review pending |
 | [011](011-typography.md) | Advanced lyric motion | 005 | ASS layers tested, approval pending |
-| [012](012-picture.md) | Continuity, transitions and grade | 005 | Basic transitions tested, subject review pending |
+| [012](012-picture.md) | Continuity, transitions and grade | 005 | Wipes and matte tested, subject review pending |
 | [013](013-direction.md) | Creative variations and overrides | 004, 007, 009 | Local proposals tested, creative review pending |
 | [014](014-jobs.md) | Caching, recovery and batch jobs | 005 | Verified local stages and picture reuse |
 | [015](015-delivery.md) | Review and delivery package | 005 | Private archive tested, review pending |

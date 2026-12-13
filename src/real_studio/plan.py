@@ -41,9 +41,16 @@ class Picture(Strict):
     end_x: Anchor | None = None
     end_y: Anchor | None = None
     exposure: Annotated[float, Field(ge=-0.3, le=0.3)] = 0
-    transition: Literal["cut", "match", "wipeleft", "wiperight"] = "cut"
+    transition: Literal["cut", "match", "wipeleft", "wiperight", "mask"] = "cut"
     handle: Annotated[int, Field(ge=0, le=2000)] = 0
     note: str = ""
+    matte: str | None = None
+
+    @model_validator(mode="after")
+    def mask(self):
+        if (self.transition == "mask") != bool(self.matte):
+            raise ValueError("A mask transition requires a dedicated matte asset")
+        return self
 
 
 class Shot(Span):
@@ -156,6 +163,8 @@ def resolve(plan):
     for i, shot in enumerate(plan.shots):
         if shot.picture is None:
             data["shots"][i].pop("picture")
+        elif shot.picture.matte is None:
+            data["shots"][i]["picture"].pop("matte")
     if plan.parent:
         prior = snapshot(plan.parent)["plan"]
         for k in prior["locks"]:
@@ -174,6 +183,15 @@ def resolve(plan):
         video = sources[s.asset]["streams"]["video"]
         if s.source + s.end - s.start > video["ms"]:
             raise ValueError(f"shots.{i}.source exceeds video range")
+        if s.picture and s.picture.matte:
+            matte = asset(s.picture.matte, "footage")
+            shape = matte["streams"]["video"]
+            w, h = shape["width"], shape["height"]
+            if shape["rotation"] % 180:
+                w, h = h, w
+            if w * 16 != h * 9 or shape["ms"] < s.picture.handle:
+                raise ValueError(f"shots.{i} requires a full-length portrait matte")
+            sources[s.picture.matte] = matte
         crops.append(geometry(video, s.x, s.y, s.wide))
     groups = {}
     for line in plan.lines:

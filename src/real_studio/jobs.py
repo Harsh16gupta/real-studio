@@ -89,7 +89,7 @@ def execute_job(revision, request):
         shots=data["plan"]["shots"],
         crops=data["crops"],
         fps=plan.fps,
-        hashes=[data["hashes"][s.asset] for s in plan.shots],
+        hashes={k: v for k, v in data["hashes"].items() if k != plan.music},
         grade=plan.style.grade,
     )
     cached("picture", picture, lambda k: decision(k, picture))

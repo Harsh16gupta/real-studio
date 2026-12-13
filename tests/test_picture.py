@@ -29,3 +29,39 @@ def test_handle_warning_and_hdr(edit):
     assert extra == [0, 0] and notes[0]["warning"]
     with pytest.raises(ValueError, match="SDR"):
         framing_for(plan.shots[0], {}, dict(color_transfer="smpte2084"), (540, 960), 15)
+
+
+def test_mask(edit, tmp_path, clip):
+    from real_studio.catalog import intake
+    from real_studio.media import run, tool
+
+    matte = tmp_path / "mask.mp4"
+    run(
+        tool("ffmpeg"),
+        "-v",
+        "error",
+        "-i",
+        clip,
+        "-vf",
+        "hue=s=0,fps=25",
+        "-color_trc",
+        "smpte170m",
+        "-colorspace",
+        "smpte170m",
+        "-color_primaries",
+        "smpte170m",
+        matte,
+    )
+    ref = intake(matte, "reference", "ref")
+    p = dict(transition="mask", handle=200, matte=ref["id"])
+    edit["shots"][0]["picture"] = p
+    path = tmp_path / "plan"
+    path.write_text(json.dumps(edit))
+    with pytest.raises(ValueError, match="approved"):
+        validate(path)
+    approved = intake(matte, "footage", "generated", approved=True, evidence="test")["id"]
+    p["matte"] = approved
+    edit["shots"][1]["asset"] = approved
+    path.write_text(json.dumps(edit))
+    result = render(validate(path)["revision"])
+    assert result["files"]["preview.mp4"]["frames"] == 33
