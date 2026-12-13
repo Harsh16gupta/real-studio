@@ -1,6 +1,6 @@
 # Real Studio
 
-Private music reel studies.
+Music reel studies.
 
 ## Sirhaana · EHSAAS MUSIC
 
@@ -19,4 +19,4 @@ Private music reel studies.
 
 The full edits are 1080 × 1920 at 30 fps. Both ZIPs include approximate lyric timings and footage sources. Use the release assets for the videos. A Git clone contains only the index.
 
-For private review. Music and reference footage have not been cleared for publication.
+The music and reference footage belong to their respective rights holders. This collection does not grant permission to reuse third-party material.
