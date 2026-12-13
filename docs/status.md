@@ -2,7 +2,11 @@
 
 **The local editing path works.** Use the [CLI guide](cli.md) or [private browser instructions](private-access.md). The [tracker](../specs/README.md) and [development log](progress.md) distinguish software checks from source clearance and creative sign-off.
 
-**Next — [005 · Midnight creative review](../specs/005-preview.md).** Use a cleared original shot for the existing private comparison, verify lyrics and attacks by ear, and inspect the loop and shadow detail on a phone. Preserve the rehearsals and [original release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001). Record reviewer preference separately for 016. Do not publish.
+## Next build · V2
+
+**Planning complete, engine implementation pending.** Start [one Astra session](../prompts/continue.md) with the [three-track plan](roadmap.md). Astra owns 024 and the [contracts](architecture.md#v2-engine-contracts). Music starts at 027, Creative at 025 and Visual at 033 plus 031 offline. Follow the [tracker](../specs/README.md) for live dependencies. The first integrated proof uses one locked hook, an original type-only draft and a cinematic draft.
+
+**Creative reviews still open** — [005](../specs/005-preview.md) and [016](../specs/016-benchmark.md) need verified footage, normal-speed listening and phone review. Preserve the [original release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) and rehearsals. Reserve the next unseen song for 043. No publication.
 
 ## Latest checks
 
@@ -10,7 +14,7 @@ The latest 96 tests passed on Fedora. The previous 91-test suite also passed wit
 
 The engine uses local tools. Optional speech suggestions need correction. Live Pinterest and stock tests need authorized credentials. No paid helper fallback, public server, social integration or publishing job is enabled.
 
-## Per specification
+## Foundation evidence · 000–020
 
 - **000** — CLI, templates and three local skills delivered. Installation and tests verified on Fedora.
 - **001** — Run `real-studio preflight --json` to exercise libass, libx264, AAC, probing and full decode. Use `--font` for each required family. Acceleration is listed only. Instrument Serif is absent on the test host.

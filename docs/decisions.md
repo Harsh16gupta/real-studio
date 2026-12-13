@@ -1,0 +1,18 @@
+# Product decision log
+
+Decisions change the next build. Historical [test results](progress.md), source records, edits and releases stay intact. Append a dated decision with the reason and affected specifications when direction changes.
+
+## 2026-12-14 · From private editor to song-first production
+
+| Decision | Earlier approach | Current direction and reason |
+| --- | --- | --- |
+| D01 · Inputs | A song and a manually selected clip drive the browser draft | A song is sufficient for V2. The studio researches visuals or designs an original type composition. Owner footage is optional. Keep manual editing for overrides. |
+| D02 · Music | Start from several candidate excerpts | Promote the strongest one or two hooks. Many reels may share a phrase. The owner can designate the hook in words or time and override any ranking. Six Sirhaana edits set no quota. |
+| D03 · Creative standard | A technically valid preview was the first milestone | Exceed the [original Sirhaana collection](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) in judged comparisons. Keep 005 and 016 reviews open. A fixture proves mechanics only. |
+| D04 · Typography | Style an existing clip | Design typography as a primary visual, including complete reels without footage. Distinguish concepts through storytelling, layout and movement. |
+| D05 · References | Ad hoc inspiration for a single edit | Index 50–100 owner-supplied examples privately once. Retrieve techniques across songs. Preserve source roles even when bytes match. |
+| D06 · Approvals | Private uploads vanished without release evidence | Shipped in [c3932c1](https://github.com/Harsh16gupta/real-studio/commit/c3932c14a68f11e35458fc3f2d2089206dab433f). Private audition and preview are available for completed browser uploads. Master eligibility and publication remain separate decisions. |
+| D07 · Sequence | Finish the single-shot editor and an early Midnight review first | Start three independent engine tracks now. Prove them together on Sirhaana before opening an unseen evaluation song. No new song required for development. |
+| D08 · Ownership | One Fedora checkout | Fedora and macOS share public code via main. One Astra lead integrates and pushes. Each host retains its own private workspace. |
+
+The draft V2 numbering overlapped existing 021–023. Keep those stable. Use [024–043](../specs/README.md) for new work. Future performance feedback stays in 023. Social discovery and posting remain deferred.

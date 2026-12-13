@@ -4,7 +4,7 @@
 
 ## Target data flow
 
-1. A CLI or authenticated private browser client submits media and a brief to the same Fedora workspace. Preserve the original file, hash and provenance. The [single-owner browser](private-access.md) supports resumable uploads, draft playback and single-shot revisions through opaque IDs. Keep server access private, with authenticated transport, file limits and an explicit user boundary.
+1. A CLI or authenticated private browser client submits media and a brief to the selected host’s private workspace. Preserve the original file, hash and provenance. The [single-owner browser](private-access.md) supports resumable uploads, draft playback and single-shot revisions through opaque IDs. Keep server access private, with authenticated transport, file limits and an explicit user boundary.
 2. FFprobe inspects streams. Local analysis caches proxies, scenes, music sections and lyric cues once per asset version. SQLite records asset IDs, reference-only status, source, terms, attribution, edits and usage. Keep editorial corrections distinct from model proposals.
 3. A director (human or Codex) selects a moment, visual premise and shots. Save a versioned JSON plan validated with Pydantic. The plan captures asset hashes, millisecond ranges, rational frame rate, crops, typography, grade, overrides, output profile and parent revision. Use half-open ranges and derive frame boundaries from absolute time to avoid cumulative rounding.
 4. FFmpeg builds the picture and audio. Simple lyrics use ASS/libass. Evaluate Remotion for independently cached transparent graphics when masks or complex animation justify it. Fonts, tool versions and animation seeds belong in the render manifest. No network or model calls during render.
@@ -41,3 +41,22 @@ The production engine must run with no remote model. For development, an orchest
 One candidate is [Muse Spark](https://dev.meta.ai/docs/muse-spark) through [OpenCode Go](https://opencode.ai/docs/console/go/), model ID `opencode-go/muse-spark-1.3-contributor`. This is an optional development tool, separate from the application runtime. Contributor prompts and completions may be used for training. Use only public or synthetic context in an isolated workspace with no private media, logs, secrets or inherited private chat. If isolation, authorization or included usage cannot be confirmed, skip the helper. Avoid paid fallback. Check the actual account limits before any trial.
 
 Compare a small pilot against the same acceptance tests run locally. Record task success, fixes required, time and metered usage. Continue only when quality holds and review overhead is worthwhile.
+
+## V2 engine contracts
+
+Planned interfaces for [the three tracks](roadmap.md). Establish minimal strict schemas and synthetic examples before concurrent edits. Reuse v1 IDs and validators where compatible. Keep these artifacts in the private workspace.
+
+| Producer → consumer | Record | Minimum content |
+| --- | --- | --- |
+| Music → director | Song map | Master ID and digest, sample rate, duration, cue origins, section ranges, occurrence groups, confidence |
+| Music → collection planner | Hook selection | Map revision, hook and occurrence IDs, source sample bounds, priority, alternatives, mode, locks and uncertainty |
+| Inspiration → director | Reference observation | Reference-only ID, interval, observed craft, inferred meaning, adaptation, confidence and feedback scope |
+| Director → production | Creative brief | Hook revision, premise, opening, turn, ending, shot needs, type intent, fallback and variation ID |
+| Production → renderer | Scene plan | Hook and brief revisions, verified source IDs or canvas, ranges, layers, cues, font hashes, grade, seeds and output profile |
+| Critic → revision and delivery | Review record | Artifact digest, parent revision, findings by time, available modalities, locks, proposed patch and separate approval states |
+
+Each record carries a schema version, input revisions, configuration or tool versions and immutable ID. Reject unknown versions and stale inputs. Use half-open intervals. Source samples are authoritative for audio locks. Derive master milliseconds and relative frames from absolute boundaries with documented rounding. Changing the master invalidates timing. A new font must leave the hook and picture intact. Never turn a reference ID into a production source through hash equality.
+
+Astra coordinates creative planning, approval boundaries and integration. Music analysis and hook selection form track A. Reference interpretation, preference memory and direction form B. Research, shot selection, typography, compositing and color form C. Critique, technical QA and revision operate across tracks. These responsibilities can share processes. Keep optional connected reasoning outside the offline renderer. Report when only deterministic analysis is available. No embedded account credentials or assumed paid inference.
+
+Before integration, test a synthetic record through each consumer, a deliberately invalid record, a stale revision, a repeated hook with distinct variation IDs and a type-only scene. Do not log private payloads in CI or send them to development helpers.

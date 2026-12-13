@@ -202,3 +202,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - Indexed completed browser receipts by source ID and hash, including earlier transfers. Auditions, local timing suggestions and previews can use these sources without writing any approval or attribution. CLI plan validation, final rendering and delivery retain their approval checks.
 - Verification — Fedora passed lint, formatting, 96 tests and JavaScript syntax checks. Headless Chrome at 1360 and 390 pixels exercised song-only playback, invalid timing, adding a video with lyrics in place, reference separation, two 540 × 960 drafts, reload, comparison and logout. Synthetic tests covered legacy receipt recovery and refused final renders for unapproved music and footage.
 - No helper used. Included-only OpenCode Go usage remained unconfirmed. Next — check the updated library against the existing Mac workspace. Physical phone review and the private 005 creative review remain open.
+
+## 2026-12-14 · V2 planning · Three engines and acceptance
+
+- Recorded decisions D01–D08, defined 024–043, preserved existing IDs and the Sirhaana collection, and separated engineering progress from creative acceptance. Added private record boundaries, owner hook precedence, independent tracks and a held-out evaluation.
+- Fedora baseline passed lint, formatting and 96 tests. Checked 137 local Markdown links, all 44 tracker IDs, dependency order and byte equality of the original collection section. Documentation only. No new engine has run.
+- T3 listed OpenCode Go Muse Spark 1.3 Contributor with high and xhigh. Included-only usage and isolation were unconfirmed, so no helper ran. Next — align the session prompt, production instructions and two-host handoff with V2. Keep 005 and 016 open.
