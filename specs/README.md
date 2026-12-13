@@ -11,17 +11,17 @@ The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) �
 | [002](002-intake.md) | Private local intake | 001 | Verified locally |
 | [003](003-selects.md) | Vertical shot selection | 002 | Verified locally |
 | [004](004-plan.md) | Editable reel plan | 002 | Verified locally |
-| [005](005-preview.md) | One Midnight draft | 001, 003, 004 | Ready |
+| [005](005-preview.md) | One Midnight draft | 001, 003, 004 | Technical checks passed, phone and real footage pending |
 | [006](006-pinterest.md) | Pinterest references | 000 | Offline verified, live pending |
 | [007](007-library.md) | Scene catalog and search | 002, 003 | Ready |
 | [008](008-stock.md) | Optional stock search | 002, 003 | External access pending |
 | [009](009-excerpts.md) | Musical moments and duration | 002 | Ready |
 | [010](010-lyrics.md) | Editable multilingual lyric cues | 002, 009 | Planned |
-| [011](011-typography.md) | Advanced lyric motion | 005 | Planned |
-| [012](012-picture.md) | Continuity, transitions and grade | 005 | Planned |
+| [011](011-typography.md) | Advanced lyric motion | 005 | Ready for fixture work |
+| [012](012-picture.md) | Continuity, transitions and grade | 005 | Ready for fixture work |
 | [013](013-direction.md) | Creative variations and overrides | 004, 007, 009 | Planned |
-| [014](014-jobs.md) | Caching, recovery and batch jobs | 005 | Planned |
-| [015](015-delivery.md) | Review and delivery package | 005 | Planned |
+| [014](014-jobs.md) | Caching, recovery and batch jobs | 005 | Ready for fixture work |
+| [015](015-delivery.md) | Review and delivery package | 005 | Ready for fixture work |
 | [016](016-benchmark.md) | Sirhaana v2 creative benchmark | 011, 012, 015 | Planned |
 | [017](017-private-access.md) | Private studio and remote intake | 002 | Ready |
 | [018](018-review-ui.md) | Audition and edit in a browser | 005, 009, 017 | Planned |

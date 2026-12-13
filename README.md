@@ -4,7 +4,7 @@
 
 Plan music reels on a private Fedora machine. Keep the song, artist footage and edit decisions there. This public repository holds the tooling, creative workflow and a previously released collection.
 
-**Today** you can attach a song, optional lyrics and clips in a connected chat. Say which clips can appear in an edit and which are references. A person or Codex working on the machine can fill in the production sheets and prepare edits. The CLI currently creates the sheets. Automated editing and the browser interface are planned.
+**Today** you can attach a song, optional lyrics and clips in a connected chat. Say which clips can appear in an edit and which are references. A person or Codex working on the machine can fill in the production sheets and prepare edits. The [local CLI](docs/cli.md) can index approved media, preview vertical crops, validate timed JSON edits and render private Midnight drafts and paired masters.
 
 **Later** a private browser interface will upload from a phone or PC, audition song excerpts, compare drafts, and request changes. The same local engine will serve the CLI and the interface.
 

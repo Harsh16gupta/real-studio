@@ -2,7 +2,7 @@
 
 Select a storytelling format independently of its look. An atmospheric hold, an opening thought with a reveal, a lyric portrait, cinematic karaoke, a rhythmic montage and a mixed-media piece can all share a song identity.
 
-The [five style defaults](../configs/styles.toml) are starting points for people and Codex. The CLI does not render them. Suggested sizes and positions refer to a 1080 × 1920 canvas. Check fonts and glyphs locally, save the font version and license with the plan, and use a matching script family. Never force Latin spacing onto a connected script.
+The [five style defaults](../configs/styles.toml) are starting points for people and Codex. Use explicit plan values for rendering. Midnight has a baseline ASS treatment. Suggested sizes and positions refer to a 1080 × 1920 canvas. Check fonts and glyphs locally, save the font version and license with the plan, and use a matching script family. Never force Latin spacing onto a connected script.
 
 ## Typography, one decision at a time
 

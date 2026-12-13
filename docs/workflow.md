@@ -17,7 +17,7 @@ For an artist campaign, confirm the recording version, credits, release date and
 
 ## For each reel
 
-Run `real-studio start <song-id> --reel <reel-id>`. A new [edit sheet](../src/real_studio/templates/edit.md) points to the same brief. The CLI only creates files. A person or Codex completes the stages below.
+Run `real-studio start <song-id> --reel <reel-id>`. A new [edit sheet](../src/real_studio/templates/edit.md) points to the same brief. The start command only creates files. A person or Codex completes the stages below.
 
 1. **R1 · Story.** Write the opening image, the change prompted by a word or sound, and the final image. Give each variation a different premise.
 2. **R2 · Shots.** List specific actions, subject, light and camera direction. Review small previews. Check the vertical crop before obtaining high-resolution selects. Keep the simplest cut that communicates the idea.

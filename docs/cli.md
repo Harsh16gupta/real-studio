@@ -30,3 +30,7 @@ Save a private JSON file using IDs from approved imports. Use `real-studio valid
 ```
 
 Shot and line times are relative to the edit. `source` and `offset` are measured from the original video and music respectively. Use a line's optional `font` for a separate script. Choose a family installed through fontconfig that covers the entire line. Use separate timed lines for different families. The baseline accepts square pixels and a portrait profile. See [the schema](../src/real_studio/plan.py) for defaults and allowed fields.
+
+## Render
+
+Run `real-studio render REVISION` for a 540 × 960 preview. After review, use `real-studio render REVISION --final` to create a 1080 × 1920 music master and matching silent remux. Each run gets a new directory below `productions/renders`. The QA record includes stream checks, tool versions, original offset and picture hashes. Use SDR footage only. Review type clearance, sound, color and looping before delivery. A successful render never implies release approval.

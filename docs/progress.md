@@ -43,3 +43,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `validate` resolves a strict v1 plan, checks role, bounds, glyphs and parent locks, and saves a hash-addressed snapshot.
 - `make check` passed 50 tests. Inspected a 120-frame snapshot, actual font version, both crops and three source hashes. Tested repeat validation, fractional fps, invalid fields, missing glyph, reference rejection and typography-only edits. Local only.
 - The fixture explicitly selects Noto Serif. Font availability and licenses remain per production. Next — 005 · Render and compare a Midnight preview and final pair.
+
+## 2026-12-14 · 005 · Midnight technical milestone
+
+- `render` produces a 540 × 960 preview and optional 1080 × 1920 H.264 music and silent pair with private QA, ASS, tool versions and source offset.
+- `make check` passed 52 tests. Checked fractional fps, forced failure recovery, synthetic cut frames 59 and 60, plus a private 549-frame lighting study. Both 18.300 s files decoded, matched compressed video hashes and had the expected audio presence. Local only.
+- Illustrated study only. Live footage, normal-speed listening, lyric accuracy, phone review and creative approval remain open. Next — 007 · Index editable scene ranges and search them locally.

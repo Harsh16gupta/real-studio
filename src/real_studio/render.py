@@ -1,0 +1,228 @@
+"""Offline assembly. Only publish a complete, decoded directory to the private workspace."""
+
+import json
+import shutil
+from fractions import Fraction
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from uuid import uuid4
+
+from .catalog import asset, record_usage
+from .media import INPUT, digest, probe, run, tool
+from .plan import Plan, resolve, snapshot
+from .preflight import SAMPLE
+from .selects import framing
+from .workspace import private_path
+
+
+def stamp(ms):
+    cs = (ms + 5) // 10
+    return f"{cs // 360000}:{cs // 6000 % 60:02}:{cs // 100 % 60:02}.{cs % 100:02}"
+
+
+def subtitles(plan):
+    header = (
+        SAMPLE.split("Dialogue:")[0].replace("X: 360", "X: 1080").replace("Y: 640", "Y: 1920")
+    )
+    style = plan.style
+    color = bytes.fromhex(style.color[1:])[::-1].hex()
+    for line in plan.lines:
+        pos = round(1920 * style.y)
+        tags = (
+            rf"{{\an5\pos(540,{pos})\fn{line.font or style.font}\fs{style.size}"
+            rf"\1c&H{color}&\bord2\blur0.6\q2}}"
+        )
+        text = line.text.replace("\n", r"\N")
+        header += (
+            f"Dialogue: 0,{stamp(line.start)},{stamp(line.end)},Default,,0,0,0,,{tags}{text}\n"
+        )
+    return header
+
+
+def encode(plan, data, folder, final):
+    size = (1080, 1920) if final else (540, 960)
+    for info in data["fonts"].values():
+        (folder / "fonts").mkdir(exist_ok=True)
+        shutil.copyfile(info["path"], folder / "fonts" / Path(info["path"]).name)
+    (folder / "text.ass").write_text(subtitles(plan))
+    args = [tool("ffmpeg"), "-v", "error", "-xerror", "-filter_complex_threads", "2"]
+    graph = []
+    for i, (s, crop) in enumerate(zip(plan.shots, data["crops"], strict=True)):
+        src = asset(s.asset, verify=False)
+        stream = src["streams"]["video"]
+        if stream.get("color_transfer") in ("smpte2084", "arib-std-b67") or (
+            "2020" in stream.get("color_primaries", "")
+        ):
+            raise ValueError("Convert HDR to SDR BT.709 before rendering")
+        count = plan.frame(s.end) - plan.frame(s.start)
+        args.extend([*INPUT, "-threads", "1", "-ss", str(s.source / 1000), "-i", src["path"]])
+        graph.append(
+            f"[{i}:{stream['index']}]setpts=PTS-STARTPTS,fps={plan.fps},"
+            f"{framing(crop, *size)},format=yuv420p,tpad=stop_mode=clone:stop_duration=0.1,"
+            f"trim=end_frame={count},setpts=PTS-STARTPTS[v{i}]"
+        )
+    music = asset(plan.music, verify=False)
+    stream = music["streams"]["audio"]
+    n = len(plan.shots)
+    args.extend([*INPUT, "-i", music["path"]])
+    chain = (
+        "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,setpts=N/({plan.fps}*TB)"
+    )
+    if plan.style.grade == "midnight":
+        chain += ",colorbalance=rs=-0.025:bs=0.055:rh=0.035:bh=-0.025:pl=1"
+    if plan.lines:
+        chain += ",ass=text.ass:fontsdir=fonts:shaping=complex"
+    graph.append(chain + ",format=yuv420p[out]")
+    graph.append(
+        f"[{n}:{stream['index']}]atrim=start={plan.offset / 1000}:"
+        f"duration={plan.length / 1000},asetpts=PTS-STARTPTS,aresample=48000[a]"
+    )
+    path = folder / ("music.mp4" if final else "preview.mp4")
+    run(
+        *args,
+        "-filter_complex",
+        ";".join(graph),
+        "-map",
+        "[out]",
+        "-map",
+        "[a]",
+        "-map_metadata",
+        "-1",
+        "-c:v",
+        "libx264",
+        "-threads",
+        "3",
+        "-crf",
+        "17" if final else "21",
+        "-preset",
+        "medium" if final else "veryfast",
+        "-r",
+        plan.fps,
+        "-c:a",
+        "aac",
+        "-b:a",
+        "192k",
+        "-ac",
+        "2",
+        "-movflags",
+        "+faststart",
+        path,
+        cwd=folder,
+        timeout=3600,
+    )
+    return path
+
+
+def verify(path, plan, final, silent=False):
+    streams = probe(path)["streams"]
+    size = (1080, 1920) if final else (540, 960)
+    v = streams[0]
+    if (
+        len(streams) != (1 if silent else 2)
+        or v["codec_name"] != "h264"
+        or v["pix_fmt"] != "yuv420p"
+        or (v["width"], v["height"]) != size
+        or Fraction(v["avg_frame_rate"]) != Fraction(plan.fps)
+        or int(v["nb_frames"]) != plan.frame(plan.length)
+    ):
+        raise ValueError("Unexpected video profile or frame count")
+    if not silent:
+        a = streams[1]
+        if (
+            a["codec_name"] != "aac"
+            or a["sample_rate"] != "48000"
+            or a["channels"] != 2
+            or abs(float(a["duration"]) - float(v["duration"])) > 1 / float(Fraction(plan.fps))
+        ):
+            raise ValueError("Audio profile or duration mismatch")
+    run(
+        tool("ffmpeg"),
+        "-v",
+        "error",
+        "-xerror",
+        "-i",
+        path,
+        "-map",
+        "0",
+        "-f",
+        "null",
+        "-",
+        timeout=1800,
+    )
+    packets = (
+        run(
+            tool("ffmpeg"),
+            "-v",
+            "error",
+            "-i",
+            path,
+            "-map",
+            "0:v",
+            "-c",
+            "copy",
+            "-f",
+            "hash",
+            "-hash",
+            "sha256",
+            "-",
+        )
+        .decode()
+        .strip()
+    )
+    return dict(
+        sha256=digest(path),
+        picture=packets,
+        frames=int(v["nb_frames"]),
+        duration=v["duration"],
+        size=list(size),
+        audio=not silent,
+    )
+
+
+def render(revision: str, final: bool = False):
+    """Render a preview or --final music and silent pair from a validated revision."""
+    data = snapshot(revision)
+    plan = Plan.model_validate(data["plan"])
+    if resolve(plan) != data:
+        raise ValueError("Sources or fonts changed. Revalidate the plan")
+    dest = private_path("productions", "renders", revision, uuid4().hex)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    versions = {
+        name: run(tool(name), "-version").decode().split()[2] for name in ("ffmpeg", "ffprobe")
+    }
+    with TemporaryDirectory(dir=dest.parent) as tmp:
+        folder = Path(tmp)
+        music = encode(plan, data, folder, final)
+        files = {music.name: verify(music, plan, final)}
+        if final:
+            silent = folder / "silent.mp4"
+            run(
+                tool("ffmpeg"),
+                "-v",
+                "error",
+                "-i",
+                music,
+                "-map",
+                "0:v:0",
+                "-c:v",
+                "copy",
+                "-an",
+                "-movflags",
+                "+faststart",
+                silent,
+            )
+            files[silent.name] = verify(silent, plan, True, True)
+            if files[music.name]["picture"] != files[silent.name]["picture"]:
+                raise ValueError("Remux changed video packets")
+        qa = dict(revision=revision, offset=plan.offset, tools=versions, files=files)
+        (folder / "qa.json").write_text(json.dumps(qa, indent=2))
+        folder.rename(dest)
+    if final:
+        for shot in plan.shots:
+            record_usage(
+                data["hashes"][shot.asset],
+                shot.source,
+                shot.source + shot.end - shot.start,
+                revision,
+            )
+    return dict(directory=dest, **qa)

@@ -181,3 +181,11 @@ def intake(
         managed=copy,
         created=bool(cursor.rowcount),
     )
+
+
+def record_usage(key, start, end, revision):
+    with database() as db:
+        db.execute("""CREATE TABLE IF NOT EXISTS usage(
+            hash TEXT, start INTEGER, end INTEGER, revision TEXT,
+            PRIMARY KEY(hash,start,end,revision))""")
+        db.execute("INSERT OR IGNORE INTO usage VALUES (?,?,?,?)", (key, start, end, revision))

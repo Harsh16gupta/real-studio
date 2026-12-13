@@ -1,6 +1,6 @@
 # System boundaries
 
-**Today** — The CLI generates private Markdown sheets. Accessible chat attachments can be copied into the private workspace by an operator. Skills guide decisions during a Codex session. The sheets hold editorial notes. They are not executable render instructions.
+**Today** — The CLI generates private Markdown sheets and supports the [local rendering workflow](cli.md). Accessible chat attachments can be copied into the private workspace by an operator. Skills guide decisions during a Codex session. The sheets hold editorial notes. They are not executable render instructions.
 
 ## Target data flow
 
@@ -25,7 +25,7 @@ Use `REAL_STUDIO_HOME` (default `~/Videos/Real Studio`) outside the public repos
 | inbox/ | New transfers | Verify size and SHA-256 against the original before cleanup |
 | library/ | Songs, footage, references, fonts and evidence of rights | Preserve originals and source records |
 | productions/ | Song briefs, per-reel sheets, plans, corrections, reviews and masters | Version locally and copy approved revisions |
-| database/ | Future SQLite catalog | Take consistent SQLite backups and test restoration |
+| database/ | SQLite catalog | Take consistent SQLite backups and test restoration |
 | cache/ and models/ | Proxies, derived data and downloadable weights | Rebuild from recorded versions |
 
 Maintain an independent encrypted backup of irreplaceable material on separate storage when available. Verify hashes and restore a sample production before deleting any source. Public Git history and release assets cannot restore a private production.

@@ -13,6 +13,7 @@ from . import pinterest
 from .catalog import intake
 from .plan import validate
 from .preflight import preflight
+from .render import render
 from .selects import select
 from .workspace import check_id, private_folder
 
@@ -82,3 +83,4 @@ def register(command):
 register(intake)
 register(select)
 register(validate)
+register(render)
