@@ -28,6 +28,8 @@ The private browser can generate song-only drafts, lock trims, revisit takes and
 
 Read-only Sirhaana analysis produced an independent acoustic recommendation. Its entrance and release need listening review. The first joined pair remains a synthetic demonstration.
 
+Automatic landscape drafts can now answer a moving horizon with a separate night take. `--layout split` places two simultaneous views around a timed type band. Review shot relevance and crop manually.
+
 ## Latest checks
 
 The latest Fedora test count is in the [progress log](progress.md). The previous 91-test suite also passed with Fontconfig restricted to Noto Serif. Apple Silicon preflight passed at 1080 × 1920. The revised suite still needs a native Mac rerun. Headless Chrome passed the local owner journey at desktop and phone widths. A private 18.3 s illustrated study produced a 549-frame music master and silent remux with identical video hashes. The ZIP was extracted and verified. No physical device or normal-speed human listening test has been recorded.

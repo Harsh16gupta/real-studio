@@ -56,3 +56,7 @@ D17 · Require a matte tied to the approved source, framing and selected interva
 ## 2026-12-14 · 027 and 028 · Continuous mixes
 
 D18 · Search overlapping onset neighborhoods when pauses provide too few boundaries. Limit comparison to 512 strong entrances per span. Preserve prior map hashes when optional contour evidence is absent.
+
+## 2026-12-14 · 030 and 035 · Matched two-shot direction
+
+D19 · Require distinct approved content for the second view. Use the musical turn for the cut. Keep the original hold available and reject an explicit two-shot request when the second source is missing.

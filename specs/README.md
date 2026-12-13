@@ -49,12 +49,12 @@
 | [027](027-song-map.md) | A · Song map | 009, 010 | Active · continuous onset comparison and cues |
 | [028](028-hook-selection-and-locks.md) | A · Hook selection and locks | 027 | Active · independent audition pending listening |
 | [029](029-creative-memory.md) | B · Creative memory | 026 | Active · scoped feedback |
-| [030](030-creative-director.md) | B · Creative director | 028, 029 | Active · two local premises |
+| [030](030-creative-director.md) | B · Creative director | 028, 029 | Active · local editorial and landscape premises |
 | [031](031-visual-research.md) | C · Visual research | 008 | Active · local tag search |
 | [032](032-shot-ranking-and-acquisition.md) | C · Shot ranking and acquisition | 007, 031 | Active · approved takes and handle checks |
 | [033](033-typography-as-picture.md) | C · Typography as picture | 004, 011 | Active · editorial hold and rise rendered |
 | [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Active · timed words, rests and line fallback |
-| [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Active · matched landscape hold |
+| [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Active · hold, response cut and split verified |
 | [036](036-subject-aware-motion.md) | C · Subject-aware motion | 035 | Active · supplied matte and fallback verified |
 | [037](037-creative-critic.md) | Lead · Creative critic | 024, 030, 035 | Active · loop and level checks |
 | [038](038-bounded-revision.md) | Lead · Bounded revision | 037 | Active · bounded type child |

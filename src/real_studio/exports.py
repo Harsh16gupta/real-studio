@@ -56,6 +56,8 @@ def deliver(collection: str, review: Path):
             sources = [asset(song.master, "music")]
             if record["source"]:
                 sources.append(asset(record["source"]["id"], "footage"))
+                if second := record["source"].get("response"):
+                    sources.append(asset(second["id"], "footage"))
                 if track := record["source"].get("track"):
                     sources.append(asset(track["matte"], "footage"))
             if any(not s["evidence"].strip() for s in sources):

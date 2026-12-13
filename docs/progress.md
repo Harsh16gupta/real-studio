@@ -260,3 +260,7 @@ Four focused Fedora tests passed. Compared frames 5, 9 and 13 with a moving synt
 ## 2026-12-14 · 027 and 028 · Continuous mixes
 
 Four focused Fedora tests passed including a continuous mix, weak evidence and prior serialization. Four pause entrances alone poorly represented the known master. The new read-only analysis proposed a 19.6 s take in a two-occurrence family before comparison with the six ranges. It overlaps an earlier cut but has different boundaries. No tuning to those times. Rechecked all original hashes and an earlier private review. No helper. Next improve 026 interpretation, 030 range and 035 multi-shot planning. Listening, rights, phone and 043 remain open. Fedora make check passed 111 tests.
+
+## 2026-12-14 · 030 and 035 · Matched two-shot direction
+
+Fedora focused tests compared hold, cut and split encodes with identical AAC. Rendered two independently generated landscape fixtures. Inspected frames 15, 104, 105, 106 and 218. The cut moved from sunset to moonlight on frame 105. A blank split-screen band after the turn weakened the ending. Revised the band into a warm phrase and blue answer and checked frames 32 and 116. No helper. Next develop 026 interpretation, broader direction and collection allocation. Matched human review remains open. Fedora make check passed 112 tests.

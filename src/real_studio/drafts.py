@@ -20,6 +20,7 @@ from .occlusion import Track, picture_filter
 from .plan import Line, fingerprint, font_info, store_json
 from .preflight import SAMPLE
 from .render import stamp
+from .response import plan_response, response_filter
 from .selects import framing, geometry
 from .workspace import private_path
 
@@ -72,13 +73,14 @@ def canvas(path, seed):
 def lettering(folder, brief, ms, turn, words, cues):
     header = SAMPLE.split("Dialogue:")[0].replace("360", "540").replace("640", "960")
     info = font_info(FONT, "".join(c["text"] for c in cues) if cues else "".join(words))
+    subtitle_y = 480 if brief.type_intent == "band" else 745
     if cues:
         # ASS uses centiseconds. Floor so the selected frame sees its own event.
         events = [
             (
                 c["first"] * 100 // 30 * 10,
                 c["last"] * 100 // 30 * 10,
-                745 if brief.shot else 540,
+                subtitle_y if brief.shot else 540,
                 41 if brief.shot else 108,
                 c["text"],
                 "A6D9FF" if c["word"] and not brief.shot else "FFF9EA",
@@ -86,8 +88,13 @@ def lettering(folder, brief, ms, turn, words, cues):
             )
             for c in cues
         ]
+    elif brief.type_intent == "band":
+        events = [
+            (0, turn, 480, 45, " ".join(words[:2]), "FFF4DB", False),
+            (turn, ms, 480, 60, words[2], "A6D9FF", False),
+        ]
     elif brief.shot:
-        events = [(0, turn, 745, 41, " ".join(words), "FFF4DB", False)]
+        events = [(0, turn, subtitle_y, 41, " ".join(words), "FFF4DB", False)]
     else:
         events = [
             (0, ms, 451, 136, words[0], "FFF9EA", False),
@@ -165,7 +172,11 @@ def render_draft(
     )
     brief.save()
     scene.save()
-    picture, occlusion = picture_filter(shot, stream, graph, frames, final)
+    if shot and shot.get("response"):
+        picture = response_filter(shot, stream, graph, frames, turn, final)
+        occlusion = None
+    else:
+        picture, occlusion = picture_filter(shot, stream, graph, frames, final)
     output = folder / ("music.mp4" if final else "preview.mp4")
     run(
         tool("ffmpeg"),
@@ -249,6 +260,8 @@ def produce(
     query: str = "drifting horizon",
     inspiration: str | None = None,
     copy: str = "Stay|a little|longer.",
+    layout: str = "auto",
+    response: str = "night",
     track: Path | None = None,
     cue_revision: str | None = None,
     quote: str | None = None,
@@ -267,7 +280,13 @@ def produce(
         raise ValueError("Preview supports 1–60 seconds")
     briefs = direct(hook, project, query, inspiration)
     shots = research(query, math.ceil(duration * 1000))
+    if not track:
+        if layout == "auto" and query != "drifting horizon":
+            layout = "hold"
+        briefs = plan_response(shots, briefs, math.ceil(duration * 1000), layout, response)
     if track:
+        if layout not in ("auto", "hold"):
+            raise ValueError("Tracking requires one continuous take")
         mask = Track.model_validate_json(track.read_bytes())
         matches = [
             r
