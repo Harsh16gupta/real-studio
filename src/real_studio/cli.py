@@ -16,6 +16,8 @@ from .catalog import intake
 from .cues import cues
 from .delivery import package
 from .direction import treatments
+from .director import taste
+from .drafts import produce
 from .hooks import hooks
 from .inspiration import inspire, research, techniques
 from .jobs import batch
@@ -115,3 +117,5 @@ register(hooks)
 register(inspire)
 register(techniques)
 register(research)
+register(taste)
+register(produce)

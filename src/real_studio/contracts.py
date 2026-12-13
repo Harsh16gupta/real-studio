@@ -68,6 +68,7 @@ class Brief(Record):
 
 
 class Scene(Record):
+    design: Key | None = None
     hook: Key
     brief: Key
     source: str | None = None

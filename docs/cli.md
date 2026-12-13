@@ -96,3 +96,9 @@ Run `real-studio hooks MUSIC_ID` for one acoustic recommendation. Inspect the pr
 ## Offline V2 libraries
 
 Use `real-studio inspire FOLDER` on a dedicated local tree of reference files. Rerun after interruption or add `--retry` for failed entries only. Originals are copied privately. `real-studio techniques --query opening` lists timecoded observations from the first 100 ranked reference scenes. Interpretations are tentative. For production use `real-studio research "drifting horizon" 7300` to check an approved, tagged, scanned take for 7300 ms. The shortlist uses motion, edge checks and manual tags. Verify action, faces and crop yourself. No remote search runs.
+
+## Joined V2 drafts
+
+Run `real-studio produce MUSIC_ID` with an indexed song. The local planner supplies authored demonstration copy and uses an estimated attack. Use `--copy 'Stay|a little|longer.'` for three custom lines or `--start 24000 --end 374400` for an exact sample lock. Default footage tags are `drifting horizon`. Override with `--query 'your tags'`. A suitable approved local take adds a cinematic preview. With no match the generated canvas stands alone. Both previews use the same WAV and the collection verifies compressed audio parity. These are private drafts only.
+
+`real-studio taste PROJECT` inspects explicit reference feedback. Add `--observation HASH --decision favor` or use `dislike`, `forget` or `reset`. Use the same `--project PROJECT` in produce. A requested `--inspiration HASH` overrides stored feedback. The first adapter uses observed holds to choose between held and rising type. No semantic model runs.

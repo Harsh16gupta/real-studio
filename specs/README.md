@@ -48,18 +48,18 @@
 | [026](026-reference-analysis-and-search.md) | B · Reference analysis and search | 025 | Active · timecoded motion and palette |
 | [027](027-song-map.md) | A · Song map | 009, 010 | Active · acoustic families and supplied cues |
 | [028](028-hook-selection-and-locks.md) | A · Hook selection and locks | 027 | Active · exact locks and WAV auditions |
-| [029](029-creative-memory.md) | B · Creative memory | 026 | Planned |
-| [030](030-creative-director.md) | B · Creative director | 028, 029 | Planned |
+| [029](029-creative-memory.md) | B · Creative memory | 026 | Active · scoped feedback |
+| [030](030-creative-director.md) | B · Creative director | 028, 029 | Active · two local premises |
 | [031](031-visual-research.md) | C · Visual research | 008 | Active · local tag search |
 | [032](032-shot-ranking-and-acquisition.md) | C · Shot ranking and acquisition | 007, 031 | Active · approved takes and handle checks |
-| [033](033-typography-as-picture.md) | C · Typography as picture | 004, 011 | Active · canvas contract |
-| [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Planned |
-| [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Planned |
+| [033](033-typography-as-picture.md) | C · Typography as picture | 004, 011 | Active · editorial hold and rise rendered |
+| [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Active · acoustic turn only |
+| [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Active · matched landscape hold |
 | [036](036-subject-aware-motion.md) | C · Subject-aware motion | 035 | Planned |
 | [037](037-creative-critic.md) | Lead · Creative critic | 024, 030, 035 | Planned |
 | [038](038-bounded-revision.md) | Lead · Bounded revision | 037 | Planned |
 | [039](039-conversational-editing.md) | Lead · Conversational editing | 038 | Planned |
-| [040](040-hook-focused-collections.md) | Lead · Hook-focused collections | 028, 030, 035 | Planned |
+| [040](040-hook-focused-collections.md) | Lead · Hook-focused collections | 028, 030, 035 | Active · one hook, two branches |
 | [041](041-browser-experience.md) | Lead · Browser experience | 018, 039, 040 | Planned |
 | [042](042-private-delivery.md) | Lead · Private delivery | 015, 041 | Planned |
 | [043](043-blind-production-test.md) | Lead · Blind production test | 016, 024, 036, 038, 042 | Held out |

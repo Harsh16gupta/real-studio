@@ -28,3 +28,7 @@ D10 · Normalize phrase tails locally so a loud repeat does not shorten the soft
 ## 2026-12-14 · 025, 026, 031 and 032 · Private libraries
 
 D11 · Reuse full decode metadata for byte-identical references while retaining each original path as provenance. Only approved footage enters offline shot selection.
+
+## 2026-12-14 · 029, 030, 033 and 035 · Joined private drafts
+
+D12 · Produce a single verified WAV for both branches and require byte-identical AAC payloads before promoting a pair. Keep authored copy distinct from lyrics. Use one local deterministic adapter and no remote generation.

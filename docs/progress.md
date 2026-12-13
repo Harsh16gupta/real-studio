@@ -232,3 +232,7 @@ Fedora focused audio tests passed at 44.1 and 48 kHz, including exact trims, cha
 ## 2026-12-14 · 025, 026, 031 and 032 · Private libraries
 
 Fedora ran six focused intake and library tests. Interrupted a 100-entry import, resumed with two verified contents, 97 duplicates and one failure, then recovered the failed entry. Inspected a separate 8.5 s generated landscape through both roles. The reference observation and approved candidate have different IDs. No helper or live service. Next integrate 029/030 and 033–035 with the synthetic melody. Fedora make check passed 102 tests.
+
+## 2026-12-14 · 029, 030, 033 and 035 · Joined private drafts
+
+Fedora focused tests passed for project isolation, override, fallback, malformed copy, oversize type, deterministic rerender and paired audio. Generated original 25.5 s synthetic music and an 8.5 s layered landscape fixture privately. Song-only invocation chose samples 840000–1190400 at 48 kHz. Both 540 × 960 previews decoded to 219 frames with matching AAC. Inspected frames 0, 18, 104, 111, 150 and 218. Enlarged the small caption and replaced the repeated warm motif with a blue crescent. Compared held and rising emphasis, preserving earlier drafts. No helper, live sourcing, phone or listening review. Next add cue-relative motion and artifact critique. Fedora make check passed 104 tests.
