@@ -6,11 +6,14 @@ from collections import Counter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from pydantic import model_serializer
+
 from .audio import STEP, analyze
 from .catalog import asset
 from .contracts import Hook, SongMap
 from .media import INPUT, run, tool
 from .plan import Key, Span, fingerprint
+from .structure import continuous
 from .workspace import private_path
 
 
@@ -19,6 +22,17 @@ class Phrase(Span):
     family: Key
     strength: float
     text: str = ""
+    entrance_lift: float = 0.0
+    similarity: float = 0.0
+
+    @model_serializer(mode="wrap")
+    def serialize(self, handler):
+        # Preserve revisions created before continuous-mix evidence was added.
+        data = handler(self)
+        if not self.entrance_lift and not self.similarity:
+            data.pop("entrance_lift", None)
+            data.pop("similarity", None)
+        return data
 
 
 class Map(SongMap):
@@ -39,6 +53,10 @@ def cue_data(key, master_hash):
 def song_map(identifier, cue_revision=None):
     src = asset(identifier, "music", preview=True)
     path, data = analyze(src)
+    return map_features(identifier, src, path.stem, data, cue_revision)
+
+
+def map_features(identifier, src, analysis, data, cue_revision=None):
     stream = src["streams"]["audio"]
     rate = int(stream["sample_rate"])
     total = stream["ms"]
@@ -52,7 +70,12 @@ def song_map(identifier, cue_revision=None):
     else:
         edges = sorted({0, *data["phrases"], total})
         rows = [dict(start=a, end=b, text="") for a, b in zip(edges, edges[1:], strict=False)]
+        for a, b in zip(edges, edges[1:], strict=False):
+            if b - a > 40000 or (len(edges) == 2 and b - a > 12000):
+                rows.extend(continuous(data, a, b))
+        rows.sort(key=lambda r: r["start"])
     phrases = []
+    by_start = {}
     for row in rows:
         a, b, text = row["start"], row["end"], row["text"]
         lo, hi = a // STEP, (b + STEP - 1) // STEP
@@ -80,6 +103,9 @@ def song_map(identifier, cue_revision=None):
                 )
             )
         family = fingerprint(" ".join(text.casefold().split()) or [round((b - a) / 250), shape])
+        if row.get("match") in by_start:
+            family = by_start[row["match"]]
+        by_start[row["start"]] = family
         phrases.append(
             Phrase(
                 start=sample(a),
@@ -87,13 +113,15 @@ def song_map(identifier, cue_revision=None):
                 family=family,
                 strength=round(sum(levels) / max(1, len(levels)), 5),
                 text=text,
+                entrance_lift=row.get("lift", 0.0),
+                similarity=row.get("similarity", 0.0),
             )
         )
     return Map(
         version=2,
         master=identifier,
         digest=src["hash"],
-        analysis=path.stem,
+        analysis=analysis,
         rate=rate,
         samples=sample(total),
         phrases=tuple(phrases),

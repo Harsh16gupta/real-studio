@@ -256,3 +256,7 @@ Fedora passed three focused export and render tests. Rejected stale and incomple
 ## 2026-12-14 · 036 · Foreground occlusion
 
 Four focused Fedora tests passed. Compared frames 5, 9 and 13 with a moving synthetic stripe and a low-confidence fallback. The stripe concealed successive letters while the fallback left the whole line readable. AAC matched. Rejected stale transforms, source and mask digests. No helper. Next improve subject tracking, phrase ranking on continuous mixes, reference interpretation and multi-shot direction. Keep 005, 016, 024 and 043 open. Fedora make check passed 109 tests.
+
+## 2026-12-14 · 027 and 028 · Continuous mixes
+
+Four focused Fedora tests passed including a continuous mix, weak evidence and prior serialization. Four pause entrances alone poorly represented the known master. The new read-only analysis proposed a 19.6 s take in a two-occurrence family before comparison with the six ranges. It overlaps an earlier cut but has different boundaries. No tuning to those times. Rechecked all original hashes and an earlier private review. No helper. Next improve 026 interpretation, 030 range and 035 multi-shot planning. Listening, rights, phone and 043 remain open. Fedora make check passed 111 tests.

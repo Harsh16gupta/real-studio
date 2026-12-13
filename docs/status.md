@@ -10,7 +10,7 @@
 
 024 has a private six-edit index. Sampled frames and production timing agree with the recorded exports. Human review remains open. V2 records use immutable revisions.
 
-`hooks` returns a private phrase map, locked selection and WAV. Cue matching and exact sample locks are available. Acoustic grouping remains heuristic.
+`hooks` returns a private phrase map, locked selection and WAV. Cue matching and exact sample locks are available. Long continuous spans also use overlapping onset comparisons. Acoustic grouping remains heuristic.
 
 `inspire` resumes reference folders. `techniques` exposes coarse observations. `research` checks local footage using tags, motion and three edge samples. Live acquisition, semantic matching and subject review remain open.
 
@@ -25,6 +25,8 @@ The private browser can generate song-only drafts, lock trims, revisit takes and
 `deliver` verifies explicit review records and approved sources, then creates a private full-resolution ZIP. Only synthetic review fixtures have exercised this route. No actual creative approval or publication.
 
 `produce --track` composites a supplied portrait matte over lettering with a confidence fallback. Automatic subject tracking, actual performer edges and intentional occlusion still need review.
+
+Read-only Sirhaana analysis produced an independent acoustic recommendation. Its entrance and release need listening review. The first joined pair remains a synthetic demonstration.
 
 ## Latest checks
 

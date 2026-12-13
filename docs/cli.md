@@ -118,3 +118,5 @@ The verified private ZIP includes 1080 × 1920 music and silent MP4s, two PNG co
 ## Behind-subject type
 
 For a pretracked cinematic take, pass `produce MUSIC_ID --track TRACK.json`. Supply a version 1 JSON object with the source ID as `source`, source SHA-256 as `digest`, scene start in milliseconds as `start`, crop `anchor`, approved matte ID as `matte`, its SHA-256 as `matte_digest` and a numeric `confidence` from zero to one. Use the exact framing and start reported by research. Prepare a 30 fps portrait matte matching the whole hook, with white for the foreground. Below 0.8 confidence the renderer keeps text in front and records the fallback. The studio does not generate tracks automatically. Inspect obscured letters and edge drift.
+
+For long stretches without pauses, the map also compares four seconds of energy and zero-crossing contours at strong onsets. Overlapping candidates end at quieter boundaries 6–24 seconds later. Similarity describes an acoustic entrance, not a verified chorus or vocal match. Explicit ranges and supplied cues retain priority.

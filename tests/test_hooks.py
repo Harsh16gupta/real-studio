@@ -52,3 +52,34 @@ def test_phrases(tmp_path, room, media_tools, rate):
         hook.verify(corrected)
     with pytest.raises(ValueError, match="Weak"):
         choose(song.model_copy(update={"phrases": ()}))
+
+
+def test_continuous():
+    from real_studio.hooks import map_features
+
+    pattern = [0.5, 0.33, 0.21, 0.16, 0.13, 0.1, 0.11, 0.1, 0.1, 0.1] * 16
+    texture = [15, 40, 16, 5, 6, 8, 14, 12, 13, 16] * 16
+    data = dict(
+        energy=pattern * 6,
+        crossings=texture * 6,
+        phrases=[0],
+        beats=[0, 8000, 16000, 24000, 32000, 40000],
+    )
+    src = dict(hash="1" * 64, streams={"audio": {"ms": 48000, "sample_rate": 48000}})
+    song = map_features("fixture", src, "test", data)
+    assert any(p.similarity > 0.9 for p in song.phrases)
+    hook = choose(song)
+    assert hook.end - hook.start <= 24 * 48000
+    assert any(
+        p.start < hook.end and p.end > hook.start and p.start != hook.start
+        for p in song.phrases
+    )
+    with pytest.raises(ValueError):
+        choose(map_features("fixture", src, "test", data | {"beats": []}))
+
+
+def test_prior_phrase_revision():
+    from real_studio.hooks import Phrase
+
+    prior = dict(start=0, end=48000, family="1" * 64, strength=0.2, text="")
+    assert Phrase.model_validate(prior).model_dump(mode="json") == prior

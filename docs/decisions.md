@@ -52,3 +52,7 @@ D16 · Bind review assertions to a specific manifest digest. Recheck source appr
 ## 2026-12-14 · 036 · Foreground occlusion
 
 D17 · Require a matte tied to the approved source, framing and selected interval. Below 0.8 supplied confidence, keep the lettering visible and report the downgrade. This threshold is provisional.
+
+## 2026-12-14 · 027 and 028 · Continuous mixes
+
+D18 · Search overlapping onset neighborhoods when pauses provide too few boundaries. Limit comparison to 512 strong entrances per span. Preserve prior map hashes when optional contour evidence is absent.
