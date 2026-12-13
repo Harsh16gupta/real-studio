@@ -66,3 +66,7 @@ Add an outgoing shot's `"picture":{"end_x":0.7,"exposure":0.03,"transition":"wip
 ## Concepts
 
 Choose an approved direction and music window in the song sheet, then validate the timed plan. `real-studio treatments REVISION "opening window" "train passing" 2100` searches scene tags and proposes a hold and a cut at 2100 ms. Pass `--technique` for the reference observation or `--hero` and `--reply` for manual source IDs starting at zero. The pair shares an opening intentionally. A fresh reply ranks above a hold, a reused reply below it. Review continuity before rendering. Style inherits unless explicitly replaced with `--style` and a configured name. Check installed fonts first.
+
+## Resume jobs
+
+`real-studio batch REVISION_A REVISION_B --request preview` serializes batch work under the workspace lock. Use `prepare` for analysis and decision records or `final` for the music and silent pair. Repeat to recheck and reuse verified stages. Inspect `productions/jobs` for status. The child memory metric is the process-wide high-water mark. Type changes reuse picture decisions and song analysis. Rendering still recomposes the picture. Avoid concurrent direct render calls during batch work.

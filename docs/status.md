@@ -2,7 +2,7 @@
 
 See the [tracker](../specs/README.md) and [development log](progress.md) for checks and dependencies.
 
-**Next** — 014 · Add durable resumable batch jobs.
+**Next** — 015 · Build a private QA and review archive.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.
 
@@ -44,3 +44,5 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 - **012** — Shot picture overrides support end anchors, exposure, annotated match cuts and directional wipes. `loop` joins the preview tail and head. Directional wipes use a straight edge. Foreground masks, face and skin review and calibrated color matching remain open.
 
 - **013** — `treatments` ranks a sustained shot and a response cut from scene tags or manual IDs, sharing the opening deliberately. Both produce editable plans and decision records. Ranking uses prior use and tags. Action continuity and artistic preference need director review.
+
+- **014** — `batch` serializes workers, validates stage hashes and resumes from saved preparation, analysis and output manifests. New exports always use unique directories. Picture caching covers decisions, not intermediate frames. Interrupted encodes restart that export. Worker lock applies to batch jobs in one workspace.

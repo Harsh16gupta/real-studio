@@ -50,10 +50,15 @@ def analyze(src):
     key = fingerprint(["audio-v1", src["hash"], version])
     path = private_path("cache", "audio", key + ".json")
     if path.exists():
-        data = json.loads(path.read_bytes())
-        if data["checksum"] == fingerprint(data["features"]):
-            return path, data["features"]
-        raise ValueError("Corrupt audio cache")
+        try:
+            data = json.loads(path.read_bytes())
+            if data["checksum"] == fingerprint(data["features"]):
+                return path, data["features"]
+        except (ValueError, KeyError, TypeError):
+            pass
+        from uuid import uuid4
+
+        path.rename(path.with_suffix("." + uuid4().hex + ".corrupt"))
     stream = src["streams"]["audio"]
     if stream["ms"] > 1800000:
         raise ValueError("Use a master up to 30 minutes")

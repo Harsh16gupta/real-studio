@@ -91,3 +91,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `treatments` ranks a sustained shot and a response cut from scene tags or manual IDs, sharing the opening deliberately. Both produce editable plans and decision records.
 - `make check` passed 73 tests. Compared two validated variants with a shared source offset and 120 frames, tested conflicting locks, missing selects, duplicate content and all five style mappings. Local only.
 - Ranking uses prior use and tags. Action continuity and artistic preference need director review. Next — 014 · Add durable resumable batch jobs.
+
+## 2026-12-14 · 014 · Resumable batch records
+
+- `batch` serializes workers, validates stage hashes and resumes from saved preparation, analysis and output manifests. New exports always use unique directories.
+- `make check` passed 76 tests. Simulated cancellation, failure, disk exhaustion, corrupt analysis, concurrent callers and a type-only change. Observed one 120-frame export and a cache hit, about 2.45 s and 183176 KiB child high-water mark. Local only.
+- Picture caching covers decisions, not intermediate frames. Interrupted encodes restart that export. Worker lock applies to batch jobs in one workspace. Next — 015 · Build a private QA and review archive.
