@@ -1,14 +1,40 @@
-# Specifications
+# Real Studio implementation tracker
 
-The foundation CLI is operational. These are focused follow-up sessions. Status moves from ready to active to verified after tests and output inspection. Record blockers with evidence.
+**Start at 001.** These are engineering tasks for the coding session. The owner supplies creative preferences, any needed access and final artistic review. [Resume in a new session](../prompts/continue.md).
 
-| ID | Slice | Depends on | Status |
+The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) → 005**. It needs local inputs only. A one-day sprint is a timebox. Deliver a tested local edit first. Advanced typography, automation, the private website and campaigns have their own acceptance checks.
+
+| ID | Deliverable | Depends on | Status |
 | --- | --- | --- | --- |
-| [001](001-preflight.md) | Media preflight | Foundation | Ready |
-| [002](002-intake.md) | Local intake and reference separation | 001 | Planned |
-| [003](003-selects.md) | Select shots for a vertical frame | 002 | Planned |
-| [004](004-plan.md) | Validate one editable reel | 002 | Planned |
-| [005](005-preview.md) | Render and inspect one Midnight draft | 001, 003, 004 | Planned |
-| [006](006-pinterest.md) | Pinterest bookmarks and live reads | Foundation | Offline verified, live account pending |
+| [000](000-foundation.md) | Production planning foundation | — | Verified |
+| [001](001-preflight.md) | Media preflight | 000 | Ready |
+| [002](002-intake.md) | Private local intake | 001 | Planned |
+| [003](003-selects.md) | Vertical shot selection | 002 | Planned |
+| [004](004-plan.md) | Editable reel plan | 002 | Planned |
+| [005](005-preview.md) | One Midnight draft | 001, 003, 004 | Planned |
+| [006](006-pinterest.md) | Pinterest references | 000 | Offline verified, live pending |
+| [007](007-library.md) | Scene catalog and search | 002, 003 | Planned |
+| [008](008-stock.md) | Optional stock search | 002, 003 | External access pending |
+| [009](009-excerpts.md) | Musical moments and duration | 002 | Planned |
+| [010](010-lyrics.md) | Editable multilingual lyric cues | 002, 009 | Planned |
+| [011](011-typography.md) | Advanced lyric motion | 005 | Planned |
+| [012](012-picture.md) | Continuity, transitions and grade | 005 | Planned |
+| [013](013-direction.md) | Creative variations and overrides | 004, 007, 009 | Planned |
+| [014](014-jobs.md) | Caching, recovery and batch jobs | 005 | Planned |
+| [015](015-delivery.md) | Review and delivery package | 005 | Planned |
+| [016](016-benchmark.md) | Sirhaana v2 creative benchmark | 011, 012, 015 | Planned |
+| [017](017-private-access.md) | Private studio and remote intake | 002 | Planned |
+| [018](018-review-ui.md) | Audition and edit in a browser | 005, 009, 017 | Planned |
+| [019](019-campaign.md) | Multi-song catalog and campaigns | 013, 014, 015, 016 | Planned |
+| [020](020-helper.md) | Optional development helper evaluation | 000 | Pilot only |
+| [021](021-discovery.md) | Trend and reference discovery | 007 | Deferred |
+| [022](022-publication.md) | Optional publication handoff | 015, 019 | Deferred |
+| [023](023-analytics.md) | Performance review | 019 | Deferred |
 
-The first vertical cut uses local footage. Provider search and advanced masks can be specified from the gaps found in that cut.
+## How to update this file
+
+Mark an unblocked item Ready, its current owner Active, or an unresolved dependency Blocked with a short reason in [status](../docs/status.md). Mark Verified only after the spec's checks and output review. Record evidence with the update. Separate offline, fixture, live and human review results. Deferred items are outside the first sprint. Partial progress never implies approval to publish.
+
+## Parallel work
+
+After 002, scene selection, plan validation and music analysis can proceed independently once their data contracts agree. After 005, motion, picture, jobs and QA can use independent fixtures. Keep one integrator responsible for shared files, the tracker and pushes. Allow one heavy local job at a time. Continue local tasks if a provider is unavailable.

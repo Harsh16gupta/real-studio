@@ -23,3 +23,20 @@ def test_internal_links():
         for link in re.findall(r"\]\(([^)]+)\)", page.read_text()):
             if "://" not in link:
                 assert (page.parent / link.split("#")[0]).is_file(), (page, link)
+
+
+def test_spec_index_covers_every_file_and_has_ordered_dependencies():
+    folder = ROOT / "specs"
+    index = (folder / "README.md").read_text()
+    rows = re.findall(
+        r"^\| \[(\d{3})\]\(([^)]+)\) \| [^|]+ \| ([^|]+) \| ([^|]+) \|$", index, re.M
+    )
+    files = {p.name for p in folder.glob("*.md") if p.name != "README.md"}
+    assert len(rows) == len(files) and {r[1] for r in rows} == files
+    seen = set()
+    for spec_id, filename, deps, status in rows:
+        assert spec_id not in seen and filename.startswith(spec_id + "-")
+        assert status.strip()
+        if deps != "—":
+            assert set(deps.split(", ")) <= seen
+        seen.add(spec_id)

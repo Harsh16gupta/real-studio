@@ -9,3 +9,11 @@ The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/
 [Pinterest](pinterest.md) supports offline bookmarks. The optional live adapter is tested with simulated responses, pending an authorized board test.
 
 No upload service, automated footage sourcing, automatic transcription, rendering command, persistent job queue, model routing or publishing integration is active. The private workflow can continue via accessible chat attachments. The page can feature independent music and artist collaborations. Official representation requires a separate agreement.
+
+## Verification and access
+
+- **000** — CLI, templates and three local skills delivered. Installation and tests verified on Fedora.
+- **006** — [Implementation](https://github.com/Harsh16gupta/real-studio/commit/6ff1149) includes manual links and a stateless live reader. Verified offline and with simulated API pages. Live account testing still needs read authorization. Never send a token in chat.
+- **008** — Optional. New Pexels keys are paused per its help center at review time. Pixabay access is unconfirmed. Continue the local milestone.
+- **020** — One short acceptance-test review on a synthetic brief completed through Muse Spark 1.3 Contributor. Its suggestion to show titles offline requires a user-supplied label. The implementation stores only user links and notes. No usage entitlement, billed cost or full coding benchmark was established.
+- **Next session** — Use [the sprint prompt](../prompts/continue.md). Review the [tracker](../specs/README.md) first and keep it current.

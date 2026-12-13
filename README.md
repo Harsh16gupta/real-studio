@@ -1,5 +1,7 @@
 # Real Studio
 
+**[Track every specification](specs/README.md) · [Copy the next-session prompt](prompts/continue.md) · [Check current status](docs/status.md)**
+
 Plan music reels on a private Fedora machine. Keep the song, artist footage and edit decisions there. This public repository holds the tooling, creative workflow and a previously released collection.
 
 **Today** you can attach a song, optional lyrics and clips in a connected chat. Say which clips can appear in an edit and which are references. A person or Codex working on the machine can fill in the production sheets and prepare edits. The CLI currently creates the sheets. Automated editing and the browser interface are planned.
