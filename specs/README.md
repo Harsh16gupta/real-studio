@@ -1,6 +1,6 @@
 # Real Studio implementation tracker
 
-**See current status for the next action.** These are engineering tasks for the coding session. The owner supplies creative preferences, any needed access and final artistic review. [Resume in a new session](../prompts/continue.md).
+**Next — [005 private review](../docs/status.md).** These are engineering tasks for the coding session. The owner supplies creative preferences, any needed access and final artistic review. [Resume in a new session](../prompts/continue.md).
 
 The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) → 005**. It needs local inputs only. A one-day sprint is a timebox. Deliver a tested local edit first. Advanced typography, automation, the private website and campaigns have their own acceptance checks.
 
@@ -26,7 +26,7 @@ The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) �
 | [017](017-private-access.md) | Private studio and remote intake | 002 | Loopback API tested, device pending |
 | [018](018-review-ui.md) | Audition and edit in a browser | 005, 009, 017 | Repeatable desktop and mobile-width checks passed, device pending |
 | [019](019-campaign.md) | Multi-song catalog and campaigns | 013, 014, 015, 016 | Synthetic matrix tested, rollout pending 016 |
-| [020](020-helper.md) | Optional development helper evaluation | 000 | Blocked on usage confirmation |
+| [020](020-helper.md) | Optional development helper evaluation | 000 | Blocked on entitlement and isolation |
 | [021](021-discovery.md) | Trend and reference discovery | 007 | Deferred |
 | [022](022-publication.md) | Optional publication handoff | 015, 019 | Deferred |
 | [023](023-analytics.md) | Performance review | 019 | Deferred |

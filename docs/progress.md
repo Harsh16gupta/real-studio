@@ -151,3 +151,35 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `make browser-check` runs an isolated Chrome journey against Waitress. Media integration tests use working PATH tools when local binaries are absent.
 - `make check` passed 89 tests locally and in a clean archive with PATH media tools, a fresh virtual environment, offline dependency cache and no optional speech package. `make browser-check` passed at 1360 and 390 px. The final masked 1080p batch produced 120 matched video frames. Local only.
 - No real remote-device or human listening check. Chrome and media prerequisites are documented. Next — 020 · Record the blocked helper evaluation and provide the next review task.
+
+## 2026-12-14 · 020 · Helper skipped and sprint handoff
+
+- Requested OpenCode Go `opencode-go/muse-spark-1.3-contributor` with `high` by default and `xhigh` for difficult cases. Both variants were listed. The catalog supplied no account allowance or paid-fallback guarantee. A public-only isolated session was also unconfirmed. No dispatch, retries or substitute provider. Actual helper effort, cost, quality and implementation benchmark remain unmeasured.
+- Applied the missing-entitlement path. All development, review and verification stayed local to the lead. For a future authorized pilot compare one synthetic missing-handle test against the local [picture tests](../tests/test_picture.py). Keep a missing provider or uncertain billing as a skip. Do not send prior conversation or production data.
+- Final checks — lint, formatting and 89 tests passed. A separate clean environment passed all 89 without the optional speech package. The browser journey passed at 1360 and 390 px. Checked the final masked batch export and verified compressed video parity. The public change set contains no generated media, private production files, models, credentials or databases.
+- Next — [005](../specs/005-preview.md) with a cleared original take, normal-speed listening and phone review. Continue [016](../specs/016-benchmark.md) only with usable originals. Keep provider, real-device, model-quality and artistic checks separate. 021–023 stay deferred.
+
+### Verified implementation commits on main
+
+- 001 · [Exercise real portrait media capabilities with private preflight](https://github.com/Harsh16gupta/real-studio/commit/c3923297594d3e090bf57572a14beed6da130c5f)
+- 002 · [Index verified local media with source-specific permissions](https://github.com/Harsh16gupta/real-studio/commit/8c07473277028fa11732312ea5047acf33703dd1)
+- 003 · [Preview vertical crops with rotation and reuse checks](https://github.com/Harsh16gupta/real-studio/commit/8c503415303d39c4668f47f76c7d61b240e3ddd3)
+- 004 · [Resolve deterministic reel plans and enforce parent locks](https://github.com/Harsh16gupta/real-studio/commit/a018ced3aeb5440fe181d2eb5fc7f269cb7db77b)
+- 005 · [Render verified Midnight previews and packet-matched silent masters](https://github.com/Harsh16gupta/real-studio/commit/7be3c0be7dc2ebe1b428ee1ea933cca3a9418d09)
+- 007 · [Index editable local scenes and rank unused crop previews](https://github.com/Harsh16gupta/real-studio/commit/562a8d3a425ba1c0be1e8c647db7cb594f861e4f)
+- 008 · [Shortlist attributed stock candidates with manual unapproved intake](https://github.com/Harsh16gupta/real-studio/commit/dd33577ffab57e18660a2a081ee0906e8c3b9d66)
+- 009 · [Analyze local masters and audition sample-aligned excerpts](https://github.com/Harsh16gupta/real-studio/commit/d422eaf6d1f15fe7f6a5ca3ba389883cc8be102d)
+- 010 · [Import multilingual cue tracks and preserve indexed corrections](https://github.com/Harsh16gupta/real-studio/commit/8d39675c14706d33bd78b75606e50b305833cde7)
+- 011 · [Proof highlighted and masked type with independent alpha layers](https://github.com/Harsh16gupta/real-studio/commit/e9e1098fadc69e0cf8b3b9383f154dce2830fe65)
+- 012 · [Keep music fixed across picture overrides, wipes and seam checks](https://github.com/Harsh16gupta/real-studio/commit/4ef8e69470bf24fd90901311cb521b17e7f44331)
+- 013 · [Rank editable hold and response concepts on a shared excerpt](https://github.com/Harsh16gupta/real-studio/commit/45a4cdf0979704fb4aecc0feea1239ba282b2f50)
+- 014 · [Persist resumable batch stages and recheck cached artifacts](https://github.com/Harsh16gupta/real-studio/commit/85350342c503d397fa18be64c2d5816b1ecd69e2)
+- 015 · [Verify rendered text bounds and assemble private delivery packages](https://github.com/Harsh16gupta/real-studio/commit/494c428dff9be0fe97e898b5d8b707d9e48cdfc3)
+- 016 · [Record private matched rehearsal checks and open artistic decisions](https://github.com/Harsh16gupta/real-studio/commit/ab73d8cadfbbb624598b079a1709a333866137a3)
+- 017 · [Authenticate and resume private loopback uploads with verified intake](https://github.com/Harsh16gupta/real-studio/commit/4e75757989fcd461ee110986f821c7c1d9647776)
+- 018 · [Connect private browser auditions, draft revisions and matched review](https://github.com/Harsh16gupta/real-studio/commit/4c9725bc20304e3845f8bf22a85f924b57ceed26)
+- 019 · [Plan revision-bound campaign review queues without rendering](https://github.com/Harsh16gupta/real-studio/commit/8f113b0ca12b273dbc90181c6ecab96d7c518993)
+- 014 · [Reuse lossless picture frames across type-only revisions](https://github.com/Harsh16gupta/real-studio/commit/de0c936e077739f0b4e1d527108d16666f5d78d5)
+- 012 · [Support approved foreground mattes and tagged SDR conversion](https://github.com/Harsh16gupta/real-studio/commit/335700fdfe8dd41e8318ad4b67b580891b6be302)
+- 010 · [Offer opt-in offline CPU word timing without overwriting lyrics](https://github.com/Harsh16gupta/real-studio/commit/2b9a5354dde7ded18c47796f604ac1810a4909c7)
+- 018 · [Exercise real loopback journeys and detect capable PATH tools](https://github.com/Harsh16gupta/real-studio/commit/234d0aed68cc0ff7eb9a021a94557c428a58d6ba)

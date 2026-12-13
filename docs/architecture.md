@@ -4,7 +4,7 @@
 
 ## Target data flow
 
-1. A CLI or authenticated private browser client submits media and a brief to the same Fedora workspace. Preserve the original file, hash and provenance. The browser will support resumable uploads, draft playback and per-stage revisions without exposing filesystem paths. Keep server access private, with authenticated transport, file limits and an explicit user boundary.
+1. A CLI or authenticated private browser client submits media and a brief to the same Fedora workspace. Preserve the original file, hash and provenance. The [single-owner browser](private-access.md) supports resumable uploads, draft playback and single-shot revisions through opaque IDs. Keep server access private, with authenticated transport, file limits and an explicit user boundary.
 2. FFprobe inspects streams. Local analysis caches proxies, scenes, music sections and lyric cues once per asset version. SQLite records asset IDs, reference-only status, source, terms, attribution, edits and usage. Keep editorial corrections distinct from model proposals.
 3. A director (human or Codex) selects a moment, visual premise and shots. Save a versioned JSON plan validated with Pydantic. The plan captures asset hashes, millisecond ranges, rational frame rate, crops, typography, grade, overrides, output profile and parent revision. Use half-open ranges and derive frame boundaries from absolute time to avoid cumulative rounding.
 4. FFmpeg builds the picture and audio. Simple lyrics use ASS/libass. Evaluate Remotion for independently cached transparent graphics when masks or complex animation justify it. Fonts, tool versions and animation seeds belong in the render manifest. No network or model calls during render.
@@ -12,7 +12,7 @@
 
 ## Cost, recovery and parallel work
 
-Prefer local hashing, probing, scene detection, audio features and rendering. Test CPU INT8 transcription against supplied vocals before adopting it. A corrected lyric file is authoritative for spelling. Use Codex for intent, shot choices and critique. An external model is optional and needs a verified ID, credential scope and cost limit. Never infer billing or unattended API access from a subscription.
+Prefer local hashing, probing, scene detection, audio features and rendering. The optional CPU INT8 transcription path produced imperfect word and timing suggestions in a local trial. Keep its output separate from corrected text. A corrected lyric file is authoritative for spelling. Use Codex for intent, shot choices and critique. An external model is optional and needs a verified ID, credential scope and cost limit. Never infer billing or unattended API access from a subscription.
 
 Plan one bounded local worker for heavy transcription or full-size encoding on the 4-core, 15 GiB reference machine. Allow lightweight independent work per input or per variant. Keep shared song data read-only during parallel edits. Give each job a distinct scratch directory. Cache stage results by input hashes, relevant settings, code/tool versions and upstream results. Validate a temporary result before atomic promotion. On failure record the stage, keep prior outputs and retry the affected branch. Add a queue only when there is persistent demand.
 
@@ -36,7 +36,7 @@ Use [Pinterest](pinterest.md) for reference links or transient authorized reads.
 
 ## Optional model assistance for development
 
-The production engine must run with no remote model. For future website work, an orchestrator can assign one bounded, independently testable task per helper. Good trial tasks are writing a test from a public spec, drafting an empty-state component against synthetic data, or reviewing accessibility labels. Give each task explicit inputs, deliverables, file scope and a stopping condition. Keep the integration review, tests, commits and releases with the lead.
+The production engine must run with no remote model. For development, an orchestrator can assign one bounded, independently testable task per helper. Good trial tasks are writing a test from a public spec, drafting an empty-state component against synthetic data, or reviewing accessibility labels. Give each task explicit inputs, deliverables, file scope and a stopping condition. Keep the integration review, tests, commits and releases with the lead.
 
 One candidate is [Muse Spark](https://dev.meta.ai/docs/muse-spark) through [OpenCode Go](https://opencode.ai/docs/console/go/), model ID `opencode-go/muse-spark-1.3-contributor`. This is an optional development tool, separate from the application runtime. Contributor prompts and completions may be used for training. Use only public or synthetic context in an isolated workspace with no private media, logs, secrets or inherited private chat. If isolation, authorization or included usage cannot be confirmed, skip the helper. Avoid paid fallback. Check the actual account limits before any trial.
 
