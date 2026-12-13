@@ -48,3 +48,9 @@ Checked [Pexels video endpoints and attribution](https://www.pexels.com/api/docu
 ## Music
 
 `real-studio moments MUSIC_ID --duration 18300` ranks up to three windows, writing private PCM auditions and a cached 50 ms energy and onset map. Omit duration for an automatic window up to 18 seconds. Supply `--start` and/or `--end` to lock master milliseconds. Keep the returned source sample offsets. A peak is a possible musical change and the beat marks are energy attacks. Review the words, release and loop by ear, especially for low-confidence matches. Inputs up to 30 minutes.
+
+## Timed text
+
+`real-studio cues MUSIC_ID words.lrc --language hi-Latn` writes an immutable cue set. SRT supports explicit rests. For LRC insert an empty timestamp at a rest. Use `--shift -100` for imported markings 100 ms late and `--artist-text spelling.txt` for one supplied spelling per line. Manual JSON is a list of `start`, `end`, `text` objects in master milliseconds with optional `roman`, `uncertain`, nested `words` and `syllables`.
+
+Use `real-studio cues MUSIC_ID patch.json --parent CUE_REVISION` with a patch such as `{"0":{"text":"A passing light","uncertain":false}}`. Indices start at zero. Resolve flagged lines by ear. Subtract the plan's offset before copying master ranges to the edit.

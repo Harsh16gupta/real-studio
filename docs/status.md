@@ -2,7 +2,7 @@
 
 See the [tracker](../specs/README.md) and [development log](progress.md) for checks and dependencies.
 
-**Next** — 010 · Import and correct multilingual cue revisions.
+**Next** — 011 · Compare a stationary highlight and masked reveal on the same picture.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.
 
@@ -36,3 +36,5 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 - **008** — `stock` supports targeted Pexels and Pixabay shortlists and local file selection. No automated downloads or clearance. Both adapters are fixture-tested. No live credentials, provider download or permission verification.
 
 - **009** — `moments` caches 50 ms RMS, onset and pause estimates and returns up to three ranked WAV auditions with sample offsets or an exact locked range. Onsets estimate beats. Normal-speed listening and phrase judgments remain open.
+
+- **010** — `cues` imports LRC, SRT or JSON in master time. Parent patches retain nearby text, rests, Roman alternatives and nested uncertainty. No automatic transcription or separation. Vocal timing remains unconfirmed by ear.

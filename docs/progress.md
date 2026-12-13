@@ -67,3 +67,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `moments` caches 50 ms RMS, onset and pause estimates and returns up to three ranked WAV auditions with sample offsets or an exact locked range.
 - `make check` passed 64 tests. Checked silence, repeated clicks, sustain, conflicts, cached analysis and source-rate trims. A private 44.1 kHz master returned three 807030-sample candidates and an equal-length locked excerpt. Local only.
 - Onsets estimate beats. Normal-speed listening and phrase judgments remain open. Next — 010 · Import and correct multilingual cue revisions.
+
+## 2026-12-14 · 010 · Editable multilingual cues
+
+- `cues` imports LRC, SRT or JSON in master time. Parent patches retain nearby text, rests, Roman alternatives and nested uncertainty.
+- `make check` passed 67 tests. Inspected 33 imported draft cues and matched the selected excerpt timestamps. Tested repeated timestamps, alternate scripts, rest preservation, shifted timing and nested validation. Local only.
+- No automatic transcription or separation. Vocal timing remains unconfirmed by ear. Next — 011 · Compare a stationary highlight and masked reveal on the same picture.

@@ -12,6 +12,7 @@ import typer
 from . import pinterest
 from .audio import moments
 from .catalog import intake
+from .cues import cues
 from .plan import validate
 from .preflight import preflight
 from .render import render
@@ -91,3 +92,4 @@ register(scan)
 register(search)
 register(stock)
 register(moments)
+register(cues)
