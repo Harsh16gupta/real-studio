@@ -104,13 +104,16 @@ def lettering(folder, brief, ms, turn, words, cues):
         pos = rf"\move(270,{y + 42},270,{y},0,460)" if rise else rf"\pos(270,{y})"
         ink = bytes.fromhex(color)[::-1].hex()
         fade = "" if cues else r"\fad(95,230)"
-        tags = rf"{{\an5{pos}\fn{FONT}\fs{size}\bord0\shad0\q2\1c&H{ink}&{fade}}}"
+        border = r"\bord1.3\3c&H130C09&\blur1.1" if brief.shot else r"\bord0"
+        tags = rf"{{\an5{pos}\fn{FONT}\fs{size}{border}\shad0\q2\1c&H{ink}&{fade}}}"
         header += f"Dialogue: 0,{stamp(a)},{stamp(b)},Default,,0,0,0,,{tags}{text}\n"
     (folder / "text.ass").write_text(header)
     return info["sha256"]
 
 
-def render_draft(folder, song, hook, brief, shot, audio, words, *, parent=None, depth=0):
+def render_draft(
+    folder, song, hook, brief, shot, audio, words, *, parent=None, depth=0, final=False
+):
     folder.mkdir()
     duration = (hook.end - hook.start) / song.rate
     frames = round(duration * 30)
@@ -133,15 +136,17 @@ def render_draft(folder, song, hook, brief, shot, audio, words, *, parent=None, 
         v = src["streams"]["video"]
         args = [*INPUT, "-ss", str(shot["start"] / 1000), "-i", src["path"]]
         graph = (
-            framing(geometry(v, shot["anchor"]), 540, 960) + ",eq=contrast=1.04:saturation=0.93"
+            framing(geometry(v, shot["anchor"]), *((1080, 1920) if final else (540, 960)))
+            + ",eq=contrast=1.04:saturation=0.93"
         )
         stream = v["index"]
     else:
         canvas(folder / "paper.png", seed)
         args = ["-loop", "1", "-framerate", "30", "-i", "paper.png"]
-        graph = "format=yuv420p"
+        graph = "scale=1080:1920:flags=lanczos,format=yuv420p" if final else "format=yuv420p"
         stream = 0
     scene = Scene(
+        profile="master" if final else "preview",
         design=fingerprint(
             [
                 font,
@@ -159,7 +164,7 @@ def render_draft(folder, song, hook, brief, shot, audio, words, *, parent=None, 
     )
     brief.save()
     scene.save()
-    output = folder / "preview.mp4"
+    output = folder / ("music.mp4" if final else "preview.mp4")
     run(
         tool("ffmpeg"),
         "-v",

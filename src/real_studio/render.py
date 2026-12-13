@@ -196,6 +196,10 @@ def encode(plan, data, folder, final, track=None):
 
 
 def verify(path, plan, final, silent=False):
+    return verify_profile(path, plan.fps, plan.frame(plan.length), final, silent)
+
+
+def verify_profile(path, fps, frames, final, silent=False):
     streams = probe(path)["streams"]
     size = (1080, 1920) if final else (540, 960)
     v = streams[0]
@@ -204,8 +208,8 @@ def verify(path, plan, final, silent=False):
         or v["codec_name"] != "h264"
         or v["pix_fmt"] != "yuv420p"
         or (v["width"], v["height"]) != size
-        or Fraction(v["avg_frame_rate"]) != Fraction(plan.fps)
-        or int(v["nb_frames"]) != plan.frame(plan.length)
+        or Fraction(v["avg_frame_rate"]) != Fraction(fps)
+        or int(v["nb_frames"]) != frames
     ):
         raise ValueError("Unexpected video profile or frame count")
     if not silent:
@@ -214,7 +218,7 @@ def verify(path, plan, final, silent=False):
             a["codec_name"] != "aac"
             or a["sample_rate"] != "48000"
             or a["channels"] != 2
-            or abs(float(a["duration"]) - float(v["duration"])) > 1 / float(Fraction(plan.fps))
+            or abs(float(a["duration"]) - float(v["duration"])) > 1 / float(Fraction(fps))
         ):
             raise ValueError("Audio profile or duration mismatch")
     run(

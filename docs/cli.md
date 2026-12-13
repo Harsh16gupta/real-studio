@@ -108,3 +108,9 @@ Run `real-studio produce MUSIC_ID` with an indexed song. The local planner suppl
 Run `real-studio critique COLLECTION_ID --variation eclipse` or select `passage` to meter audio, check duration and inspect the loop numerically. Use the final directory name returned by produce. `real-studio revise COLLECTION_ID 'hold the last word'` creates a private child for the type draft. The other supported requests are `raise the last word` and `undo`. The default revision budget is one generation. An unchanged request preserves the original. Review both versions by ear and on a phone.
 
 Use `produce MUSIC_ID --cue-revision HASH --quote "words"` to replace demonstration copy with timed text. Supply an occurrence index for repeated lines or use explicit sample bounds without a quote. Confirmed words must reconstruct the exact line, including punctuation, to animate separately. Uncertain words fall back to a whole line. Clipped units and timing uncertainty stay in the private manifest. Preview uses Noto Serif and refuses missing glyphs.
+
+## Reviewed V2 delivery
+
+Run `real-studio deliver COLLECTION_ID REVIEW.json` locally after review. The JSON object maps each selected variation (`eclipse` or `passage`) to its reviewer name in `reviewer`, the SHA-256 of that take's `manifest.json` in `manifest`, a proposed `caption` and four explicit boolean decisions for `creative`, `listening`, `phone` and `rights`. Only true decisions with approved catalog sources are eligible. Recheck music, text, fonts and footage rights before signing. These are operator assertions.
+
+The verified private ZIP includes 1080 × 1920 music and silent MP4s, two PNG covers per variation, source sample offsets, credits, review data and checksums. Type is composed at export resolution. The generated backdrop uses the original 540 × 960 artwork scaled to fit. This command never posts or modifies source media.

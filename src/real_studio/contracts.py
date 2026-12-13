@@ -72,7 +72,7 @@ class Scene(Record):
     hook: Key
     brief: Key
     source: str | None = None
-    profile: Literal["preview"] = "preview"
+    profile: Literal["preview", "master"] = "preview"
 
 
 class Review(Record):

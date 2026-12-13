@@ -19,6 +19,7 @@ from .delivery import package
 from .direction import treatments
 from .director import taste
 from .drafts import produce
+from .exports import deliver
 from .hooks import hooks
 from .inspiration import inspire, research, techniques
 from .jobs import batch
@@ -122,3 +123,4 @@ register(taste)
 register(produce)
 register(critique)
 register(revise)
+register(deliver)

@@ -18,9 +18,11 @@
 
 `critique` checks decoded seams and audio meters. `revise` supports a bounded last-word hold or rise and parent recovery. Semantic critique, broader instructions and creative preference remain open.
 
-The private browser can generate song-only drafts, lock trims, revisit takes and download previews. Automatic generation needs a detectable phrase. Manual editing remains available. Master delivery is still gated.
+The private browser can generate song-only drafts, lock trims, revisit takes and download previews. Automatic generation needs a detectable phrase. Manual editing remains available. Master delivery requires a separate CLI review.
 
 `produce --cue-revision` projects supplied cues into the selected interval. Verified word timings can drive individual entrances. Mixed-script rendering still needs suitable font selection and language review.
+
+`deliver` verifies explicit review records and approved sources, then creates a private full-resolution ZIP. Only synthetic review fixtures have exercised this route. No actual creative approval or publication.
 
 ## Latest checks
 

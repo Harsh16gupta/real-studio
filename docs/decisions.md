@@ -44,3 +44,7 @@ D14 · Keep generated collections separate from v1 edit history. Use authenticat
 ## 2026-12-14 · 034 · Timed line and word motion
 
 D15 · Round absolute cue offsets to the nearest output frame with ties to even. Floor the target frame timestamp to ASS centiseconds so an attack appears on the chosen frame. Keep clipped words intact and flag uncertainty.
+
+## 2026-12-14 · 042 · Reviewed private archive
+
+D16 · Bind review assertions to a specific manifest digest. Recheck source approval, type, render version, WAV and encoded audio before promoting any private ZIP. Use the existing packet and profile verifier.
