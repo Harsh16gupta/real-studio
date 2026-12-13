@@ -2,7 +2,7 @@
 
 See the [tracker](../specs/README.md) and [development log](progress.md) for checks and dependencies.
 
-**Next** — 020 · Close the included-use check and audit the public handoff.
+**Next** — 020 · Confirm the skip record and check the final handoff.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.
 
@@ -37,7 +37,7 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 
 - **009** — `moments` caches 50 ms RMS, onset and pause estimates and returns up to three ranked WAV auditions with sample offsets or an exact locked range. Onsets estimate beats. Normal-speed listening and phrase judgments remain open.
 
-- **010** — `cues` imports LRC, SRT or JSON in master time. Parent patches retain nearby text, rests, Roman alternatives and nested uncertainty. No automatic transcription or separation. Vocal timing remains unconfirmed by ear.
+- **010** — `cues` imports LRC, SRT or JSON in master time. Parent patches retain nearby text, rests, Roman alternatives and nested uncertainty. Optional CPU timing proposals are available. No stem separation. Vocal timing remains unconfirmed by ear.
 
 - **011** — `typeproof` compares an opening-word accent and a masked phrase at a shared frame. Two FFV1 alpha layers, clean preview and advisory safe-area checks are private. Remotion unavailable. Layer approval, phone playback and cross-backend resource comparison remain open.
 
@@ -58,3 +58,5 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 - **014** — Batch preview and final jobs now cache separately verified FFV1 picture tracks before type and audio. Edits can reuse the same graded frames. Lossless tracks use additional disk space. Interrupted stages restart at the last fully verified boundary.
 
 - **012** — An approved 9:16 matte can drive a foreground wipe. Fully tagged supported SDR inputs use FFmpeg color conversion to BT.709. Unknown transfer remains an explicit assumption. Real face and skin, calibrated display and performer-mask approval remain open.
+
+- **010** — `transcribe` and the browser can propose uncertain line and word timings with a local faster-whisper model. No downloads at inference. Existing lyrics remain separate. AI output needs word, language and onset correction. No supplied isolated vocal stem or listening sign-off.

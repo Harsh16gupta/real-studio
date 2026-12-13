@@ -139,3 +139,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - An approved 9:16 matte can drive a foreground wipe. Fully tagged supported SDR inputs use FFmpeg color conversion to BT.709. Unknown transfer remains an explicit assumption.
 - `make check` passed 86 tests. Checked a moving curved edge at frames 59, 60, 64, 66, 69 and 72. The 120-frame edit retained its duration. Tested 25 fps tagged input mixed with 30 fps, matte permission rejection and the HDR remedy. Local only.
 - Real face and skin, calibrated display and performer-mask approval remain open. Next — 020 · Close the included-use check and audit the public handoff.
+
+## 2026-12-14 · 010 · Optional offline speech evaluation
+
+- `transcribe` and the browser can propose uncertain line and word timings with a local faster-whisper model. No downloads at inference. Existing lyrics remain separate.
+- `make check` passed 89 tests. Verified public Tiny files against a pinned upstream revision and ran offline CPU INT8 on synthetic speech and a permitted private excerpt. The model substituted a word and merged four sung lines into two. Chrome at both widths preserved existing text and accepted proposals into a blank field. No remote inference or helper.
+- AI output needs word, language and onset correction. No supplied isolated vocal stem or listening sign-off. Next — 020 · Confirm the skip record and check the final handoff.

@@ -159,3 +159,27 @@ form("reference",async ()=>{
   say(rows.length+" saved references. Reference only.");
 });
 load().catch(()=>session(false));
+
+const selectedAudio=()=>JSON.stringify({music:value("music"),start:number("start"),end:number("end")});
+let suggestedAudio;
+el("suggest").onclick=handle(async()=>{
+  const selected=selectedAudio();
+  el("accept").hidden=true;
+  el("proposal").textContent="";
+  say("Estimating word timing locally…");
+  try {
+    const result=await api("/suggest",selected);
+    suggestedAudio=selected;
+    el("proposal").textContent=result.lines.map(l=>[l.start,l.end,l.text.replaceAll("\n"," ")].join(" | ")).join("\n");
+    el("accept").hidden=false;
+    say("Unverified "+result.language+" draft. Check words and timing before rendering.");
+  } catch {
+    say("No timing proposal. Check the local speech model and a selection up to 90 s, or enter lyrics manually.");
+  }
+});
+el("accept").onclick=handle(()=>{
+  if(selectedAudio()!==suggestedAudio)throw Error("The selection changed. Generate suggestions again.");
+  if(value("lines").trim())throw Error("Existing lyrics kept. Copy individual changes manually.");
+  el("lines").value=el("proposal").textContent;
+  el("lines").focus();
+});

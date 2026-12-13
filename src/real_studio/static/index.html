@@ -39,6 +39,11 @@
 <form id="edit">
 <label>Shot in · ms<input id="source" type="number" min="0" value="0"></label>
 <label>Lyrics · start ms | end ms | text<textarea id="lines" rows="3" placeholder="200 | 1600 | A passing light"></textarea></label>
+<details><summary>Local AI timing suggestions</summary>
+<p>Check every word against the recording. Existing lines stay in place.</p>
+<button id="suggest" type="button">Suggest from selected audio</button>
+<pre id="proposal"></pre><button type="button" hidden id="accept">Use in empty lyrics field</button>
+</details>
 <div class="trio"><label>Font family<input id="font" value="Noto Serif" required></label>
 <label>Size<input id="size" value="82" type="number" min="16" max="240"></label>
 <label>Height %<input id="y" value="40" min="0" max="100" type="number"></label></div>

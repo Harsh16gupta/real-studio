@@ -1,4 +1,4 @@
-"""Create private production sheets without modifying media or prior decisions."""
+"""Local planning, intake, analysis, rendering and review commands."""
 
 import json
 import sqlite3
@@ -24,6 +24,7 @@ from .render import render
 from .scenes import scan, search
 from .selects import select
 from .server import studio_server
+from .speech import transcribe
 from .stock import stock
 from .typeproof import typeproof
 from .workspace import check_id, private_folder
@@ -34,7 +35,7 @@ app.add_typer(pinterest.app, name="pinterest")
 
 @app.callback()
 def studio() -> None:
-    """Plan music reels on this machine."""
+    """Plan, render and review private music reels on this machine."""
 
 
 def _sheet(path: Path, template: str, song: str, reel: str | None) -> None:
@@ -107,3 +108,4 @@ register(batch)
 register(package)
 app.command("serve")(studio_server)
 register(campaign)
+register(transcribe)

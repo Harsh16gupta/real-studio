@@ -4,7 +4,7 @@ export UV_CACHE_DIR := $(CURDIR)/.uv-cache
 .PHONY: setup check
 setup:
 	uv python install 3.12 --no-bin
-	uv sync --locked
+	uv sync --locked --inexact
 
 check: setup
 	.venv/bin/ruff check src tests pyproject.toml

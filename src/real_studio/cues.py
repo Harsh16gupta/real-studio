@@ -116,6 +116,11 @@ def cues(
         for row, value in zip(rows, spellings, strict=True):
             row["text"] = value
         source += "+artist"
+    return save_cues(rows, src, language, source, parent, shift)
+
+
+def save_cues(rows, src, language, source, parent=None, shift=0):
+    total = src["streams"]["audio"]["ms"]
     items = [Cue.model_validate(row) for row in rows]
     ordered(items, 0, total)
     corrections = [

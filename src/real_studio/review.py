@@ -14,6 +14,7 @@ from .catalog import database
 from .jobs import batch, replace
 from .pinterest import normalize
 from .plan import Line, Strict, Time, store_json, validate
+from .speech import transcribe
 from .workspace import check_id, private_path
 
 
@@ -87,6 +88,22 @@ def attach(app):
         for row in result["candidates"]:
             row["audition"] = row["audition"].stem
         return result
+
+    @app.post("/suggest")
+    def suggest():
+        data = Audition.model_validate_json(request.get_data())
+        if data.start is None or data.end is None or not 0 < data.end - data.start <= 90000:
+            abort(400)
+        with lock:
+            result = transcribe(data.music, data.start, data.end)
+        track = json.loads(result["path"].read_bytes())
+        return dict(
+            language=track["language"],
+            lines=[
+                dict(start=r["start"] - data.start, end=r["end"] - data.start, text=r["text"])
+                for r in track["lines"]
+            ],
+        )
 
     @app.get("/listen/<uid>")
     def listen(uid):
