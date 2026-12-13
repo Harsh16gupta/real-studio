@@ -54,3 +54,7 @@ Checked [Pexels video endpoints and attribution](https://www.pexels.com/api/docu
 `real-studio cues MUSIC_ID words.lrc --language hi-Latn` writes an immutable cue set. SRT supports explicit rests. For LRC insert an empty timestamp at a rest. Use `--shift -100` for imported markings 100 ms late and `--artist-text spelling.txt` for one supplied spelling per line. Manual JSON is a list of `start`, `end`, `text` objects in master milliseconds with optional `roman`, `uncertain`, nested `words` and `syllables`.
 
 Use `real-studio cues MUSIC_ID patch.json --parent CUE_REVISION` with a patch such as `{"0":{"text":"A passing light","uncertain":false}}`. Indices start at zero. Resolve flagged lines by ear. Subtract the plan's offset before copying master ranges to the edit.
+
+## Type proof
+
+Use `real-studio typeproof REVISION 700` inside an active line. Inspect both PNGs, the clean preview and transparent FFV1 layers. The MKVs use premultiplied alpha. The default safe area is advisory and cannot detect faces. For the selected treatment set `style.motion` to `highlight` or `reveal` on a new child plan and render again. Use explicit line breaks, an installed family covering each line and compare at native fps before approval.

@@ -33,6 +33,17 @@ def subtitles(plan):
             rf"\1c&H{color}&\bord2\blur0.6\q2}}"
         )
         text = line.text.replace("\n", r"\N")
+        accent = bytes.fromhex(style.accent[1:])[::-1].hex()
+        if style.motion == "highlight":
+            text = (
+                rf"{{\1c&H{accent}&}}"
+                + text.split(" ", 1)[0]
+                + rf"{{\1c&H{color}&}}"
+                + text[len(text.split(" ", 1)[0]) :]
+            )
+        if style.motion == "reveal":
+            duration = min(820, (line.end - line.start) // 2)
+            tags = tags[:-1] + rf"\clip(0,0,0,1920)\t(0,{duration},\clip(0,0,1080,1920))}}"
         header += (
             f"Dialogue: 0,{stamp(line.start)},{stamp(line.end)},Default,,0,0,0,,{tags}{text}\n"
         )

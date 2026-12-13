@@ -17,7 +17,7 @@ The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) �
 | [008](008-stock.md) | Optional stock search | 002, 003 | Fixtures passed, live pending |
 | [009](009-excerpts.md) | Musical moments and duration | 002 | Technical checks passed, listening pending |
 | [010](010-lyrics.md) | Editable multilingual lyric cues | 002, 009 | Imports passed, onset review pending |
-| [011](011-typography.md) | Advanced lyric motion | 005 | Ready for fixture work |
+| [011](011-typography.md) | Advanced lyric motion | 005 | ASS layers tested, approval pending |
 | [012](012-picture.md) | Continuity, transitions and grade | 005 | Ready for fixture work |
 | [013](013-direction.md) | Creative variations and overrides | 004, 007, 009 | Ready for fixture work |
 | [014](014-jobs.md) | Caching, recovery and batch jobs | 005 | Ready for fixture work |

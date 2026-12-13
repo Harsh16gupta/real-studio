@@ -73,3 +73,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `cues` imports LRC, SRT or JSON in master time. Parent patches retain nearby text, rests, Roman alternatives and nested uncertainty.
 - `make check` passed 67 tests. Inspected 33 imported draft cues and matched the selected excerpt timestamps. Tested repeated timestamps, alternate scripts, rest preservation, shifted timing and nested validation. Local only.
 - No automatic transcription or separation. Vocal timing remains unconfirmed by ear. Next — 011 · Compare a stationary highlight and masked reveal on the same picture.
+
+## 2026-12-14 · 011 · Independent type treatments
+
+- `typeproof` compares an opening-word accent and a masked phrase at a shared frame. Two FFV1 alpha layers, clean preview and advisory safe-area checks are private.
+- `make check` passed 69 tests. Compared 30 fps BGRA composites at 700 ms over a moving bright edge and dark field. Tested multiline shaping boundaries, alpha, missing glyphs and excess width. Local only.
+- Remotion unavailable. Layer approval, phone playback and cross-backend resource comparison remain open. Next — 012 · Preserve timing across motion matches, wipes and loop checks.

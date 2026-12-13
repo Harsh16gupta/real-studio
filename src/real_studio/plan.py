@@ -58,6 +58,7 @@ class Style(Strict):
     y: Anchor = 0.40
     color: Color = "#F2EFE9"
     accent: Color = "#EAC283"
+    motion: Literal["highlight", "reveal"] | None = None
     grade: Literal["midnight", "neutral"] = "midnight"
 
 
@@ -140,6 +141,8 @@ def snapshot(key):
 
 def resolve(plan):
     data = plan.model_dump()
+    if not plan.style.motion:
+        data["style"].pop("motion")
     if plan.parent:
         prior = snapshot(plan.parent)["plan"]
         for k in prior["locks"]:

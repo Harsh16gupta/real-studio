@@ -19,6 +19,7 @@ from .render import render
 from .scenes import scan, search
 from .selects import select
 from .stock import stock
+from .typeproof import typeproof
 from .workspace import check_id, private_folder
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -93,3 +94,4 @@ register(search)
 register(stock)
 register(moments)
 register(cues)
+register(typeproof)
