@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from PIL import Image, ImageDraw, ImageFont
 
+from .assessment import assess
 from .catalog import asset
 from .choreography import choreography
 from .contracts import Scene, verify_pair
@@ -261,6 +262,7 @@ def produce(
     inspiration: str | None = None,
     copy: str = "Stay|a little|longer.",
     layout: str = "auto",
+    improve: bool = True,
     response: str = "night",
     track: Path | None = None,
     cue_revision: str | None = None,
@@ -306,10 +308,61 @@ def produce(
         audio = audition(song, hook)
         pair = []
         records = []
+        reviews = {}
         for brief, shot in zip(briefs, [None, *shots["candidates"][:1]], strict=False):
             scene, record = render_draft(
                 work / brief.variation, song, hook, brief, shot, audio, words
             )
+            folder = work / brief.variation
+            initial = assess(folder / "preview.mp4", record, song, hook, brief)
+            review = dict(initial=initial, selected=initial["review"], attempts=0)
+            reviews[brief.variation] = review
+            if (
+                improve
+                and layout == "auto"
+                and shot
+                and shot.get("layout") == "cut"
+                and initial["technical"]
+                and initial["seam"] > 0.12
+            ):
+                alternative = brief.model_copy(
+                    update=dict(
+                        premise="Both places coexist as the phrase returns.",
+                        turn="Answer across the center band",
+                        type_intent="band",
+                    )
+                )
+                candidate = work / "alternative"
+                try:
+                    child, new = render_draft(
+                        candidate,
+                        song,
+                        hook,
+                        alternative,
+                        dict(shot, layout="split"),
+                        audio,
+                        words,
+                    )
+                    measured = assess(candidate / "preview.mp4", new, song, hook, alternative)
+                except (ValueError, OSError):
+                    review.update(attempts=1, stop="Could not verify alternative")
+                else:
+                    review.update(
+                        attempts=1,
+                        alternative=measured,
+                        parent=record["scene"],
+                        stop="No measurable improvement",
+                    )
+                    if (
+                        measured["technical"]
+                        and measured["seam"] < initial["seam"]
+                        and len(measured["findings"]) < len(initial["findings"])
+                        and new["aac"] == record["aac"]
+                    ):
+                        folder.rename(work / "original")
+                        candidate.rename(folder)
+                        brief, scene, record = alternative, child, new
+                        review.update(selected=measured["review"], stop="Reduced loop jump")
             pair.append((brief, scene))
             records.append(record)
         if len(pair) == 2:
@@ -321,6 +374,7 @@ def produce(
             dict(
                 hook=hook.model_dump(),
                 records=records,
+                reviews=reviews,
                 rejected=shots["rejected"],
                 planning="local deterministic",
                 rights="pending",

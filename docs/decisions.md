@@ -60,3 +60,7 @@ D18 · Search overlapping onset neighborhoods when pauses provide too few bounda
 ## 2026-12-14 · 030 and 035 · Matched two-shot direction
 
 D19 · Require distinct approved content for the second view. Use the musical turn for the cut. Keep the original hold available and reject an explicit two-shot request when the second source is missing.
+
+## 2026-12-14 · 037, 038 and 040 · Song-only review loop
+
+D20 · Permit one automatic response edit when the loop difference exceeds 0.12. Select it only when technical checks pass, audio stays identical, and both the loop difference and finding count fall. An explicit layout always wins.

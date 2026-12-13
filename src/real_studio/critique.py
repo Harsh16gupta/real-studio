@@ -6,15 +6,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from uuid import uuid4
 
-from PIL import Image
-
-from .contracts import Brief, Hook, Review
-from .delivery import inspect_media
+from .assessment import assess
+from .contracts import Brief, Hook
 from .drafts import render_draft
 from .hooks import Map, audition
-from .media import INPUT, digest, probe, run, tool
+from .media import digest
 from .plan import store_json
-from .scenes import change
 from .workspace import private_path
 
 
@@ -46,56 +43,9 @@ def load_draft(collection, variation):
 def critique(collection: str, variation: str = "eclipse"):
     """Measure a private draft and retain creative and rights decisions separately."""
     path, record, song, hook, brief = load_draft(collection, variation)
-    stats = inspect_media(path)
-    video, audio = probe(path)["streams"]
-    expected = (hook.end - hook.start) / song.rate
-    findings = []
-    if abs(float(audio["duration"]) - expected) > 0.025 or int(video["nb_frames"]) != round(
-        expected * 30
-    ):
-        findings.append("0 ms · critical · clock drift · rebuild from the locked WAV")
-    if stats["silent"] or stats["clipping_risk"]:
-        findings.append("0 ms · critical · check source level before revising gain")
-    step = 54 * 96 * 3
-    raw = run(
-        tool("ffmpeg"),
-        "-v",
-        "error",
-        *INPUT,
-        "-i",
-        path,
-        "-vf",
-        "scale=54:96",
-        "-pix_fmt",
-        "rgb24",
-        "-f",
-        "rawvideo",
-        "-",
-    )
-    frames = [
-        Image.frombytes("RGB", (54, 96), raw[i : i + step]) for i in range(0, len(raw), step)
-    ]
-    seam = change(frames[-1], frames[0])
-    if seam > 0.12:
-        findings.append(f"{round(expected * 1000)} ms · inspect loop · match opening luminance")
-    for span in stats["check_spans"]:
-        if span.startswith("black_start") or (brief.shot and span.startswith("freeze_start")):
-            findings.append(f"{span} s · inspect hold · check shot handles")
-    report = Review(
-        version=2,
-        scene=record["scene"],
-        artifact=record["video"],
-        findings=tuple(findings),
-        modalities=("decoded video", "audio meters"),
-        technical=not any("critical" in f for f in findings),
-    )
-    return dict(
-        review=report.save(),
-        findings=findings,
-        stats=stats,
-        seam=round(seam, 4),
-        unobserved=["listening", "spelling", "subject", "phone", "creative preference"],
-    )
+    result = assess(path, record, song, hook, brief)
+    result["review"] = private_path("productions", "v2", "Review", result["review"] + ".json")
+    return result
 
 
 def revise(collection: str, instruction: str, variation: str = "eclipse", budget: int = 1):

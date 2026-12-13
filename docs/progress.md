@@ -264,3 +264,7 @@ Four focused Fedora tests passed including a continuous mix, weak evidence and p
 ## 2026-12-14 · 030 and 035 · Matched two-shot direction
 
 Fedora focused tests compared hold, cut and split encodes with identical AAC. Rendered two independently generated landscape fixtures. Inspected frames 15, 104, 105, 106 and 218. The cut moved from sunset to moonlight on frame 105. A blank split-screen band after the turn weakened the ending. Revised the band into a warm phrase and blue answer and checked frames 32 and 116. No helper. Next develop 026 interpretation, broader direction and collection allocation. Matched human review remains open. Fedora make check passed 112 tests.
+
+## 2026-12-14 · 037, 038 and 040 · Song-only review loop
+
+Fedora ran five focused tests and make browser-check at 1360 and 390 px. With only the synthetic music ID supplied, the critic flagged the sunset-to-night replay and retained the first take. The split revision reduced the normalized frame difference from 0.1453 to 0.0068, with identical encoded audio and 219 frames. Inspected six samples of both selected drafts. No helper, human listening, physical device, creative approval or publication. Next expand 026 and 030 beyond coarse local observations and fixed premises, then 040 allocation. Keep 043 held out. Fedora make check passed 113 tests.

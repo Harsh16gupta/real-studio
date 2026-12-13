@@ -56,10 +56,10 @@
 | [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Active · timed words, rests and line fallback |
 | [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Active · hold, response cut and split verified |
 | [036](036-subject-aware-motion.md) | C · Subject-aware motion | 035 | Active · supplied matte and fallback verified |
-| [037](037-creative-critic.md) | Lead · Creative critic | 024, 030, 035 | Active · loop and level checks |
-| [038](038-bounded-revision.md) | Lead · Bounded revision | 037 | Active · bounded type child |
+| [037](037-creative-critic.md) | Lead · Creative critic | 024, 030, 035 | Active · automatic measured reviews |
+| [038](038-bounded-revision.md) | Lead · Bounded revision | 037 | Active · one automatic retry and scoped edits |
 | [039](039-conversational-editing.md) | Lead · Conversational editing | 038 | Active · two motion requests and undo |
-| [040](040-hook-focused-collections.md) | Lead · Hook-focused collections | 028, 030, 035 | Active · one hook, two branches |
+| [040](040-hook-focused-collections.md) | Lead · Hook-focused collections | 028, 030, 035 | Active · matched previews with retained first take |
 | [041](041-browser-experience.md) | Lead · Browser experience | 018, 039, 040 | Active · authenticated song-only previews |
 | [042](042-private-delivery.md) | Lead · Private delivery | 015, 041 | Active · reviewed CLI ZIP tested with synthetic sign-offs |
 | [043](043-blind-production-test.md) | Lead · Blind production test | 016, 024, 036, 038, 042 | Held out |

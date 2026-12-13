@@ -124,3 +124,7 @@ For long stretches without pauses, the map also compares four seconds of energy 
 ## Local cinematic responses
 
 With the default horizon search, `produce` also checks for an approved, distinct take tagged `night`. When available, the automatic edit cuts on a central attack, falling back to the midpoint without attack evidence. Otherwise it keeps the single take. Use `--layout hold`, `--layout cut` or `--layout split` to specify a treatment. Set `--response "tag words"` for a different second search. Both sources must cover the hook. Split framing crops the portrait views around the upper middle and places text in the band between them. Check actual subject framing. A foreground track requires a single hold.
+
+## Automatic review
+
+Every new collection includes technical reviews in `collection.json`. In automatic mode a large last-to-first image change on a cut can trigger one split-screen alternative. It must have identical encoded audio, pass the technical gates, reduce measured seam difference and leave fewer findings. A selected replacement keeps the earlier take in `original`. Explicit layouts stay locked. Use `--no-improve` to measure without revising. Frame similarity cannot determine whether a dramatic cut was creatively preferable.
