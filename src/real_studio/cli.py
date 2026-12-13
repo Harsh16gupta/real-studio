@@ -12,6 +12,7 @@ import typer
 from . import pinterest
 from .catalog import intake
 from .preflight import preflight
+from .selects import select
 from .workspace import check_id, private_folder
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -78,3 +79,4 @@ def register(command):
 
 
 register(intake)
+register(select)

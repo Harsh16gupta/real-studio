@@ -31,3 +31,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `intake` records one content hash and separate source IDs, permissions and attribution. `--copy` verifies a managed original.
 - `make check` passed 38 tests. Inspected SQLite roles and compared source and copy SHA-256. Tested Unicode, repeats, interrupted copy, damaged and missing files. Local execution only.
 - Evidence records are operator assertions. No live uploads. Next — 003 and 004 · Build contact sheets and validated plans. Music analysis can use the same IDs.
+
+## 2026-12-14 · 003 · Vertical selects
+
+- `select` produces three private frames, display-space crop, scale warning, clearance and prior use by hash.
+- `make check` passed 41 tests. Inspected moving edge subject at 0, 2000 and 3966 ms on landscape and rotated 1080p fixtures. Fixed final-frame rounding after an empty seek. Local only.
+- Black-border detection is advisory. Normalize non-square pixels before editing. Next — 004 · Validate immutable edit plans.
