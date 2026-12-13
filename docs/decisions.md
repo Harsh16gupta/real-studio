@@ -20,3 +20,7 @@ The draft V2 numbering overlapped existing 021–023. Keep those stable. Use [02
 ## 2026-12-14 · 024 · Baseline and V2 records
 
 D09 · Link strict V2 records by typed content digest. Keep the v1 renderer schema separate and derive both scenes from one half-open sample range to avoid independent rounding.
+
+## 2026-12-14 · 027 and 028 · Acoustic hook auditions
+
+D10 · Normalize phrase tails locally so a loud repeat does not shorten the softer occurrence. Abstain on a lone unsupported span. Keep meaning and vocal delivery unscored.

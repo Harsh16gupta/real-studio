@@ -224,3 +224,7 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 ## 2026-12-14 · 024 · Baseline and V2 records
 
 Fedora baseline passed 96 tests. Focused contract and evidence checks passed, including changed, missing and mistimed inputs. All six private exports matched the recorded hashes and 30 fps frame counts. Inspected contact sheets, type events and edit recipes, saved observations and alternatives separately and rechecked all seven hashes. No listening or phone approval. Requested OpenCode Go Muse Spark 1.3 Contributor high or xhigh. Both listed, included usage, fallback controls and isolation unverified. No dispatch or substitute. Next implement 027/028 and 025 with offline 031 and 033. Fedora make check passed 98 tests.
+
+## 2026-12-14 · 027 and 028 · Acoustic hook auditions
+
+Fedora focused audio tests passed at 44.1 and 48 kHz, including exact trims, changed cues and duplicate quotes. Inspected a 25.5 s synthetic melody map. A global threshold split the repeats into different families. Local normalization grouped both and returned samples 840000–1190400. No helper. Listening and continuous-mix segmentation remain pending. Next exercise 025 and 026 alongside offline footage selection. Fedora make check passed 100 tests.

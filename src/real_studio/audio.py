@@ -17,8 +17,12 @@ STEP = 50
 
 def features(samples):
     energy = []
+    crossings = []
     for i in range(0, len(samples), 400):
         block = samples[i : i + 400]
+        crossings.append(
+            sum((a < 0) != (b < 0) for a, b in zip(block, block[1:], strict=False))
+        )
         energy.append(round(math.sqrt(sum(x * x for x in block) / len(block)) / 32768, 5))
     peak = max(energy, default=0)
     beats = []
@@ -37,6 +41,7 @@ def features(samples):
             beats.append(i * STEP)
     return dict(
         energy=energy,
+        crossings=crossings,
         beats=beats,
         phrases=phrases,
         step=STEP,
@@ -47,7 +52,7 @@ def features(samples):
 
 def analyze(src):
     version = run(tool("ffmpeg"), "-version").decode().split()[2]
-    key = fingerprint(["audio-v1", src["hash"], version])
+    key = fingerprint(["audio-v2", src["hash"], version])
     path = private_path("cache", "audio", key + ".json")
     if path.exists():
         try:

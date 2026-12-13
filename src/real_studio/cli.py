@@ -16,6 +16,7 @@ from .catalog import intake
 from .cues import cues
 from .delivery import package
 from .direction import treatments
+from .hooks import hooks
 from .jobs import batch
 from .picture import loop
 from .plan import validate
@@ -109,3 +110,4 @@ register(package)
 app.command("serve")(studio_server)
 register(campaign)
 register(transcribe)
+register(hooks)

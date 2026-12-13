@@ -46,8 +46,8 @@
 | [024](024-benchmark.md) | Lead · Reconstruct the V1 baseline | — | Active · six originals reconciled, playback pending |
 | [025](025-bulk-inspiration-intake.md) | B · Bulk inspiration intake | 002, 017 | Active · observation contract |
 | [026](026-reference-analysis-and-search.md) | B · Reference analysis and search | 025 | Planned |
-| [027](027-song-map.md) | A · Song map | 009, 010 | Active · map contract |
-| [028](028-hook-selection-and-locks.md) | A · Hook selection and locks | 027 | Planned |
+| [027](027-song-map.md) | A · Song map | 009, 010 | Active · acoustic families and supplied cues |
+| [028](028-hook-selection-and-locks.md) | A · Hook selection and locks | 027 | Active · exact locks and WAV auditions |
 | [029](029-creative-memory.md) | B · Creative memory | 026 | Planned |
 | [030](030-creative-director.md) | B · Creative director | 028, 029 | Planned |
 | [031](031-visual-research.md) | C · Visual research | 008 | Active · offline only |

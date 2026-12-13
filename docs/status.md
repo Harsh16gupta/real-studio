@@ -10,6 +10,8 @@
 
 024 has a private six-edit index. Sampled frames and production timing agree with the recorded exports. Human review remains open. V2 records use immutable revisions.
 
+`hooks` returns a private phrase map, locked selection and WAV. Cue matching and exact sample locks are available. Acoustic grouping remains heuristic.
+
 ## Latest checks
 
 The latest 96 tests passed on Fedora. The previous 91-test suite also passed with Fontconfig restricted to Noto Serif. Apple Silicon preflight passed at 1080 × 1920. The revised suite still needs a native Mac rerun. Headless Chrome passed the local owner journey at desktop and phone widths. A private 18.3 s illustrated study produced a 549-frame music master and silent remux with identical video hashes. The ZIP was extracted and verified. No physical device or normal-speed human listening test has been recorded.
