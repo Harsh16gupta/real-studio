@@ -9,9 +9,9 @@ from uuid import uuid4
 
 from .catalog import asset, record_usage
 from .media import INPUT, digest, probe, run, tool
+from .picture import framing_for, handles, join_tracks
 from .plan import Plan, resolve, snapshot
 from .preflight import SAMPLE
-from .selects import framing
 from .workspace import private_path
 
 
@@ -58,27 +58,25 @@ def encode(plan, data, folder, final):
     (folder / "text.ass").write_text(subtitles(plan))
     args = [tool("ffmpeg"), "-v", "error", "-xerror", "-filter_complex_threads", "2"]
     graph = []
+    streams = [asset(s.asset, verify=False) for s in plan.shots]
+    extra, notes = handles(plan, [v["streams"]["video"] for v in streams])
+    (folder / "picture.json").write_text(json.dumps(notes, indent=2))
     for i, (s, crop) in enumerate(zip(plan.shots, data["crops"], strict=True)):
-        src = asset(s.asset, verify=False)
+        src = streams[i]
         stream = src["streams"]["video"]
-        if stream.get("color_transfer") in ("smpte2084", "arib-std-b67") or (
-            "2020" in stream.get("color_primaries", "")
-        ):
-            raise ValueError("Convert HDR to SDR BT.709 before rendering")
-        count = plan.frame(s.end) - plan.frame(s.start)
+        count = plan.frame(s.end) - plan.frame(s.start) + extra[i]
+        filters = framing_for(s, crop, stream, size, count - extra[i])
         args.extend([*INPUT, "-threads", "1", "-ss", str(s.source / 1000), "-i", src["path"]])
         graph.append(
             f"[{i}:{stream['index']}]setpts=PTS-STARTPTS,fps={plan.fps},"
-            f"{framing(crop, *size)},format=yuv420p,tpad=stop_mode=clone:stop_duration=0.1,"
-            f"trim=end_frame={count},setpts=PTS-STARTPTS[v{i}]"
+            f"{filters},format=yuv420p,tpad=stop_mode=clone:stop_duration=0.1,"
+            f"trim=end_frame={count},settb=1/({plan.fps}),setpts=N[v{i}]"
         )
     music = asset(plan.music, verify=False)
     stream = music["streams"]["audio"]
     n = len(plan.shots)
     args.extend([*INPUT, "-i", music["path"]])
-    chain = (
-        "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0,setpts=N/({plan.fps}*TB)"
-    )
+    chain = join_tracks(plan, graph, extra)
     if plan.style.grade == "midnight":
         chain += ",colorbalance=rs=-0.025:bs=0.055:rh=0.035:bh=-0.025:pl=1"
     if plan.lines:

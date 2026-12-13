@@ -58,3 +58,7 @@ Use `real-studio cues MUSIC_ID patch.json --parent CUE_REVISION` with a patch su
 ## Type proof
 
 Use `real-studio typeproof REVISION 700` inside an active line. Inspect both PNGs, the clean preview and transparent FFV1 layers. The MKVs use premultiplied alpha. The default safe area is advisory and cannot detect faces. For the selected treatment set `style.motion` to `highlight` or `reveal` on a new child plan and render again. Use explicit line breaks, an installed family covering each line and compare at native fps before approval.
+
+## Picture
+
+Add an outgoing shot's `"picture":{"end_x":0.7,"exposure":0.03,"transition":"wipeleft","handle":400,"note":"Follow the passing window edge"}`. A wipe extends the outgoing picture into the next shot. Check `picture.json` for cut fallback and transfer assumptions. Match cuts are director-aligned hard cuts. Exposure is an additive brightness correction before the grade. Use SDR and inspect faces manually. Run `real-studio loop REVISION RUN_ID` with the last directory name from a preview.

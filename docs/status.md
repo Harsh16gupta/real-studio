@@ -2,7 +2,7 @@
 
 See the [tracker](../specs/README.md) and [development log](progress.md) for checks and dependencies.
 
-**Next** — 012 · Preserve timing across motion matches, wipes and loop checks.
+**Next** — 013 · Propose distinct treatments on fixed music and respect locks.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.
 
@@ -40,3 +40,5 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 - **010** — `cues` imports LRC, SRT or JSON in master time. Parent patches retain nearby text, rests, Roman alternatives and nested uncertainty. No automatic transcription or separation. Vocal timing remains unconfirmed by ear.
 
 - **011** — `typeproof` compares an opening-word accent and a masked phrase at a shared frame. Two FFV1 alpha layers, clean preview and advisory safe-area checks are private. Remotion unavailable. Layer approval, phone playback and cross-backend resource comparison remain open.
+
+- **012** — Shot picture overrides support end anchors, exposure, annotated match cuts and directional wipes. `loop` joins the preview tail and head. Directional wipes use a straight edge. Foreground masks, face and skin review and calibrated color matching remain open.

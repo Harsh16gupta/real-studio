@@ -37,7 +37,17 @@ class Span(Strict):
         return self
 
 
+class Picture(Strict):
+    end_x: Anchor | None = None
+    end_y: Anchor | None = None
+    exposure: Annotated[float, Field(ge=-0.3, le=0.3)] = 0
+    transition: Literal["cut", "match", "wipeleft", "wiperight"] = "cut"
+    handle: Annotated[int, Field(ge=0, le=2000)] = 0
+    note: str = ""
+
+
 class Shot(Span):
+    picture: Picture | None = None
     asset: str
     source: Time = 0
     x: Anchor = 0.5
@@ -143,6 +153,9 @@ def resolve(plan):
     data = plan.model_dump()
     if not plan.style.motion:
         data["style"].pop("motion")
+    for i, shot in enumerate(plan.shots):
+        if shot.picture is None:
+            data["shots"][i].pop("picture")
     if plan.parent:
         prior = snapshot(plan.parent)["plan"]
         for k in prior["locks"]:

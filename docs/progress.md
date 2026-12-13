@@ -79,3 +79,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `typeproof` compares an opening-word accent and a masked phrase at a shared frame. Two FFV1 alpha layers, clean preview and advisory safe-area checks are private.
 - `make check` passed 69 tests. Compared 30 fps BGRA composites at 700 ms over a moving bright edge and dark field. Tested multiline shaping boundaries, alpha, missing glyphs and excess width. Local only.
 - Remotion unavailable. Layer approval, phone playback and cross-backend resource comparison remain open. Next — 012 · Preserve timing across motion matches, wipes and loop checks.
+
+## 2026-12-14 · 012 · Picture handles and seam review
+
+- Shot picture overrides support end anchors, exposure, annotated match cuts and directional wipes. `loop` joins the preview tail and head.
+- `make check` passed 71 tests. Inspected frames 9, 59, 60, 66, 71 and 72. A 12-frame wipe retained 120 total frames. Moving text to 69% cleared the crossing. Tested missing handles and HDR rejection. Local only.
+- Directional wipes use a straight edge. Foreground masks, face and skin review and calibrated color matching remain open. Next — 013 · Propose distinct treatments on fixed music and respect locks.
