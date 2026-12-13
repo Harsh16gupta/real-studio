@@ -4,7 +4,7 @@
 
 ## Next build · V2
 
-**Planning complete, engine implementation pending.** Start [one Astra session](../prompts/continue.md) with the [three-track plan](roadmap.md). Astra owns 024 and the [contracts](architecture.md#v2-engine-contracts). Music starts at 027, Creative at 025 and Visual at 033 plus 031 offline. Follow the [tracker](../specs/README.md) for live dependencies. The first integrated proof uses one locked hook, an original type-only draft and a cinematic draft.
+**Planning complete, engine implementation pending.** Follow the [Fedora and Mac handoff](development.md). Start [one Astra session](../prompts/continue.md) with the [three-track plan](roadmap.md). Astra owns 024 and the [contracts](architecture.md#v2-engine-contracts). Music starts at 027, Creative at 025 and Visual at 033 plus 031 offline. Follow the [tracker](../specs/README.md) for live dependencies. The first integrated proof uses one locked hook, an original type-only draft and a cinematic draft.
 
 **Creative reviews still open** — [005](../specs/005-preview.md) and [016](../specs/016-benchmark.md) need verified footage, normal-speed listening and phone review. Preserve the [original release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) and rehearsals. Reserve the next unseen song for 043. No publication.
 

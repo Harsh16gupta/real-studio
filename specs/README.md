@@ -1,35 +1,21 @@
 # Real Studio implementation tracker
 
-[Run one Astra session](../prompts/continue.md) · [Roadmap](../docs/roadmap.md) · [Status and evidence](../docs/status.md) · [Decisions](../docs/decisions.md)
+[Run one Astra session](../prompts/continue.md) · [Sync hosts](../docs/development.md) · [Roadmap](../docs/roadmap.md) · [Status and evidence](../docs/status.md) · [Decisions](../docs/decisions.md)
 
 ## V2 · Song-first production
 
 **Start together** — Astra owns 024 and shared fixtures. Start A at 027, B at 025 and C at 033 with offline research in 031. Dependencies below specify the interfaces needed for integration. Independent fixture work can start sooner. Ready means scoped and unimplemented. Update individual rows as evidence arrives.
 
-| ID | Track | Deliverable | Depends on | Status |
-| --- | --- | --- | --- | --- |
-| [024](024-benchmark.md) | Lead | Reconstruct the V1 baseline | Original collection | Ready |
-| [025](creative-intelligence.md#025-bulk-inspiration-intake) | B | Bulk inspiration intake | 002, 017 | Ready |
-| [026](creative-intelligence.md#026-reference-analysis-and-search) | B | Reference analysis and search | 025 | Planned |
-| [027](music-intelligence.md#027-song-map) | A | Song map | 009, 010 | Ready |
-| [028](music-intelligence.md#028-hook-selection-and-locks) | A | Hook selection and locks | 027 | Planned |
-| [029](creative-intelligence.md#029-creative-memory) | B | Creative memory | 026 | Planned |
-| [030](creative-intelligence.md#030-creative-director) | B | Creative director | 028, 029 | Planned |
-| [031](visual-production.md#031-visual-research) | C | Visual research | 008 | Ready offline |
-| [032](visual-production.md#032-shot-ranking-and-acquisition) | C | Shot ranking and acquisition | 007, 031 | Planned |
-| [033](visual-production.md#033-typography-as-picture) | C | Typography as picture | 004, 011 | Ready |
-| [034](visual-production.md#034-lyric-choreography) | C | Lyric choreography | 027, 033 | Planned |
-| [035](visual-production.md#035-multi-layer-cinematic-timeline) | C | Multi-layer cinematic timeline | 012, 014, 032, 034 | Planned |
-| [036](visual-production.md#036-subject-aware-motion) | C | Subject-aware motion | 035 | Planned |
-| [037](integration.md#037-creative-critic) | Lead | Creative critic | 024, 030, 035 | Planned |
-| [038](integration.md#038-bounded-revision) | Lead | Bounded revision | 037 | Planned |
-| [039](integration.md#039-conversational-editing) | Lead | Conversational editing | 038 | Planned |
-| [040](integration.md#040-hook-focused-collections) | Lead | Hook-focused collections | 028, 030, 035 | Planned |
-| [041](integration.md#041-browser-experience) | Lead | Browser experience | 018, 039, 040 | Planned |
-| [042](integration.md#042-private-delivery) | Lead | Private delivery | 015, 041 | Planned |
-| [043](integration.md#043-blind-production-test) | Lead | Blind production test | 016 review, 024, 036, 038, 042 | Held out |
+| Track | First work | Follow-through |
+| --- | --- | --- |
+| A · Music | [027 song map](027-song-map.md) | [028 hook selection](028-hook-selection-and-locks.md) |
+| B · Creative | [025 inspiration intake](025-bulk-inspiration-intake.md) | 026, 029, 030 |
+| C · Visual | [033 typography](033-typography-as-picture.md) and [031 research](031-visual-research.md) | 032, 034–036 |
+| Lead · Integration | [024 baseline](024-benchmark.md) and shared records | 037–043 |
 
-## Existing foundation and deferred work
+## Specifications in dependency order
+
+000–020 cover the existing foundation. 021–023 remain deferred. The V2 build starts at 024. The lead owns the original collection review and the held-out evaluation.
 
 | ID | Deliverable | Depends on | Status |
 | --- | --- | --- | --- |
@@ -57,6 +43,26 @@
 | [021](021-discovery.md) | Trend and reference discovery | 007 | Deferred |
 | [022](022-publication.md) | Optional publication handoff | 015, 019 | Deferred |
 | [023](023-analytics.md) | Performance review | 019 | Deferred |
+| [024](024-benchmark.md) | Lead · Reconstruct the V1 baseline | — | Ready |
+| [025](025-bulk-inspiration-intake.md) | B · Bulk inspiration intake | 002, 017 | Ready |
+| [026](026-reference-analysis-and-search.md) | B · Reference analysis and search | 025 | Planned |
+| [027](027-song-map.md) | A · Song map | 009, 010 | Ready |
+| [028](028-hook-selection-and-locks.md) | A · Hook selection and locks | 027 | Planned |
+| [029](029-creative-memory.md) | B · Creative memory | 026 | Planned |
+| [030](030-creative-director.md) | B · Creative director | 028, 029 | Planned |
+| [031](031-visual-research.md) | C · Visual research | 008 | Ready offline |
+| [032](032-shot-ranking-and-acquisition.md) | C · Shot ranking and acquisition | 007, 031 | Planned |
+| [033](033-typography-as-picture.md) | C · Typography as picture | 004, 011 | Ready |
+| [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Planned |
+| [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Planned |
+| [036](036-subject-aware-motion.md) | C · Subject-aware motion | 035 | Planned |
+| [037](037-creative-critic.md) | Lead · Creative critic | 024, 030, 035 | Planned |
+| [038](038-bounded-revision.md) | Lead · Bounded revision | 037 | Planned |
+| [039](039-conversational-editing.md) | Lead · Conversational editing | 038 | Planned |
+| [040](040-hook-focused-collections.md) | Lead · Hook-focused collections | 028, 030, 035 | Planned |
+| [041](041-browser-experience.md) | Lead · Browser experience | 018, 039, 040 | Planned |
+| [042](042-private-delivery.md) | Lead · Private delivery | 015, 041 | Planned |
+| [043](043-blind-production-test.md) | Lead · Blind production test | 016, 024, 036, 038, 042 | Held out |
 
 ## How to update this file
 

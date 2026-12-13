@@ -208,3 +208,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - Recorded decisions D01–D08, defined 024–043, preserved existing IDs and the Sirhaana collection, and separated engineering progress from creative acceptance. Added private record boundaries, owner hook precedence, independent tracks and a held-out evaluation.
 - Fedora baseline passed lint, formatting and 96 tests. Checked 137 local Markdown links, all 44 tracker IDs, dependency order and byte equality of the original collection section. Documentation only. No new engine has run.
 - T3 listed OpenCode Go Muse Spark 1.3 Contributor with high and xhigh. Included-only usage and isolation were unconfirmed, so no helper ran. Next — align the session prompt, production instructions and two-host handoff with V2. Keep 005 and 016 open.
+
+## 2026-12-14 · V2 tracker correction and Astra handoff
+
+- The first planning push used grouped documents. The subsequent full run caught a failing index test. Restored one numbered file per spec and the existing dependency order without changing the tests. The three tracks remain visible above the index.
+- Replaced the earlier Midnight sprint instructions with one resumable Astra prompt and documented clean main handoffs, host-specific checks and private storage. Reorganized the README around current capabilities and the V2 target.
+- Fedora passed lint, formatting and 96 tests after correction. Verified 225 local links including anchors, all 44 numbered rows, dependency order and the original release section. No helper used. Mac execution remains unverified. Next — align newly generated production sheets with the hook decisions.

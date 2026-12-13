@@ -1,12 +1,22 @@
 # Real Studio
 
-**[Track every specification](specs/README.md) · [Copy the Astra prompt](prompts/continue.md) · [Development log](docs/progress.md) · [Check current status](docs/status.md)**
+**[Run the Astra sprint](prompts/continue.md) · [Track the engines](specs/README.md) · [Current capabilities](docs/status.md) · [Fedora and Mac handoff](docs/development.md)**
 
-Plan music reels on a private Fedora machine. Keep the song, artist footage and edit decisions there. This public repository holds the tooling, creative workflow and a previously released collection.
+Real Studio is a local music reel studio for Fedora and macOS. The V2 goal is to turn one song into a collection of distinct reels built around its strongest hook. The owner can name a phrase or let the studio recommend one. Sirhaana V1 is the creative baseline.
 
-**Today** you can attach a song, optional lyrics and clips in a connected chat. Say which clips can appear in an edit and which are references. A person or Codex working on the machine can fill in the production sheets and prepare edits. The [local CLI](docs/cli.md) can index approved media, preview vertical crops, validate timed JSON edits, propose lyrics with an optional local CPU model and render private Midnight drafts and paired masters.
+## Available now
 
-[Private browser review](docs/private-access.md) supports authenticated resumable uploads, auditions and single-shot preview revisions. Real remote-device review is pending.
+[Browser review](docs/private-access.md) supports private uploads, song auditions, manual trimming, optional lyric timing suggestions and single-shot drafts. Add a video for a browser render today. The [CLI](docs/cli.md) supports multi-shot plans, approved full-resolution exports and silent companions. Private media stays outside Git.
+
+## In development
+
+| Engine | Planned responsibility | Specification |
+| --- | --- | --- |
+| Music Intelligence | Find one or two hooks, preview alternatives and preserve owner choices | [Song map](specs/027-song-map.md) · [Hooks](specs/028-hook-selection-and-locks.md) |
+| Creative Intelligence | Study inspiration, remember preferences and direct distinct interpretations | [Inspiration](specs/025-bulk-inspiration-intake.md) · [Direction](specs/030-creative-director.md) |
+| Visual Production | Source footage, design typography and compose cinematic or type-only scenes | [Research](specs/031-visual-research.md) · [Typography](specs/033-typography-as-picture.md) |
+
+The [roadmap](docs/roadmap.md) connects these engines to [review](specs/037-creative-critic.md) and [delivery](specs/042-private-delivery.md). Automated song-only production remains a planned capability. See the [decision log](docs/decisions.md) and [verified progress](docs/progress.md).
 
 ## Pinterest references
 
@@ -27,19 +37,24 @@ With uv and Make installed, run these from the checkout. Setup installs Python 3
 ```sh
 make setup
 .venv/bin/real-studio preflight --profile preview
-.venv/bin/real-studio start song-01 --reel midnight
-.venv/bin/real-studio start song-01 --reel performance
 make check
+.venv/bin/real-studio serve --port 0
 ```
 
 Media commands prefer explicit preflight paths, then repository-local `.tools/bin`, then PATH. Supply FFmpeg and FFprobe with libass, libx264 and AAC. Preflight downloads nothing.
+
+Open the URL printed by the server and sign in with its temporary code. To create optional planning sheets, run the following in a separate terminal from the checkout.
+
+```sh
+.venv/bin/real-studio start song-01 --reel midnight
+.venv/bin/real-studio start song-01 --reel performance
+```
 
 Both commands share one [song brief](src/real_studio/templates/song.md) and create separate [edit sheets](src/real_studio/templates/edit.md). Repeat a command to find existing files without changing them. Use short lowercase IDs. The default folder is `~/Videos/Real Studio/productions/song-01`. To change it, set `REAL_STUDIO_HOME` to an absolute private directory outside Git. Planning needs no media tools, provider keys or model connection.
 
 ## Find the right page
 
 - [Media command guide](docs/cli.md)
-
 - [Production workflow](docs/workflow.md) and [requests to use in chat](prompts/production.md)
 - [Design system](docs/design-system.md) and [style defaults](configs/styles.toml)
 - [Current status](docs/status.md), [roadmap](docs/roadmap.md) and [next specifications](specs/README.md)
