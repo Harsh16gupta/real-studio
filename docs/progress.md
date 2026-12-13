@@ -61,3 +61,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `stock` supports targeted Pexels and Pixabay shortlists and local file selection. No automated downloads or clearance.
 - `make check` passed 60 tests. Checked a synthetic shortlist, missing key CLI failure, expiry, denial, rate limiting, malformed data and unapproved intake. Reviewed provider guidance linked in the command guide. Local only.
 - Both adapters are fixture-tested. No live credentials, provider download or permission verification. Next — 009 · Analyze master audio and propose audition ranges.
+
+## 2026-12-14 · 009 · Master analysis and auditions
+
+- `moments` caches 50 ms RMS, onset and pause estimates and returns up to three ranked WAV auditions with sample offsets or an exact locked range.
+- `make check` passed 64 tests. Checked silence, repeated clicks, sustain, conflicts, cached analysis and source-rate trims. A private 44.1 kHz master returned three 807030-sample candidates and an equal-length locked excerpt. Local only.
+- Onsets estimate beats. Normal-speed listening and phrase judgments remain open. Next — 010 · Import and correct multilingual cue revisions.

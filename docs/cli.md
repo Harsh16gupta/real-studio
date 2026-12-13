@@ -44,3 +44,7 @@ Run `real-studio render REVISION` for a 540 × 960 preview. After review, use `r
 `real-studio stock pixabay "moving train" "night window" --orientation portrait --seconds 4` requests one page and returns at most five matches. Use `pexels` or `pixabay` with a privately configured `PEXELS_API_KEY` or `PIXABAY_API_KEY`. Review the creator, source page, license and actual use. Acquire a selected original manually. Repeat the command with `--pick PROVIDER_ID --file /absolute/local.mp4` for unapproved intake. Keep separate evidence for any later approval. No key is needed for plain intake.
 
 Checked [Pexels video endpoints and attribution](https://www.pexels.com/api/documentation/?language=javascript), [key availability](https://help.pexels.com/hc/en-us/articles/900004904026-How-do-I-get-an-API-key) and [Pixabay API rules](https://pixabay.com/api/docs/). Make individual searches only. Private normalized results are reused for 24 hours. Refresh on expiry. No automatic retry or redirect. Live access remains untested.
+
+## Music
+
+`real-studio moments MUSIC_ID --duration 18300` ranks up to three windows, writing private PCM auditions and a cached 50 ms energy and onset map. Omit duration for an automatic window up to 18 seconds. Supply `--start` and/or `--end` to lock master milliseconds. Keep the returned source sample offsets. A peak is a possible musical change and the beat marks are energy attacks. Review the words, release and loop by ear, especially for low-confidence matches. Inputs up to 30 minutes.

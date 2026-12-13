@@ -10,6 +10,7 @@ from typing import Annotated
 import typer
 
 from . import pinterest
+from .audio import moments
 from .catalog import intake
 from .plan import validate
 from .preflight import preflight
@@ -89,3 +90,4 @@ register(render)
 register(scan)
 register(search)
 register(stock)
+register(moments)
