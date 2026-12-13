@@ -14,6 +14,7 @@ from .catalog import intake
 from .plan import validate
 from .preflight import preflight
 from .render import render
+from .scenes import scan, search
 from .selects import select
 from .workspace import check_id, private_folder
 
@@ -84,3 +85,5 @@ register(intake)
 register(select)
 register(validate)
 register(render)
+register(scan)
+register(search)

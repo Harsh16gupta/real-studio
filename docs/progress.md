@@ -49,3 +49,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `render` produces a 540 × 960 preview and optional 1080 × 1920 H.264 music and silent pair with private QA, ASS, tool versions and source offset.
 - `make check` passed 52 tests. Checked fractional fps, forced failure recovery, synthetic cut frames 59 and 60, plus a private 549-frame lighting study. Both 18.300 s files decoded, matched compressed video hashes and had the expected audio presence. Local only.
 - Illustrated study only. Live footage, normal-speed listening, lyric accuracy, phone review and creative approval remain open. Next — 007 · Index editable scene ranges and search them locally.
+
+## 2026-12-14 · 007 · Private scene search
+
+- `scan` indexes cuts, anchors, tags, representative colors, motion and crops. `search` separates references and ranks unused footage first.
+- `make check` passed 54 tests. Inspected an edge crop, verified a manual boundary across CLI restarts, overlap exclusion, flash merging and similar encodes. Local only.
+- 10 fps proxy, 10 minute input limit. Grouping uses visual similarity and needs editorial confirmation. Next — 008 · Check optional provider access and implement offline selection.

@@ -34,3 +34,7 @@ Shot and line times are relative to the edit. `source` and `offset` are measured
 ## Render
 
 Run `real-studio render REVISION` for a 540 × 960 preview. After review, use `real-studio render REVISION --final` to create a 1080 × 1920 music master and matching silent remux. Each run gets a new directory below `productions/renders`. The QA record includes stream checks, tool versions, original offset and picture hashes. Use SDR footage only. Review type clearance, sound, color and looping before delivery. A successful render never implies release approval.
+
+## Library
+
+`real-studio scan ID --tags "quiet mountain" --x 0.6` indexes a video of up to ten minutes. Review the 10 fps detection and set all internal boundaries with `--cuts 1500,4200` or `--cuts ""` to merge every cut. Manual boundaries survive rescans. `real-studio search "quiet mountain" --unused` filters approved footage by exact tag words and past master use. Use `--references` separately. Compare preview paths before choosing from a similarity group.

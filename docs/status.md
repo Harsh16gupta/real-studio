@@ -2,7 +2,7 @@
 
 See the [tracker](../specs/README.md) and [development log](progress.md) for checks and dependencies.
 
-**Next** — 007 · Index editable scene ranges and search them locally.
+**Next** — 008 · Check optional provider access and implement offline selection.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.
 
@@ -30,3 +30,5 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 - **004** — `validate` resolves a strict v1 plan, checks role, bounds, glyphs and parent locks, and saves a hash-addressed snapshot. The fixture explicitly selects Noto Serif. Font availability and licenses remain per production.
 
 - **005** — `render` produces a 540 × 960 preview and optional 1080 × 1920 H.264 music and silent pair with private QA, ASS, tool versions and source offset. Illustrated study only. Live footage, normal-speed listening, lyric accuracy, phone review and creative approval remain open.
+
+- **007** — `scan` indexes cuts, anchors, tags, representative colors, motion and crops. `search` separates references and ranks unused footage first. 10 fps proxy, 10 minute input limit. Grouping uses visual similarity and needs editorial confirmation.
