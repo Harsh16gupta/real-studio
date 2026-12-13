@@ -55,3 +55,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `scan` indexes cuts, anchors, tags, representative colors, motion and crops. `search` separates references and ranks unused footage first.
 - `make check` passed 54 tests. Inspected an edge crop, verified a manual boundary across CLI restarts, overlap exclusion, flash merging and similar encodes. Local only.
 - 10 fps proxy, 10 minute input limit. Grouping uses visual similarity and needs editorial confirmation. Next — 008 · Check optional provider access and implement offline selection.
+
+## 2026-12-14 · 008 · Optional footage candidates
+
+- `stock` supports targeted Pexels and Pixabay shortlists and local file selection. No automated downloads or clearance.
+- `make check` passed 60 tests. Checked a synthetic shortlist, missing key CLI failure, expiry, denial, rate limiting, malformed data and unapproved intake. Reviewed provider guidance linked in the command guide. Local only.
+- Both adapters are fixture-tested. No live credentials, provider download or permission verification. Next — 009 · Analyze master audio and propose audition ranges.

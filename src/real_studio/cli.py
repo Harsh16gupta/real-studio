@@ -16,6 +16,7 @@ from .preflight import preflight
 from .render import render
 from .scenes import scan, search
 from .selects import select
+from .stock import stock
 from .workspace import check_id, private_folder
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -87,3 +88,4 @@ register(validate)
 register(render)
 register(scan)
 register(search)
+register(stock)

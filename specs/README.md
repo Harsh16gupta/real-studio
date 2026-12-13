@@ -14,7 +14,7 @@ The first end-to-end milestone is **001 → 002 → (003 and 004 in parallel) �
 | [005](005-preview.md) | One Midnight draft | 001, 003, 004 | Technical checks passed, phone and real footage pending |
 | [006](006-pinterest.md) | Pinterest references | 000 | Offline verified, live pending |
 | [007](007-library.md) | Scene catalog and search | 002, 003 | Verified locally |
-| [008](008-stock.md) | Optional stock search | 002, 003 | External access pending |
+| [008](008-stock.md) | Optional stock search | 002, 003 | Fixtures passed, live pending |
 | [009](009-excerpts.md) | Musical moments and duration | 002 | Ready |
 | [010](010-lyrics.md) | Editable multilingual lyric cues | 002, 009 | Planned |
 | [011](011-typography.md) | Advanced lyric motion | 005 | Ready for fixture work |
