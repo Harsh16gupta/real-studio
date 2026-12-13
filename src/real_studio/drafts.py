@@ -10,6 +10,7 @@ from uuid import uuid4
 from PIL import Image, ImageDraw, ImageFont
 
 from .catalog import asset
+from .choreography import choreography
 from .contracts import Scene, verify_pair
 from .director import direct
 from .hooks import audition, choose, song_map
@@ -67,10 +68,24 @@ def canvas(path, seed):
     im.save(path)
 
 
-def lettering(folder, brief, ms, turn, words):
+def lettering(folder, brief, ms, turn, words, cues):
     header = SAMPLE.split("Dialogue:")[0].replace("360", "540").replace("640", "960")
-    info = font_info(FONT, "".join(words))
-    if brief.shot:
+    info = font_info(FONT, "".join(c["text"] for c in cues) if cues else "".join(words))
+    if cues:
+        # ASS uses centiseconds. Floor so the selected frame sees its own event.
+        events = [
+            (
+                c["first"] * 100 // 30 * 10,
+                c["last"] * 100 // 30 * 10,
+                745 if brief.shot else 540,
+                41 if brief.shot else 108,
+                c["text"],
+                "A6D9FF" if c["word"] and not brief.shot else "FFF9EA",
+                not brief.shot and brief.type_intent == "rise",
+            )
+            for c in cues
+        ]
+    elif brief.shot:
         events = [(0, turn, 745, 41, " ".join(words), "FFF4DB", False)]
     else:
         events = [
@@ -88,7 +103,8 @@ def lettering(folder, brief, ms, turn, words):
             raise ValueError("Text exceeds portrait safe area")
         pos = rf"\move(270,{y + 42},270,{y},0,460)" if rise else rf"\pos(270,{y})"
         ink = bytes.fromhex(color)[::-1].hex()
-        tags = rf"{{\an5{pos}\fn{FONT}\fs{size}\bord0\shad0\q2\1c&H{ink}&\fad(95,230)}}"
+        fade = "" if cues else r"\fad(95,230)"
+        tags = rf"{{\an5{pos}\fn{FONT}\fs{size}\bord0\shad0\q2\1c&H{ink}&{fade}}}"
         header += f"Dialogue: 0,{stamp(a)},{stamp(b)},Default,,0,0,0,,{tags}{text}\n"
     (folder / "text.ass").write_text(header)
     return info["sha256"]
@@ -105,7 +121,8 @@ def render_draft(folder, song, hook, brief, shot, audio, words, *, parent=None, 
         if hook.start < t < hook.end and 0.3 < (t - hook.start) / (hook.end - hook.start) < 0.7
     ]
     turn = min(attacks, key=lambda t: abs(t - ms / 2), default=ms // 2)
-    font = lettering(folder, brief, ms, turn, words)
+    cues = choreography(song, hook)
+    font = lettering(folder, brief, ms, turn, words, cues)
     seed = int(hook.revision[:8], 16)
     if shot:
         src = asset(shot["id"], "footage")
@@ -204,7 +221,8 @@ def render_draft(folder, song, hook, brief, shot, audio, words, *, parent=None, 
         seed=seed,
         font=font,
         lettering=digest(folder / "text.ass"),
-        copy="authored",
+        copy="cues" if cues else "authored",
+        cues=cues,
         words=words,
         parent=parent,
         depth=depth,
@@ -226,13 +244,16 @@ def produce(
     query: str = "drifting horizon",
     inspiration: str | None = None,
     copy: str = "Stay|a little|longer.",
+    cue_revision: str | None = None,
+    quote: str | None = None,
+    occurrence: int | None = None,
 ):
     """Generate a type-led preview and, when eligible, a matching cinematic take."""
     words = copy.split("|")
     if len(words) != 3:
         raise ValueError("Supply three lines separated by |")
-    song = song_map(identifier)
-    hook = choose(song, start, end)
+    song = song_map(identifier, cue_revision)
+    hook = choose(song, start, end, quote, occurrence)
     song.save()
     hook.save()
     duration = (hook.end - hook.start) / song.rate

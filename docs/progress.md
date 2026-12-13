@@ -244,3 +244,7 @@ Three Fedora draft tests passed, covering corrupted media, zero budget, stopping
 ## 2026-12-14 · 041 and 042 · Song-only browser preview
 
 Fedora passed ten server tests, JavaScript syntax and make browser-check at 1360 and 390 px. A relative URL failed in the Playwright download assertion. Reading the resolved link fixed it. Verified automatic generation with a paused synthetic tone, manual trim, preview recovery, private download and logout. No helper. Physical device, cancellation and reviewed V2 masters remain pending. Next add lyric timing and verify release boundaries. Fedora make check passed 106 tests.
+
+## 2026-12-14 · 034 · Timed line and word motion
+
+Fedora ran four focused draft and choreography tests including a fractional clock, mixed-script fallback and pauses. Inspected synthetic frames 104–106 and 120. Frame 104 held a rest and the final word arrived at frame 105, then rose. No helper. No sung vocal, phone or language approval. Next exercise 042 with eligible synthetic material. Fedora make check passed 107 tests.

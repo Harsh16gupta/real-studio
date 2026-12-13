@@ -106,3 +106,5 @@ Run `real-studio produce MUSIC_ID` with an indexed song. The local planner suppl
 ## Review and scoped motion edits
 
 Run `real-studio critique COLLECTION_ID --variation eclipse` or select `passage` to meter audio, check duration and inspect the loop numerically. Use the final directory name returned by produce. `real-studio revise COLLECTION_ID 'hold the last word'` creates a private child for the type draft. The other supported requests are `raise the last word` and `undo`. The default revision budget is one generation. An unchanged request preserves the original. Review both versions by ear and on a phone.
+
+Use `produce MUSIC_ID --cue-revision HASH --quote "words"` to replace demonstration copy with timed text. Supply an occurrence index for repeated lines or use explicit sample bounds without a quote. Confirmed words must reconstruct the exact line, including punctuation, to animate separately. Uncertain words fall back to a whole line. Clipped units and timing uncertainty stay in the private manifest. Preview uses Noto Serif and refuses missing glyphs.

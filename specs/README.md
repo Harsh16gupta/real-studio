@@ -53,7 +53,7 @@
 | [031](031-visual-research.md) | C · Visual research | 008 | Active · local tag search |
 | [032](032-shot-ranking-and-acquisition.md) | C · Shot ranking and acquisition | 007, 031 | Active · approved takes and handle checks |
 | [033](033-typography-as-picture.md) | C · Typography as picture | 004, 011 | Active · editorial hold and rise rendered |
-| [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Active · acoustic turn only |
+| [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Active · timed words, rests and line fallback |
 | [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Active · matched landscape hold |
 | [036](036-subject-aware-motion.md) | C · Subject-aware motion | 035 | Planned |
 | [037](037-creative-critic.md) | Lead · Creative critic | 024, 030, 035 | Active · loop and level checks |

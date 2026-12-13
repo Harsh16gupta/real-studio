@@ -1,6 +1,6 @@
 # One song, many edits
 
-Start with the song. Ask for no footage by default. A connected operator can direct the work today. The [V2 engines](roadmap.md) will automate these decisions. The current single-shot browser still needs a clip to render.
+Start with the song. Ask for no footage by default. A connected operator can direct the work today. The [V2 engines](roadmap.md) will automate these decisions. The browser can generate typography from audio alone. The manual editor still needs a clip.
 
 ## Choose the hook before the visuals
 

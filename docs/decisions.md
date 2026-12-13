@@ -40,3 +40,7 @@ D13 · Do not flag designed canvas holds as frozen footage. Limit editing to rec
 ## 2026-12-14 · 041 and 042 · Song-only browser preview
 
 D14 · Keep generated collections separate from v1 edit history. Use authenticated opaque identifiers and request tokens. Manual trims automatically switch generation to an owner lock.
+
+## 2026-12-14 · 034 · Timed line and word motion
+
+D15 · Round absolute cue offsets to the nearest output frame with ties to even. Floor the target frame timestamp to ASS centiseconds so an attack appears on the chosen frame. Keep clipped words intact and flag uncertainty.

@@ -14,15 +14,17 @@
 
 `inspire` resumes reference folders. `techniques` exposes coarse observations. `research` checks local footage using tags, motion and three edge samples. Live acquisition, semantic matching and subject review remain open.
 
-`produce` turns one indexed synthetic song into an editorial canvas and a matching landscape preview when an approved tagged take exists. `taste` scopes explicit preferences. The two local premises and authored copy are a demonstration. Human review and lyric choreography remain open.
+`produce` turns one indexed synthetic song into an editorial canvas and a matching landscape preview when an approved tagged take exists. `taste` scopes explicit preferences. The two local premises and authored copy are a demonstration. Human review remains open.
 
 `critique` checks decoded seams and audio meters. `revise` supports a bounded last-word hold or rise and parent recovery. Semantic critique, broader instructions and creative preference remain open.
 
 The private browser can generate song-only drafts, lock trims, revisit takes and download previews. Automatic generation needs a detectable phrase. Manual editing remains available. Master delivery is still gated.
 
+`produce --cue-revision` projects supplied cues into the selected interval. Verified word timings can drive individual entrances. Mixed-script rendering still needs suitable font selection and language review.
+
 ## Latest checks
 
-The latest 96 tests passed on Fedora. The previous 91-test suite also passed with Fontconfig restricted to Noto Serif. Apple Silicon preflight passed at 1080 × 1920. The revised suite still needs a native Mac rerun. Headless Chrome passed the local owner journey at desktop and phone widths. A private 18.3 s illustrated study produced a 549-frame music master and silent remux with identical video hashes. The ZIP was extracted and verified. No physical device or normal-speed human listening test has been recorded.
+The latest Fedora test count is in the [progress log](progress.md). The previous 91-test suite also passed with Fontconfig restricted to Noto Serif. Apple Silicon preflight passed at 1080 × 1920. The revised suite still needs a native Mac rerun. Headless Chrome passed the local owner journey at desktop and phone widths. A private 18.3 s illustrated study produced a 549-frame music master and silent remux with identical video hashes. The ZIP was extracted and verified. No physical device or normal-speed human listening test has been recorded.
 
 The engine uses local tools. Optional speech suggestions need correction. Live Pinterest and stock tests need authorized credentials. No paid helper fallback, public server, social integration or publishing job is enabled.
 
