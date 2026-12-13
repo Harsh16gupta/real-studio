@@ -211,3 +211,22 @@ def test_upload_label_and_approval(client):
         assert begin(client, b"a", label=label).status_code == 400
     assert begin(client, b"a", role="music", approved=True).status_code == 400
     assert begin(client, b"a", role="reference", approved=True, evidence="a").status_code == 400
+
+
+def test_collection(client, edit):
+    from uuid import uuid4
+
+    request = dict(music=edit["music"], token=str(uuid4()), start=10, end=1510)
+    row = client.post("/collections", json=request).json
+    assert row["variations"] == ["eclipse"]
+    assert client.post("/collections", json=request).json == row
+    assert client.post("/collections", json=request | {"end": 1210}).status_code == 409
+    path = f"/collections/{edit['music']}/{row['collection']}/"
+    assert client.get(path + "passage").status_code == 404
+    assert (
+        client.get(path + "eclipse?download")
+        .headers["Content-Disposition"]
+        .startswith("attachment")
+    )
+    client.post("/logout")
+    assert client.get(path + "eclipse").status_code == 401

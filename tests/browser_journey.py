@@ -38,6 +38,10 @@ def journey(page, url, code, clip):
     upload(page, "music", clip.with_suffix(".wav"), "Song selected")
     expect(page.locator("#music option:checked")).to_contain_text("sample")
     expect(page.locator("#guide")).to_contain_text("Add a video")
+    page.click("#generate button")
+    page.wait_for_selector("#takes")
+    ready(page)
+    expect(page.locator("#take option")).to_have_count(1)
     expect(page.locator("#edit .primary")).to_be_disabled()
     page.click("#audition button")
     page.wait_for_selector("audio")
@@ -48,6 +52,11 @@ def journey(page, url, code, clip):
     page.fill("#end", "3100")
     expect(page.locator("#timing")).to_contain_text("inside the song")
     page.fill("#end", "3000")
+    assert page.input_value("#hookMode") == "trim"
+    page.click("#generate button")
+    expect(page.locator("#take option")).to_have_count(2)
+    expect(page.locator("#takeNote")).to_contain_text("Type only")
+    assert page.request.get(page.locator("#getTake").evaluate("e=>e.href")).status == 200
     page.fill("#lines", "100 | 1500 | Passing light")
     song = page.input_value("#music")
     upload(page, "footage", clip, "Video selected")
@@ -119,6 +128,8 @@ def smoke():
             "lavfi",
             "-i",
             "sine=duration=3",
+            "-af",
+            "volume=0:enable=between(t\\,1.3\\,1.7)",
             path.with_suffix(".wav"),
         )
         browser = pw.chromium.launch(executable_path=chrome, headless=True)

@@ -6,7 +6,7 @@ Real Studio is a local music reel studio for Fedora and macOS. The V2 goal is to
 
 ## Available now
 
-[Browser review](docs/private-access.md) supports private uploads, song auditions, manual trimming, optional lyric timing suggestions and single-shot drafts. Add a video for a browser render today. The [CLI](docs/cli.md) supports multi-shot plans, approved full-resolution exports and silent companions. Private media stays outside Git.
+[Browser review](docs/private-access.md) supports private uploads, song auditions, manual trimming, optional lyric timing suggestions and song-only V2 previews with authored sample text. Add a video for manual editing. The [CLI](docs/cli.md) supports multi-shot plans, approved full-resolution exports and silent companions. Private media stays outside Git.
 
 ## In development
 
@@ -16,7 +16,7 @@ Real Studio is a local music reel studio for Fedora and macOS. The V2 goal is to
 | Creative Intelligence | Study inspiration, remember preferences and direct distinct interpretations | [Inspiration](specs/025-bulk-inspiration-intake.md) · [Direction](specs/030-creative-director.md) |
 | Visual Production | Source footage, design typography and compose cinematic or type-only scenes | [Research](specs/031-visual-research.md) · [Typography](specs/033-typography-as-picture.md) |
 
-The [roadmap](docs/roadmap.md) connects these engines to [review](specs/037-creative-critic.md) and [delivery](specs/042-private-delivery.md). Automated song-only production remains a planned capability. See the [decision log](docs/decisions.md) and [verified progress](docs/progress.md).
+The [roadmap](docs/roadmap.md) connects these engines to [review](specs/037-creative-critic.md) and [delivery](specs/042-private-delivery.md). The offline prototype can pair type with approved tagged footage. Full autonomous production remains in development. See the [decision log](docs/decisions.md) and [verified progress](docs/progress.md).
 
 ## Pinterest references
 

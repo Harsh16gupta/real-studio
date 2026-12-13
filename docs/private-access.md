@@ -23,3 +23,9 @@ Use automatic selection, exact seconds or manual trim. The automatic duration is
 ## Repeat the browser check
 
 With local Chrome or Chromium, Noto Serif and the media prerequisites, run `make browser-check`. The first run needs network access for the isolated Playwright dependency. The journey uses a temporary synthetic workspace and an ephemeral loopback port. It checks keyboard login, song-only playback, video selection, timing errors, reference separation, two drafts, reload, matched comparison and logout at desktop and phone widths.
+
+## V2 song-only preview
+
+After **Add song**, choose **Generate from song**. The studio looks for a phrase and generates a typography preview with authored example text. A matching approved landscape in the scanned local library adds a cinematic take. With weak evidence, switch to **Manual trim** and lock a 1–60 second interval. Changing manual boundaries selects the lock automatically.
+
+Use **Song-only drafts** to change takes at a shared time, or **Download draft** for a private MP4. Reload to recover completed takes. Use **Back to manual edit** for earlier manual revisions. Generation runs synchronously. Closing the tab does not cancel an encode. These previews have no master or publication approval.

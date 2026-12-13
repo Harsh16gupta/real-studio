@@ -42,9 +42,9 @@ const renderButton = document.querySelector("#edit .primary");
 let rendering = false;
 function updateControls() {
   const song = value("music"), clip = value("footage");
-  el("audition").hidden = el("edit").hidden = !song;
+  el("generate").hidden = el("audition").hidden = el("edit").hidden = !song;
   el("guide").textContent = !song ? "Add a song to choose a section and listen to it."
-    : !clip ? "You can listen now. Add a video clip to render a reel." : "";
+    : !clip ? "Generate from the song alone. Add a video for manual editing." : "";
   el("guide").hidden = !!(song && clip);
   const remaining = durationOf("footage") - number("source");
   const length = number("end") - number("start");
@@ -144,6 +144,7 @@ function trim(a,b) {
   paint();updateControls();
 }
 el("mode").onchange=()=>{
+  el("hookMode").value=value("mode")==="auto"?"auto":"trim";
   const exact = value("mode")==="exact";
   el("duration").disabled = el("duration").parentElement.hidden = !exact;
   el("window").hidden = exact;
@@ -185,11 +186,12 @@ form("audition",async ()=>{
   el("choices").replaceChildren(...(response.candidates.length>1 ? response.candidates : []).map(row=>{
     const b=document.createElement("button"); b.type="button";
     b.textContent=(row.start/1000).toFixed(2)+" – "+(row.end/1000).toFixed(2)+" s";
-    b.onclick=()=>choose(row);return b;
+    b.onclick=()=>{el("hookMode").value="trim";choose(row);};return b;
   }));
   choose(response.candidates[0]);
 });
 async function historyForTrack() {
+  el("takes").hidden=true; activeTake=null;
   wave=[];audio.pause();audio.hidden=true;el("choices").replaceChildren();
   const id=value("music"), length=assets.find(a=>a.id===id)?.duration || 1000;
   el("left").max=el("right").max=length;
@@ -201,9 +203,11 @@ async function historyForTrack() {
   el("versions").replaceChildren(...rows.map((r,i)=>new Option("Draft "+(rows.length-i),i)));
   el("count").textContent=rows.length+" SAVED";
   show(0,false);
+  if(id) await loadTakes(id);
 }
 el("music").onchange=handle(historyForTrack);
 function show(i,compare) {
+  activeTake=null; el("manual").hidden=true;
   const row=versions[i];
   el("review").hidden=!row;el("empty").hidden=!!row;video.hidden=el("download").hidden=!row;
   el("feedback").textContent=row?.note || "";
@@ -273,4 +277,56 @@ el("accept").onclick=handle(()=>{
   if(value("lines").trim())throw Error("Existing lyrics kept. Copy individual changes manually.");
   el("lines").value=el("proposal").textContent;
   el("lines").focus();
+});
+
+let takeList=[], activeTake=null;
+async function loadTakes(music) {
+  const saved=await api("/collections/"+music);
+  if (music!==value("music")) return;
+  takeList=saved.flatMap(row=>row.variations.map(name=>({
+    ...row,name,path:"/collections/"+music+"/"+row.collection+"/"+name
+  })));
+  el("takes").hidden=!takeList.length;
+  el("take").replaceChildren(...takeList.map(t=>new Option(
+    (t.name==="eclipse"?"Typography":"Landscape")+" · "+t.start.toFixed(2)+"–"+t.end.toFixed(2)+" s · "+t.collection.slice(0,5)
+  )));
+  if (takeList.length) selectTake();
+}
+function selectTake() {
+  const take=takeList[el("take").selectedIndex];
+  el("getTake").href=take.path+"?download";
+  el("takeNote").textContent=take.variations.length===1 ?
+    "Type only. No matching approved take. Review sound and text." :
+    "Two interpretations share one hook. Check sound and legibility.";
+}
+function playTake() {
+  const take=takeList[el("take").selectedIndex];
+  const cue=activeTake ? video.currentTime+activeTake.start-take.start : 0;
+  const playing=activeTake && !video.paused;
+  activeTake=take;
+  audio.pause();
+  el("manual").hidden=!versions.length;
+  el("review").hidden=el("empty").hidden=true;
+  video.hidden=false;
+  video.onloadedmetadata=()=>{
+    if (activeTake!==take) return;
+    video.currentTime=cue>=0 && cue<video.duration ? cue : 0;
+    if (playing) video.play();
+  };
+  video.src=take.path;
+}
+el("playTake").onclick=playTake;
+el("take").onchange=()=>{selectTake();playTake();};
+el("manual").onclick=()=>show(selected,false);
+form("generate",async ()=>{
+  const music=value("music"), data={music,token:crypto.randomUUID()};
+  if (value("hookMode")==="trim") Object.assign(data,{start:number("start"),end:number("end")});
+  say("Finding the phrase and checking private drafts…");
+  await api("/collections",JSON.stringify(data),"POST",
+    "No usable phrase. Choose Manual trim, then lock a range of 1–60 seconds.");
+  await loadTakes(music);
+  if (value("music")!==music) return;
+  activeTake=null;
+  playTake();
+  say("Private drafts ready. Sample copy is not a transcription.");
 });

@@ -240,3 +240,7 @@ Fedora focused tests passed for project isolation, override, fallback, malformed
 ## 2026-12-14 · 037–039 · Measured review and motion revisions
 
 Three Fedora draft tests passed, covering corrupted media, zero budget, stopping, undo and unsupported requests. Both 7.3 s drafts measured −18.6 LUFS and −9.4 dB true peak. Inspected seam differences of 0.0023 and 0.0087 on 54 × 96 proxies. Rendered a held-word child with identical audio. No helper or listening sign-off. Next connect the private browser to draft generation and download. Fedora make check passed 105 tests.
+
+## 2026-12-14 · 041 and 042 · Song-only browser preview
+
+Fedora passed ten server tests, JavaScript syntax and make browser-check at 1360 and 390 px. A relative URL failed in the Playwright download assertion. Reading the resolved link fixed it. Verified automatic generation with a paused synthetic tone, manual trim, preview recovery, private download and logout. No helper. Physical device, cancellation and reviewed V2 masters remain pending. Next add lyric timing and verify release boundaries. Fedora make check passed 106 tests.

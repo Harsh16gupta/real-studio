@@ -36,3 +36,7 @@ D12 · Produce a single verified WAV for both branches and require byte-identica
 ## 2026-12-14 · 037–039 · Measured review and motion revisions
 
 D13 · Do not flag designed canvas holds as frozen footage. Limit editing to recognized commands and store each changed take independently with its parent.
+
+## 2026-12-14 · 041 and 042 · Song-only browser preview
+
+D14 · Keep generated collections separate from v1 edit history. Use authenticated opaque identifiers and request tokens. Manual trims automatically switch generation to an owner lock.

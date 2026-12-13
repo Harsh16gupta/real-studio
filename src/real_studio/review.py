@@ -10,7 +10,9 @@ from flask import abort, request, send_file
 from pydantic import Field
 
 from .audio import moments
-from .catalog import database
+from .catalog import asset, database
+from .critique import load_draft
+from .drafts import produce
 from .jobs import batch, replace
 from .pinterest import normalize
 from .plan import Line, Strict, Time, save_plan, store_json
@@ -21,6 +23,13 @@ from .workspace import check_id, private_path
 class Audition(Strict):
     music: str
     duration: Time | None = None
+    start: Time | None = None
+    end: Time | None = None
+
+
+class Generate(Strict):
+    music: str
+    token: str = Field(pattern="^[a-f0-9-]{36}$")
     start: Time | None = None
     end: Time | None = None
 
@@ -66,6 +75,63 @@ def attach(app):
                 )
                 for r in rows
             ]
+
+    def collection_history(music):
+        if not re.fullmatch("[a-f0-9]{32}", music):
+            abort(400)
+        path = private_path("productions", "v2", "history", music + ".json")
+        return path, json.loads(path.read_bytes()) if path.exists() else []
+
+    @app.get("/collections/<music>")
+    def collections(music):
+        return collection_history(music)[1]
+
+    @app.post("/collections")
+    def generate():
+        data = Generate.model_validate_json(request.get_data())
+        with lock:
+            path, rows = collection_history(data.music)
+            for row in rows:
+                if row["request"] == data.token:
+                    if row["selection"] != [data.start, data.end]:
+                        abort(409)
+                    return row
+            music = asset(data.music, "music", preview=True)
+            rate = int(music["streams"]["audio"]["sample_rate"])
+            bounds = [
+                round(t * rate / 1000) if t is not None else None
+                for t in (data.start, data.end)
+            ]
+            result = produce(data.music, *bounds)
+            folder = result["folder"]
+            info = json.loads((folder / "collection.json").read_bytes())
+            row = dict(
+                request=data.token,
+                selection=[data.start, data.end],
+                collection=folder.name,
+                variations=[p.parent.name for p in result["drafts"]],
+                start=info["hook"]["start"] / rate,
+                end=info["hook"]["end"] / rate,
+            )
+            replace(path, [row, *rows])
+            return row
+
+    @app.get("/collections/<music>/<uid>/<variation>")
+    def play_collection(music, uid, variation):
+        if not any(
+            r["collection"] == uid and variation in r["variations"]
+            for r in collection_history(music)[1]
+        ):
+            abort(404)
+        path, _, song, _, _ = load_draft(uid, variation)
+        if song.master != music:
+            abort(404)
+        return send_file(
+            path,
+            conditional=True,
+            as_attachment="download" in request.args,
+            download_name=f"{variation}-{uid[:8]}.mp4",
+        )
 
     @app.get("/references/<song>")
     def references(song):

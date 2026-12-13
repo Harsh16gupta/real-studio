@@ -40,6 +40,12 @@
 <button>Preview audio</button>
 <div id="choices"></div><audio controls hidden></audio>
 </form>
+<form id="generate" hidden>
+<div class="small">SONG-ONLY DRAFTS</div>
+<p>Try an original type study with sample copy. A matching approved landscape adds a second take.</p>
+<label>Hook<select id="hookMode"><option value="auto">Find a repeated phrase</option><option value="trim">Lock current in and out</option></select></label>
+<button class="primary">Generate from song</button>
+</form>
 <form id="edit" hidden>
 <div class="small">03 &nbsp; EDIT</div>
 <label>Lyrics (optional) · start ms | end ms | text<textarea id="lines" rows="3" placeholder="200 | 1600 | A passing light"></textarea></label>
@@ -65,6 +71,11 @@
 <aside class="panel">
 <div class="bar"><span class="small">PREVIEW</span><span id="count"></span></div>
 <div class="screen"><video playsinline controls hidden></video><div id="empty">Your 9 × 16 preview</div></div>
+<div id="takes" hidden>
+<label>Song-only drafts<select id="take"></select></label>
+<div class="bar"><button id="playTake">Preview at cue</button><a id="getTake">Download draft</a></div>
+<p id="takeNote"></p><button id="manual" hidden>Back to manual edit</button>
+</div>
 <div id="review" hidden><p id="feedback"></p><div class="bar"><button id="compare" disabled>Compare at cue</button><a hidden id="download">Download</a></div>
 <label>Revision<select id="versions"></select></label></div>
 </aside>
