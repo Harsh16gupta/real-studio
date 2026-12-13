@@ -1,10 +1,13 @@
 import hashlib
+import socket
 from types import SimpleNamespace
 
 import pytest
+from typer.testing import CliRunner
 
 from real_studio import server
 from real_studio.catalog import asset
+from real_studio.cli import app
 
 
 @pytest.fixture
@@ -92,3 +95,39 @@ def test_review_flow(client, edit):
     client.post("/logout")
     for url in [src, audio, "/drafts/" + music, "/library"]:
         assert client.get(url).status_code == 401
+
+
+def test_busy_port_does_not_announce_a_session():
+    with socket.create_server(("127.0.0.1", 0)) as listener:
+        port = listener.getsockname()[1]
+        result = CliRunner().invoke(app, ["serve", "--port", str(port)])
+        assert result.exit_code == 1
+        assert f"Port {port} is already in use" in result.output
+        assert "--port 0" in result.output
+        assert "Session code" not in result.output
+        assert "Traceback" not in result.output
+
+
+def test_auto_port_matches_login_origin(monkeypatch):
+    bound = []
+
+    def start(studio, *, sockets, **kwargs):
+        host, port = sockets[0].getsockname()
+        assert host == "127.0.0.1" and port > 0
+        bound.append(port)
+        origin = f"http://{host}:{port}"
+        response = studio.test_client().post(
+            "/login",
+            base_url=origin,
+            data="x" * 32,
+            headers={"Origin": origin, "X-Studio": "1"},
+        )
+        assert response.status_code == 200
+        return SimpleNamespace(run=lambda: None, close=lambda: None)
+
+    monkeypatch.setattr(server.secrets, "token_urlsafe", lambda n: "x" * 32)
+    monkeypatch.setattr(server, "create_server", start)
+    result = CliRunner().invoke(app, ["serve", "--port", "0"])
+    assert result.exit_code == 0
+    assert f"http://127.0.0.1:{bound[0]}" in result.output
+    assert "Session code" in result.output

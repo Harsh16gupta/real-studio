@@ -1,21 +1,23 @@
 """Single-owner loopback service. Only server-generated IDs address private files."""
 
+import errno
 import hmac
 import json
 import os
 import re
 import secrets
 import shutil
+import socket
 import sqlite3
 import time
 from threading import Lock
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import uuid4
 
 import typer
 from flask import Flask, abort, request
 from pydantic import Field
-from waitress import serve
+from waitress import create_server
 from werkzeug.exceptions import HTTPException
 
 from .catalog import intake
@@ -204,16 +206,36 @@ def create_app(passcode, port=8787):
     return app
 
 
-def studio_server(port: int = 8787):
+def studio_server(
+    port: Annotated[int, typer.Option(min=0, max=65535, help="Use 0 for a free port.")] = 8787,
+):
     """Start a private loopback studio. Keep the temporary access code in this terminal."""
-    pin = secrets.token_urlsafe(24)
-    app = create_app(pin, port)
-    typer.echo(f"Local studio http://127.0.0.1:{port}   Session code {pin}")
-    serve(
-        app,
-        host="127.0.0.1",
-        port=port,
-        threads=3,
-        max_request_body_size=CHUNK + 1,
-        expose_tracebacks=False,
-    )
+    try:
+        listener = socket.create_server(("127.0.0.1", port))
+    except OSError as exc:
+        if exc.errno == errno.EADDRINUSE:
+            message = (
+                f"Port {port} is already in use. Check for an existing studio or "
+                "run real-studio serve --port 0 to choose a free port."
+            )
+        else:
+            message = f"Cannot listen on port {port}. {exc.strerror}"
+        typer.echo(message, err=True)
+        raise typer.Exit(1) from exc
+
+    # Pass the same bound socket to Waitress so another process cannot claim the port.
+    with listener:
+        port = listener.getsockname()[1]
+        pin = secrets.token_urlsafe(24)
+        server = create_server(
+            create_app(pin, port),
+            sockets=[listener],
+            threads=3,
+            max_request_body_size=CHUNK + 1,
+            expose_tracebacks=False,
+        )
+        try:
+            typer.echo(f"Local studio http://127.0.0.1:{port}   Session code {pin}")
+            server.run()
+        finally:
+            server.close()

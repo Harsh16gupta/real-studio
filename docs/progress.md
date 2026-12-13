@@ -189,3 +189,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - Reproduced the Mac report on Fedora by exposing only Noto Serif through Fontconfig. The old lossless track test failed on its second revision because it also required Noto Sans.
 - Changed the render test to vary type size and verify different preview hashes while reusing the picture and audio analysis. Added separate tests for a simulated font file update and refusal of a missing family. Documented macOS prerequisites. Production font validation is unchanged.
 - Verification — `make check` passed lint, formatting and 91 tests with both normal and restricted font discovery. No helper used. The original Mac run passed preflight and 88 of 89 tests. Next — rerun the updated suite on macOS. The private 005 review remains open.
+
+## 2026-12-14 · 017 · Handle occupied local ports
+
+- Reserved the loopback socket before creating the session and passed that socket to Waitress. Busy ports now produce a recovery message without a code. `serve --port 0` selects an available port and uses it for both the browser URL and login checks.
+- Verification — launched the CLI on Fedora using port 8788 and an automatically assigned port. Both served the page and accepted login. Duplicate starts failed cleanly without affecting either active server. `make check` passed lint, formatting and 93 tests. No helper used.
+- Next — confirm startup on the Mac. Physical remote-device verification and the private 005 creative review remain open.
