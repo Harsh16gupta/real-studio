@@ -1,14 +1,16 @@
 """Create private production sheets without modifying media or prior decisions."""
 
-import os
-import re
 from importlib.resources import files
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
+from . import pinterest
+from .workspace import check_id, private_folder
+
 app = typer.Typer(no_args_is_help=True, add_completion=False)
+app.add_typer(pinterest.app, name="pinterest")
 
 
 @app.callback()
@@ -36,26 +38,20 @@ def start(
     reel: Annotated[str | None, typer.Option(help="Create a separate reel sheet too")] = None,
 ) -> None:
     """Start or resume a song. Existing sheets are never overwritten."""
-    for name in (song, reel):
-        if name is None:
-            continue
-        if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,63}", name):
-            raise typer.BadParameter("Use a short lowercase ID, e.g. song-01.")
     try:
-        root = Path(os.getenv("REAL_STUDIO_HOME") or "~/Videos/Real Studio").expanduser()
-        if not root.is_absolute():
-            raise typer.BadParameter("REAL_STUDIO_HOME must be an absolute directory.")
-        root = root.resolve()
-        folder = root / "productions" / song
+        if reel is not None:
+            check_id(reel)
+        folder = private_folder(song)
         sheets = [(folder / "song.md", "song.md")]
-        if reel:
+        if reel is not None:
             sheets.append((folder / "reels" / reel / "edit.md", "edit.md"))
+        if any(path.resolve() != path for path, _ in sheets):
+            raise ValueError("Use a private workspace without nested links.")
         for path, _ in sheets:
-            if path.resolve() != path or any((p / ".git").exists() for p in path.parents):
-                raise typer.BadParameter("Use a path outside Git without nested links.")
-        root.mkdir(mode=0o700, parents=True, exist_ok=True)
+            if any((p / ".git").exists() for p in path.parents):
+                raise ValueError("Use a workspace outside Git.")
         for path, template in sheets:
             _sheet(path, template, song, reel)
-    except (OSError, RuntimeError) as error:
+    except (OSError, RuntimeError, ValueError) as error:
         typer.echo(f"Cannot prepare production sheets. {error}", err=True)
         raise typer.Exit(1) from error

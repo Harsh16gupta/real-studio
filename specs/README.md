@@ -9,5 +9,6 @@ The foundation CLI is operational. These are focused follow-up sessions. Status 
 | [003](003-selects.md) | Select shots for a vertical frame | 002 | Planned |
 | [004](004-plan.md) | Validate one editable reel | 002 | Planned |
 | [005](005-preview.md) | Render and inspect one Midnight draft | 001, 003, 004 | Planned |
+| [006](006-pinterest.md) | Pinterest bookmarks and live reads | Foundation | Offline verified, live account pending |
 
 The first vertical cut uses local footage. Provider search and advanced masks can be specified from the gaps found in that cut.
