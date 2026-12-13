@@ -8,7 +8,7 @@ Plan music reels on a private Fedora machine. Keep the song, artist footage and 
 
 ## Start locally
 
-On Linux with uv and Make installed, run these from the checkout.
+On Linux with uv and Make installed, run these from the checkout. Setup installs Python 3.12 and locked dependencies inside the checkout. The first setup needs internet access.
 
 ```sh
 make setup
