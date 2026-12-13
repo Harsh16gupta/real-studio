@@ -56,9 +56,9 @@
 | [034](034-lyric-choreography.md) | C · Lyric choreography | 027, 033 | Active · acoustic turn only |
 | [035](035-multi-layer-cinematic-timeline.md) | C · Multi-layer cinematic timeline | 012, 014, 032, 034 | Active · matched landscape hold |
 | [036](036-subject-aware-motion.md) | C · Subject-aware motion | 035 | Planned |
-| [037](037-creative-critic.md) | Lead · Creative critic | 024, 030, 035 | Planned |
-| [038](038-bounded-revision.md) | Lead · Bounded revision | 037 | Planned |
-| [039](039-conversational-editing.md) | Lead · Conversational editing | 038 | Planned |
+| [037](037-creative-critic.md) | Lead · Creative critic | 024, 030, 035 | Active · loop and level checks |
+| [038](038-bounded-revision.md) | Lead · Bounded revision | 037 | Active · bounded type child |
+| [039](039-conversational-editing.md) | Lead · Conversational editing | 038 | Active · two motion requests and undo |
 | [040](040-hook-focused-collections.md) | Lead · Hook-focused collections | 028, 030, 035 | Active · one hook, two branches |
 | [041](041-browser-experience.md) | Lead · Browser experience | 018, 039, 040 | Planned |
 | [042](042-private-delivery.md) | Lead · Private delivery | 015, 041 | Planned |

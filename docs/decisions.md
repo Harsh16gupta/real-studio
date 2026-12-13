@@ -32,3 +32,7 @@ D11 · Reuse full decode metadata for byte-identical references while retaining 
 ## 2026-12-14 · 029, 030, 033 and 035 · Joined private drafts
 
 D12 · Produce a single verified WAV for both branches and require byte-identical AAC payloads before promoting a pair. Keep authored copy distinct from lyrics. Use one local deterministic adapter and no remote generation.
+
+## 2026-12-14 · 037–039 · Measured review and motion revisions
+
+D13 · Do not flag designed canvas holds as frozen footage. Limit editing to recognized commands and store each changed take independently with its parent.

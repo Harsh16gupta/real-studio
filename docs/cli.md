@@ -102,3 +102,7 @@ Use `real-studio inspire FOLDER` on a dedicated local tree of reference files. R
 Run `real-studio produce MUSIC_ID` with an indexed song. The local planner supplies authored demonstration copy and uses an estimated attack. Use `--copy 'Stay|a little|longer.'` for three custom lines or `--start 24000 --end 374400` for an exact sample lock. Default footage tags are `drifting horizon`. Override with `--query 'your tags'`. A suitable approved local take adds a cinematic preview. With no match the generated canvas stands alone. Both previews use the same WAV and the collection verifies compressed audio parity. These are private drafts only.
 
 `real-studio taste PROJECT` inspects explicit reference feedback. Add `--observation HASH --decision favor` or use `dislike`, `forget` or `reset`. Use the same `--project PROJECT` in produce. A requested `--inspiration HASH` overrides stored feedback. The first adapter uses observed holds to choose between held and rising type. No semantic model runs.
+
+## Review and scoped motion edits
+
+Run `real-studio critique COLLECTION_ID --variation eclipse` or select `passage` to meter audio, check duration and inspect the loop numerically. Use the final directory name returned by produce. `real-studio revise COLLECTION_ID 'hold the last word'` creates a private child for the type draft. The other supported requests are `raise the last word` and `undo`. The default revision budget is one generation. An unchanged request preserves the original. Review both versions by ear and on a phone.

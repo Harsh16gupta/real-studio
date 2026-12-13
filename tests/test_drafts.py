@@ -44,3 +44,20 @@ def test_project_memory(edit, clip):
     assert taste("one", decision="reset") == []
     with pytest.raises(ValueError):
         direct(hook, "one", "sea", "stale")
+
+
+def test_critique_and_revise(edit):
+    from real_studio.critique import critique, revise
+
+    parent = produce(edit["music"], 7, 66157)["folder"]
+    assert "phone" in critique(parent.name)["unobserved"]
+    assert revise(parent.name, "hold the last word", budget=0)["folder"] == parent
+    child = revise(parent.name, "hold the last word")["folder"]
+    assert parent != child
+    assert revise(child.name, "raise the last word")["folder"] == child
+    assert revise(child.name, "undo")["folder"] == parent
+    with pytest.raises(ValueError):
+        revise(parent.name, "publish this reel")
+    (child / "eclipse" / "preview.mp4").write_bytes(b"invalid")
+    with pytest.raises(ValueError, match="Changed"):
+        critique(child.name)

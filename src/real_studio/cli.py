@@ -13,6 +13,7 @@ from . import pinterest
 from .audio import moments
 from .campaign import campaign
 from .catalog import intake
+from .critique import critique, revise
 from .cues import cues
 from .delivery import package
 from .direction import treatments
@@ -119,3 +120,5 @@ register(techniques)
 register(research)
 register(taste)
 register(produce)
+register(critique)
+register(revise)

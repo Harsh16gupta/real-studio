@@ -236,3 +236,7 @@ Fedora ran six focused intake and library tests. Interrupted a 100-entry import,
 ## 2026-12-14 · 029, 030, 033 and 035 · Joined private drafts
 
 Fedora focused tests passed for project isolation, override, fallback, malformed copy, oversize type, deterministic rerender and paired audio. Generated original 25.5 s synthetic music and an 8.5 s layered landscape fixture privately. Song-only invocation chose samples 840000–1190400 at 48 kHz. Both 540 × 960 previews decoded to 219 frames with matching AAC. Inspected frames 0, 18, 104, 111, 150 and 218. Enlarged the small caption and replaced the repeated warm motif with a blue crescent. Compared held and rising emphasis, preserving earlier drafts. No helper, live sourcing, phone or listening review. Next add cue-relative motion and artifact critique. Fedora make check passed 104 tests.
+
+## 2026-12-14 · 037–039 · Measured review and motion revisions
+
+Three Fedora draft tests passed, covering corrupted media, zero budget, stopping, undo and unsupported requests. Both 7.3 s drafts measured −18.6 LUFS and −9.4 dB true peak. Inspected seam differences of 0.0023 and 0.0087 on 54 × 96 proxies. Rendered a held-word child with identical audio. No helper or listening sign-off. Next connect the private browser to draft generation and download. Fedora make check passed 105 tests.

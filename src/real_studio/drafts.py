@@ -94,7 +94,7 @@ def lettering(folder, brief, ms, turn, words):
     return info["sha256"]
 
 
-def render_draft(folder, song, hook, brief, shot, audio, words):
+def render_draft(folder, song, hook, brief, shot, audio, words, *, parent=None, depth=0):
     folder.mkdir()
     duration = (hook.end - hook.start) / song.rate
     frames = round(duration * 30)
@@ -205,6 +205,9 @@ def render_draft(folder, song, hook, brief, shot, audio, words):
         font=font,
         lettering=digest(folder / "text.ass"),
         copy="authored",
+        words=words,
+        parent=parent,
+        depth=depth,
         audio=digest(audio),
         aac=hashlib.sha256(sound).hexdigest(),
         video=digest(output),
