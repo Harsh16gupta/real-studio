@@ -6,7 +6,7 @@ from pathlib import Path
 from .catalog import asset, database, intake
 from .contracts import Observation
 from .media import digest
-from .scenes import scan, search
+from .scenes import DETAILS, SCHEMA, scan, search
 from .selects import bars, frame
 
 BATCH = """CREATE TABLE IF NOT EXISTS inspiration(
@@ -78,11 +78,43 @@ def inspire(folder: Path, retry: bool = False):
     return dict(counts=dict(Counter(i["state"] for i in items)), items=items)
 
 
-def techniques(query: str = ""):
-    """Find scene techniques by words, with reference-only timecodes in ms."""
+def unindex(identifier: str):
+    """Remove a reference from scene retrieval without deleting source media."""
+    if asset(identifier, verify=False)["role"] != "reference":
+        raise ValueError("Requires reference")
+    with database() as db:
+        db.execute(SCHEMA)
+        db.execute(DETAILS)
+        db.execute("DELETE FROM reference_detail WHERE id=?", (identifier,))
+        count = db.execute("DELETE FROM scene WHERE id=?", (identifier,)).rowcount
+    return dict(removed=count)
+
+
+def techniques(query: str = "", at: int | None = None):
+    """Find reference-only techniques, optionally at a time in source milliseconds."""
     results = []
-    for row in search("", references=True, limit=100):
-        src = asset(row["id"])
+    checked = {}
+    with database() as db:
+        db.execute(SCHEMA)
+        db.execute(DETAILS)
+        rows = list(
+            db.execute("""SELECT scene.id,scene.start,end,motion,color,tags,preview,
+            COALESCE(features,'') features FROM scene JOIN asset USING(id)
+            LEFT JOIN reference_detail USING(id,start) WHERE role='reference'
+            ORDER BY scene.id,scene.start""")
+        )
+    words = set(query.casefold().split())
+    for row in rows:
+        if at is not None and not row["start"] <= at < row["end"]:
+            continue
+        if row["id"] not in checked:
+            try:
+                checked[row["id"]] = asset(row["id"])
+            except (ValueError, OSError):
+                checked[row["id"]] = None
+        src = checked[row["id"]]
+        if not src:
+            continue
         moving = row["motion"] > 0.025
         craft = " ".join(
             [
@@ -92,7 +124,10 @@ def techniques(query: str = ""):
                 row["tags"],
             ]
         )
-        if not set(query.casefold().split()) <= set(craft.casefold().split()):
+        descriptors = row["features"].split()
+        if "audio" not in src["streams"]:
+            descriptors.append("silent")
+        if not words <= set(craft.casefold().split() + descriptors):
             continue
         observation = Observation(
             version=2,
@@ -112,6 +147,8 @@ def techniques(query: str = ""):
                 id=observation.revision,
                 observation=observation.model_dump(),
                 preview=row["preview"],
+                descriptors=descriptors,
+                reason=sorted(words),
                 missing=["OCR", "subject", "beat alignment"],
             )
         )

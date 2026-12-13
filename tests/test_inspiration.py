@@ -51,3 +51,45 @@ def test_research(clip):
     assert not lib.research("drifting", 2001)["candidates"]
     assert not lib.research("running", 500)["candidates"]
     assert [r["id"] for r in lib.research("sunset", 1500)["candidates"]] == [item["id"]]
+
+
+def test_reference_flash_and_removal(tmp_path, room, media_tools):
+    path = tmp_path / "bars.mp4"
+    run(
+        tool("ffmpeg"),
+        "-v",
+        "error",
+        "-f",
+        "lavfi",
+        "-i",
+        "color=gray:s=180x320:r=10:d=2",
+        "-vf",
+        "drawbox=c=white:t=fill:enable='eq(n,3)+gte(n,10)',pad=180:480:0:80:black",
+        path,
+    )
+    ref = intake(path, "reference", "test")["id"]
+    other = intake(path, "footage", "test", approved=True, evidence="fixture")["id"]
+    assert scan(ref, threshold=0.22)["boundaries"] == [0, 1000, 2000]
+    scan(other, "independent", cuts="")
+    assert lib.techniques("flash silent letterbox", at=300)[0]["observation"]["end"] == 1000
+    assert lib.techniques("flash", at=1000) == []
+    assert lib.unindex(ref)["removed"] == 2
+    assert lib.techniques() == []
+    assert lib.search("independent")[0]["id"] == other
+    with pytest.raises(ValueError):
+        lib.unindex(other)
+
+
+def test_late_match(clip):
+    ref = intake(clip, "reference", "fixture")["id"]
+    scan(ref, cuts="")
+    with lib.database() as db:
+        db.executemany(
+            """INSERT INTO scene
+        SELECT id,?,?,'late',anchor,motion,color,signature,preview,manual
+        FROM scene WHERE id=? AND start=0""",
+            [(i, i + 1, ref) for i in range(1, 121)],
+        )
+    assert len(lib.techniques("late")) == 120
+    clip.unlink()
+    assert lib.techniques() == []

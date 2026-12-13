@@ -14,6 +14,37 @@ SCHEMA = """CREATE TABLE IF NOT EXISTS scene(
  PRIMARY KEY(id,start), FOREIGN KEY(id) REFERENCES asset(id))"""
 
 
+DETAILS = """CREATE TABLE IF NOT EXISTS reference_detail(
+ id TEXT,start INTEGER,features TEXT,PRIMARY KEY(id,start),
+ FOREIGN KEY(id) REFERENCES asset(id))"""
+
+
+def describe(frames, flashes, start, end):
+    flags = []
+    if any(start <= ms < end for ms in flashes):
+        flags.append("flash")
+    subset = frames[start // 100 : (end + 99) // 100]
+    if subset:
+        samples = subset[:: max(1, len(subset) // 9)]
+
+        def boxed(img):
+            luma = img.convert("L")
+            return (
+                max(
+                    luma.crop((0, 0, 48, 2)).getextrema()[1],
+                    luma.crop((0, 25, 48, 27)).getextrema()[1],
+                )
+                < 22
+                and ImageStat.Stat(luma.crop((0, 7, 48, 20))).mean[0] > 36
+            )
+
+        if sum(map(boxed, samples)) > len(samples) / 2:
+            flags.append("letterbox")
+        if start == 0 and change(frames[-1], frames[0]) < 0.05:
+            flags.append("similar-endpoints")
+    return " ".join(flags)
+
+
 def change(a, b):
     return sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 765
 
@@ -71,6 +102,19 @@ def scan(
             for i, d in enumerate(differences, 1)
             if d >= threshold and i * 100 < v["ms"]
         ]
+    flashes = set()
+    if src["role"] == "reference" and not manual:
+        cuts_set = set(points)
+        for ms in points:
+            i = ms // 100
+            if (
+                ms in cuts_set
+                and ms + 100 in cuts_set
+                and change(frames[i - 1], frames[i + 1]) < threshold / 4
+            ):
+                flashes.add(ms)
+                cuts_set.difference_update([ms, ms + 100])
+        points = sorted(cuts_set)
     edges = [0, *points, v["ms"]]
     if edges != sorted(set(edges)) or len(edges) > 302:
         raise ValueError("Use at most 300 ordered internal cuts")
@@ -105,6 +149,13 @@ def scan(
     with database() as db:
         db.execute("DELETE FROM scene WHERE id=?", (identifier,))
         db.executemany("INSERT INTO scene VALUES (?,?,?,?,?,?,?,?,?,?)", rows)
+        if src["role"] == "reference":
+            db.execute(DETAILS)
+            db.execute("DELETE FROM reference_detail WHERE id=?", (identifier,))
+            db.executemany(
+                "INSERT INTO reference_detail VALUES(?,?,?)",
+                [(identifier, r[1], describe(frames, flashes, r[1], r[2])) for r in rows],
+            )
     return dict(id=identifier, boundaries=edges, manual=manual)
 
 

@@ -95,7 +95,7 @@ Run `real-studio hooks MUSIC_ID` for one acoustic recommendation. Inspect the pr
 
 ## Offline V2 libraries
 
-Use `real-studio inspire FOLDER` on a dedicated local tree of reference files. Rerun after interruption or add `--retry` for failed entries only. Originals are copied privately. `real-studio techniques --query opening` lists timecoded observations from the first 100 ranked reference scenes. Interpretations are tentative. For production use `real-studio research "drifting horizon" 7300` to check an approved, tagged, scanned take for 7300 ms. The shortlist uses motion, edge checks and manual tags. Verify action, faces and crop yourself. No remote search runs.
+Use `real-studio inspire FOLDER` on a dedicated local tree of reference files. Rerun after interruption or add `--retry` for failed entries only. Originals are copied privately. `real-studio techniques --query opening` lists timecoded observations across all indexed reference scenes. Interpretations are tentative. For production use `real-studio research "drifting horizon" 7300` to check an approved, tagged, scanned take for 7300 ms. The shortlist uses motion, edge checks and manual tags. Verify action, faces and crop yourself. No remote search runs.
 
 ## Joined V2 drafts
 
@@ -128,3 +128,5 @@ With the default horizon search, `produce` also checks for an approved, distinct
 ## Automatic review
 
 Every new collection includes technical reviews in `collection.json`. In automatic mode a large last-to-first image change on a cut can trigger one split-screen alternative. It must have identical encoded audio, pass the technical gates, reduce measured seam difference and leave fewer findings. A selected replacement keeps the earlier take in `original`. Explicit layouts stay locked. Use `--no-improve` to measure without revising. Frame similarity cannot determine whether a dramatic cut was creatively preferable.
+
+Use `techniques --query "flash silent" --at 300` to filter by observed descriptors and a master timestamp in milliseconds. The 10 fps proxy flags one-frame excursions that return to the prior view, possible letterboxing, similar endpoints and absent audio streams. Manual cuts win. Rescan older references for these flags. `unindex REFERENCE_ID` removes scene retrieval entries without deleting original media, independently cleared footage or prior edit snapshots. Use `scan` to restore an entry.

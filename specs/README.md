@@ -45,7 +45,7 @@
 | [023](023-analytics.md) | Performance review | 019 | Deferred |
 | [024](024-benchmark.md) | Lead · Reconstruct the V1 baseline | — | Active · six originals reconciled, playback pending |
 | [025](025-bulk-inspiration-intake.md) | B · Bulk inspiration intake | 002, 017 | Active · 100-file local restart tested |
-| [026](026-reference-analysis-and-search.md) | B · Reference analysis and search | 025 | Active · timecoded motion and palette |
+| [026](026-reference-analysis-and-search.md) | B · Reference analysis and search | 025 | Active · full-library time search and flash handling |
 | [027](027-song-map.md) | A · Song map | 009, 010 | Active · continuous onset comparison and cues |
 | [028](028-hook-selection-and-locks.md) | A · Hook selection and locks | 027 | Active · independent audition pending listening |
 | [029](029-creative-memory.md) | B · Creative memory | 026 | Active · scoped feedback |

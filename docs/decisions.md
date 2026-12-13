@@ -64,3 +64,7 @@ D19 · Require distinct approved content for the second view. Use the musical tu
 ## 2026-12-14 · 037, 038 and 040 · Song-only review loop
 
 D20 · Permit one automatic response edit when the loop difference exceeds 0.12. Select it only when technical checks pass, audio stays identical, and both the loop difference and finding count fall. An explicit layout always wins.
+
+## 2026-12-14 · 026 · Complete-library retrieval and flash checks
+
+D21 · Filter across all reference scenes and verify a source once per query. Ignore unavailable sources during planning. Collapse one-frame flashes only on automatic reference scans. Keep manually marked edits and independent production sources intact.

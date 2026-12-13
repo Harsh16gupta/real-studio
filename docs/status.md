@@ -32,6 +32,8 @@ Automatic landscape drafts can now answer a moving horizon with a separate night
 
 The synthetic song-only workflow now selects a hook, retrieves local observations, renders two previews, measures them and can revise a flagged cut once. Human sign-off stays separate. The planner uses narrow authored premises and manual library tags.
 
+`techniques` searches across the indexed reference collection with optional master-time filtering. Flash, bar, endpoint and missing-audio flags are estimates. OCR, camera intent and semantic understanding remain open.
+
 ## Latest checks
 
 The latest Fedora test count is in the [progress log](progress.md). The previous 91-test suite also passed with Fontconfig restricted to Noto Serif. Apple Silicon preflight passed at 1080 × 1920. The revised suite still needs a native Mac rerun. Headless Chrome passed the local owner journey at desktop and phone widths. A private 18.3 s illustrated study produced a 549-frame music master and silent remux with identical video hashes. The ZIP was extracted and verified. No physical device or normal-speed human listening test has been recorded.

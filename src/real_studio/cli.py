@@ -21,7 +21,7 @@ from .director import taste
 from .drafts import produce
 from .exports import deliver
 from .hooks import hooks
-from .inspiration import inspire, research, techniques
+from .inspiration import inspire, research, techniques, unindex
 from .jobs import batch
 from .picture import loop
 from .plan import validate
@@ -124,3 +124,4 @@ register(produce)
 register(critique)
 register(revise)
 register(deliver)
+register(unindex)
