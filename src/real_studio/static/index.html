@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real Studio · Private edit</title>
+<link rel="stylesheet" href="/static/studio.css"><script defer src="/static/studio.js"></script>
+</head><body>
+<header><div><b class="mark" aria-hidden="true">◩</b> Real Studio</div>
+<span class="small">PRIVATE WORKSPACE</span><button id="logout" hidden>Sign out</button></header>
+<p role="status" id="status"></p>
+<form id="login" class="panel">
+<div class="small">LOCAL SESSION</div><h1>Open the studio</h1>
+<label>Access code from your terminal<input id="pin" required type="password" autocomplete="off"></label>
+<button class="primary">Sign in</button></form>
+<main hidden>
+<section>
+<div class="small">01 &nbsp; SOURCE</div><h1>Choose a moment</h1>
+<details id="uploadBox"><summary>Import local media</summary>
+<form id="upload">
+<label>Original file<input type="file" id="file" required accept="audio/*,video/*"></label>
+<div class="pair"><label>Role<select id="role"><option>music</option><option>footage</option><option>reference</option></select></label>
+<label>Credit<input id="credit" maxlength="250"></label></div>
+<label>Permission evidence<input id="evidence" maxlength="500"></label>
+<label class="check"><input type="checkbox" id="approved"> Cleared for this private edit</label>
+<button>Import or resume</button>
+</form></details>
+<div class="pair"><label>Music<select id="music"></select></label><label>Shot<select id="footage"></select></label></div>
+<form id="audition">
+<div class="pair"><label>Selection<select id="mode"><option value="auto">Automatic</option><option value="exact">Exact duration</option><option value="trim">Manual trim</option></select></label>
+<label>Seconds<input type="number" id="duration" value="18" min=".1" step=".001" disabled></label></div>
+<div id="timeline"><canvas width="920" height="110" aria-label="Master energy waveform"></canvas>
+<input aria-label="Trim in" type="range" id="left" min="0" max="1000" value="0">
+<input aria-label="Trim out" type="range" id="right" min="0" max="1000" value="1000"></div>
+<div class="pair"><label>In · ms<input id="start" type="number" min="0" value="0"></label>
+<label>Out · ms<input id="end" type="number" min="1" value="1000"></label></div>
+<button>Audition music</button>
+<div id="choices"></div><audio controls hidden></audio>
+</form>
+<div class="small">02 &nbsp; TREATMENT</div>
+<form id="edit">
+<label>Shot in · ms<input id="source" type="number" min="0" value="0"></label>
+<label>Lyrics · start ms | end ms | text<textarea id="lines" rows="3" placeholder="200 | 1600 | A passing light"></textarea></label>
+<div class="trio"><label>Font family<input id="font" value="Noto Serif" required></label>
+<label>Size<input id="size" value="82" type="number" min="16" max="240"></label>
+<label>Height %<input id="y" value="40" min="0" max="100" type="number"></label></div>
+<label>Revision note<input id="note" maxlength="1000" placeholder="What should change?"></label>
+<button class="primary">Render private draft</button>
+</form>
+<details><summary>Pinterest references</summary><form id="reference"><label>Song sheet ID<input id="song" required></label><button>Load links</button></form><div id="links"></div></details>
+</section>
+<aside class="panel">
+<div class="bar"><span class="small">03 &nbsp; REVIEW</span><span id="count"></span></div>
+<div class="screen"><video playsinline controls hidden></video><div id="empty">Your 9 × 16 preview</div></div>
+<p id="feedback"></p><div class="bar"><button id="compare" disabled>Compare at cue</button><a hidden id="download">Download</a></div>
+<label>Revision<select id="versions"></select></label>
+</aside>
+</main></body></html>

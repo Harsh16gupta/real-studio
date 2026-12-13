@@ -1,0 +1,157 @@
+"""Authenticated owner review routes. Never accept a client path or expose a server path."""
+
+import json
+import re
+from pathlib import Path
+from threading import Lock
+from uuid import uuid4
+
+from flask import abort, request, send_file
+from pydantic import Field
+
+from .audio import moments
+from .catalog import database
+from .jobs import batch, replace
+from .pinterest import normalize
+from .plan import Line, Strict, Time, store_json, validate
+from .workspace import check_id, private_path
+
+
+class Audition(Strict):
+    music: str
+    duration: Time | None = None
+    start: Time | None = None
+    end: Time | None = None
+
+
+class Draft(Strict):
+    parent: str | None = None
+    music: str
+    footage: str
+    start: Time
+    end: Time
+    source: Time = 0
+    lines: list[Line] = Field(max_length=100)
+    font: str = Field(min_length=1, max_length=100)
+    size: int
+    y: float
+    note: str = Field(max_length=1000)
+
+
+def attach(app):
+    from flask import send_from_directory
+
+    lock = Lock()
+
+    @app.get("/")
+    def index():
+        return send_from_directory(app.static_folder, "index.html")
+
+    @app.get("/library")
+    def library():
+        with database() as db:
+            rows = db.execute("""SELECT id,role,attribution,streams FROM asset
+              JOIN content USING(hash) WHERE approved=1 AND role IN ('music','footage')
+              ORDER BY asset.rowid DESC""")
+            return [
+                dict(
+                    id=r["id"],
+                    role=r["role"],
+                    label=r["attribution"],
+                    duration=json.loads(r["streams"])[
+                        "audio" if r["role"] == "music" else "video"
+                    ]["ms"],
+                )
+                for r in rows
+            ]
+
+    @app.get("/references/<song>")
+    def references(song):
+        check_id(song)
+        folder = private_path("productions", song, "inspiration")
+        rows = []
+        for p in sorted(folder.glob("pin-*.json")):
+            if not p.is_symlink():
+                r = json.loads(p.read_bytes())
+                rows.append(dict(url=normalize(r["url"]), note=r["note"]))
+        return rows
+
+    @app.post("/auditions")
+    def auditions():
+        data = Audition.model_validate_json(request.get_data())
+        with lock:
+            result = moments(data.music, data.duration, data.start, data.end)
+        energy = json.loads(result.pop("map").read_bytes())["features"]["energy"]
+        step = max(1, len(energy) // 320)
+        result["wave"] = [max(energy[i : i + step]) for i in range(0, len(energy), step)]
+        for row in result["candidates"]:
+            row["audition"] = row["audition"].stem
+        return result
+
+    @app.get("/listen/<uid>")
+    def listen(uid):
+        if not re.fullmatch("[a-f0-9]{64}", uid):
+            abort(404)
+        path = private_path("cache", "auditions", uid + ".wav")
+        if not path.is_file():
+            abort(404)
+        return send_file(path, conditional=True)
+
+    def history(music):
+        if not re.fullmatch("[a-f0-9]{32}", music):
+            abort(400)
+        p = private_path("productions", "review", music + ".json")
+        return p, json.loads(p.read_bytes()) if p.exists() else []
+
+    @app.get("/drafts/<music>")
+    def drafts(music):
+        return history(music)[1]
+
+    @app.post("/drafts")
+    def draft():
+        entry = Draft.model_validate_json(request.get_data())
+        with lock:
+            target, rows = history(entry.music)
+            if (rows[0]["revision"] if rows else None) != entry.parent:
+                abort(409)
+            plan = dict(
+                version=1,
+                parent=entry.parent,
+                music=entry.music,
+                offset=entry.start,
+                shots=[
+                    dict(
+                        asset=entry.footage,
+                        source=entry.source,
+                        start=0,
+                        end=entry.end - entry.start,
+                    )
+                ],
+                lines=[v.model_dump() for v in entry.lines],
+                style=dict(font=entry.font, size=entry.size, y=entry.y),
+                locks=["music"],
+            )
+            path = private_path("productions", "review", "inputs", uuid4().hex + ".json")
+            rev = validate(store_json(path, plan))["revision"]
+            if entry.parent == rev:
+                abort(409)
+            result = batch([rev])[0]["preview"]
+            run_id = next(
+                Path(k).parent.name for k in result["files"] if k.endswith("preview.mp4")
+            )
+            row = dict(entry.model_dump(), revision=rev, run=run_id)
+            replace(target, [row, *rows])
+            return row
+
+    @app.get("/watch/<music>/<revision>")
+    def watch(music, revision):
+        row = next((r for r in history(music)[1] if r["revision"] == revision), None)
+        if not row:
+            abort(404)
+        path = private_path("productions", "renders", revision, row["run"], "preview.mp4")
+        return send_file(
+            path,
+            conditional=True,
+            as_attachment="download" in request.args,
+            download_name="draft-" + revision[:8] + ".mp4",
+        )

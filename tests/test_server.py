@@ -59,3 +59,36 @@ def test_reject(client):
 def test_quota(client, monkeypatch):
     monkeypatch.setattr(server.shutil, "disk_usage", lambda path: SimpleNamespace(free=5))
     assert begin(client, b"bad").status_code == 507
+
+
+def test_review_flow(client, edit):
+
+    library = client.get("/library").json
+    assert len(library) == 2 and all("path" not in a for a in library)
+    music = edit["music"]
+    selection = client.post("/auditions", json=dict(music=music, start=100, end=1100)).json
+    assert selection["wave"]
+    audio = "/listen/" + selection["candidates"][0]["audition"]
+    assert client.get(audio).status_code == 200
+    draft = dict(
+        music=music,
+        footage=edit["shots"][0]["asset"],
+        start=100,
+        end=1100,
+        lines=[],
+        font="Noto Serif",
+        size=82,
+        y=0.4,
+        note="first",
+    )
+    assert client.post("/drafts", json=draft | dict(end=50)).status_code == 400
+    assert client.post("/drafts", json=draft | dict(path="/tmp/hidden")).status_code == 400
+    row = client.post("/drafts", json=draft).json
+    assert row == client.get("/drafts/" + music).json[0]
+    assert client.post("/drafts", json=draft).status_code == 409
+    src = "/watch/" + music + "/" + row["revision"]
+    assert client.get(src, headers={"Range": "bytes=0-99"}).status_code == 206
+    assert "attachment" in client.get(src + "?download").headers["Content-Disposition"]
+    client.post("/logout")
+    for url in [src, audio, "/drafts/" + music, "/library"]:
+        assert client.get(url).status_code == 401

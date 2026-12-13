@@ -2,7 +2,7 @@
 
 See the [tracker](../specs/README.md) and [development log](progress.md) for checks and dependencies.
 
-**Next** — 018 · Build the private review and revision interface.
+**Next** — 019 · Exercise campaign planning with ten synthetic songs. Keep production rollout gated on 016.
 
 The [Sirhaana release](https://github.com/Harsh16gupta/real-studio/releases/tag/sirhaana-001) was produced with a separate assisted workflow. It is a creative baseline. Cloning this project cannot regenerate those edits yet. Preserve existing work. For the next comparison use a new production ID and matched musical excerpts.
 
@@ -52,3 +52,5 @@ OpenCode lists the requested Muse Contributor model and high and xhigh variants.
 - **016** — Three illustrated rehearsals and three child revisions use matched master intervals. Private review notes record timecoded differences against earlier edits. Rehearsals only. Original takes, handwritten treatment, performer mask, normal-speed audio, spelling, phone preference and creative sign-off remain pending.
 
 - **017** — `serve` provides a single-owner upload API with expiring sessions, bounded resumable chunks and verified intake receipts. No port is opened by default on installation. Real remote device verification and independent security review remain pending. Keep local or use an authenticated private tunnel.
+
+- **018** — Private browser review connects uploads, waveform trimming, exact auditions, timed lines, type and shot revisions, feedback, matched comparison, links and downloads. One shot per browser draft. Physical phone, remote tunnel and independent accessibility review remain open.

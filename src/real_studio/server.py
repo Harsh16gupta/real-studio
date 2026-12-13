@@ -22,6 +22,7 @@ from .catalog import intake
 from .jobs import replace
 from .media import digest
 from .plan import Key, Strict
+from .review import attach
 from .workspace import private_path
 
 CHUNK = 1024 * 1024
@@ -50,7 +51,7 @@ def reserve(path, size):
 def create_app(passcode, port=8787):
     if len(passcode) < 24:
         raise ValueError("Use a random access code")
-    app = Flask(__name__, static_folder=None)
+    app = Flask(__name__)
     app.config.update(MAX_CONTENT_LENGTH=CHUNK, TRUSTED_HOSTS=["127.0.0.1", "localhost"])
     sessions = {}
     transfers = Lock()
@@ -199,6 +200,7 @@ def create_app(passcode, port=8787):
             path.unlink()
             return result
 
+    attach(app)
     return app
 
 

@@ -115,3 +115,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `serve` provides a single-owner upload API with expiring sessions, bounded resumable chunks and verified intake receipts. No port is opened by default on installation.
 - `make check` passed 81 tests. Inspected an authenticated synthetic transfer. Tested reconnect, duplicate chunks, invalid type, bad checksum, traversal, unauthorized requests and quota exhaustion. Fixed an unsupported 507 error mapping. Local only.
 - Real remote device verification and independent security review remain pending. Keep local or use an authenticated private tunnel. Next — 018 · Build the private review and revision interface.
+
+## 2026-12-14 · 018 · Owner review interface
+
+- Private browser review connects uploads, waveform trimming, exact auditions, timed lines, type and shot revisions, feedback, matched comparison, links and downloads.
+- `make check` passed 82 tests. Headless Chrome at 1360 and 390 px exercised keyboard sign-in, uploads, 2.5 s audition, two 540 × 960 drafts, refresh, comparison at 1 s and logout. API tests cover stale writes, invalid timing, path denial and unauthenticated playback. Local only.
+- One shot per browser draft. Physical phone, remote tunnel and independent accessibility review remain open. Next — 019 · Exercise campaign planning with ten synthetic songs. Keep production rollout gated on 016.

@@ -7,3 +7,9 @@ Keep the port off public interfaces. From a trusted client with existing SSH acc
 Mutations require the matching loopback Origin and X-Studio header set to 1. POST the temporary code as the login body at `/login`. POST a JSON size, SHA-256 hex digest in `sha256`, role and optional evidence, attribution and approval to `/uploads`. Repeat the same request to recover the ID and byte offset. PUT chunks up to 1 MiB to `/uploads/ID?offset=N`, then POST to `/uploads/ID` to verify and import. GET that route for status. POST `/logout` to revoke the current session.
 
 Files are limited to 512 MiB. Use trusted self-contained media. The server probes and decodes with local tools under your user account. Abandoned transfers are cleaned during subsequent upload starts after 24 hours. Completed copies remain in the private library. No filenames, server paths or provider credentials are required from the browser.
+
+## Owner review
+
+Open `http://127.0.0.1:8787/` in the browser on the host or the same forwarded port. Enter the terminal code. Choose a file and its role, fill in the credit and permission record, and check clearance only for authorized material. Repeat with the same metadata to resume. The browser hashes the complete file before chunking. Large files need enough device memory. Plain intake on the CLI remains available.
+
+Select a music master and one shot. Use automatic windows, exact seconds or manual trim, audition the result, then enter lines in edit milliseconds, one per row, as `start | end | text`. The shot must cover the selected length. Render a private preview, adjust type or swap the shot, then save another draft. Compare at cue carries the playhead between overlapping drafts. The browser shows the newest revision for a track on selection. Reload after a conflicting edit in another tab. Use the CLI for multi-shot planning and delivery. Sign out on shared devices.
