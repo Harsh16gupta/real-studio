@@ -103,3 +103,9 @@ Use a dated heading with the spec ID and outcome. Record what changed, which che
 - `package` rechecks media, measures sound and visual holds and writes covers, replay, review, credits, a draft caption and checksums.
 - `make check` passed 78 tests. Verified extracted file digests, inspected the center cover at 360 × 640, checked real libass alpha bounds and tested silence, truncation, a hold and checksum mismatch. Local only.
 - Phone and creative sign-off pending. Missing catalog attribution remains visible. No publication. Next — 016 · Rehearse three matched comparisons with private material.
+
+## 2026-12-14 · 016 · Private comparison rehearsal
+
+- Three illustrated rehearsals and three child revisions use matched master intervals. Private review notes record timecoded differences against earlier edits.
+- `make check` passed 78 tests. All six private previews decoded at 30 fps. Examined opening, middle and late samples for each comparison and retained originals. No helper or media publication.
+- Rehearsals only. Original takes, handwritten treatment, performer mask, normal-speed audio, spelling, phone preference and creative sign-off remain pending. Next — 017 · Implement authenticated resumable intake and verify local failures.
