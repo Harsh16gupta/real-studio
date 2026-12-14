@@ -1,0 +1,82 @@
+[
+  {
+    "film": "02",
+    "revision": 3,
+    "hook": "A",
+    "video_and_silent": "SHA256=8078c5577da212181fe685fde2ec0893f1d6dedf0b4f4c34caa2ecf556a31fe5",
+    "audio": "SHA256=33f2108cc21eb614f9fdc9ba125100447d9bf8eeff0253d377775b2e5bf26b26",
+    "cover": 8.94
+  },
+  {
+    "film": "06",
+    "revision": 2,
+    "hook": "A",
+    "video_and_silent": "SHA256=6417c42afe22af25198fbc938a84485bdcdbb2e427087a877468d198ae9f1a7b",
+    "audio": "SHA256=33f2108cc21eb614f9fdc9ba125100447d9bf8eeff0253d377775b2e5bf26b26",
+    "cover": 8.95
+  },
+  {
+    "film": "04",
+    "revision": 2,
+    "hook": "A",
+    "video_and_silent": "SHA256=3c869098de5ea78ea6aa1402eb59802db984c93b2b7389d3056822c792fdd687",
+    "audio": "SHA256=33f2108cc21eb614f9fdc9ba125100447d9bf8eeff0253d377775b2e5bf26b26",
+    "cover": 9.23
+  },
+  {
+    "film": "01",
+    "revision": 4,
+    "hook": "A",
+    "video_and_silent": "SHA256=5c0ff0801d03772025453f783d3d7e24f1587543caee7e74ba7a2b73f3415669",
+    "audio": "SHA256=33f2108cc21eb614f9fdc9ba125100447d9bf8eeff0253d377775b2e5bf26b26",
+    "cover": 8.98
+  },
+  {
+    "film": "10",
+    "revision": 2,
+    "hook": "B",
+    "video_and_silent": "SHA256=689b1ad235085f39da318fe3e4bf67ce0fa54adf5d9af96d4cc52269ad0570b4",
+    "audio": "SHA256=1c14f501ac29a952ce39d27d5236db740d251f8e66dbe99f63256e024519a584",
+    "cover": 6.25
+  },
+  {
+    "film": "03",
+    "revision": 2,
+    "hook": "A",
+    "video_and_silent": "SHA256=3ea29708255832af7dd00b2f3a13d82355eba4f252f875e5b7b24bf99a3dcc80",
+    "audio": "SHA256=33f2108cc21eb614f9fdc9ba125100447d9bf8eeff0253d377775b2e5bf26b26",
+    "cover": 8.86
+  },
+  {
+    "film": "07",
+    "revision": 4,
+    "hook": "A",
+    "video_and_silent": "SHA256=c207a67a4d8d6ff4fda06c86eb5956b88411a245ffa3f1a12f2b97bcb32f7073",
+    "audio": "SHA256=33f2108cc21eb614f9fdc9ba125100447d9bf8eeff0253d377775b2e5bf26b26",
+    "cover": 9.08
+  },
+  {
+    "film": "09",
+    "revision": 3,
+    "hook": "B",
+    "video_and_silent": "SHA256=825b777a7d5b66bc4e01a3c6f32bcc288bb680dae3d39cb848709f1e88d9e34d",
+    "audio": "SHA256=1c14f501ac29a952ce39d27d5236db740d251f8e66dbe99f63256e024519a584",
+    "cover": 7.02
+  },
+  {
+    "film": "08",
+    "revision": 2,
+    "hook": "B",
+    "video_and_silent": "SHA256=3c41198816e5f593c30a329d6dda35b5d3831db23e9d8556347cf9f48ceb92f2",
+    "audio": "SHA256=1c14f501ac29a952ce39d27d5236db740d251f8e66dbe99f63256e024519a584",
+    "cover": 7.13
+  },
+  {
+    "film": "05",
+    "revision": 2,
+    "hook": "A",
+    "video_and_silent": "SHA256=60c5ea502398288c080ad4321c252c1bf702792d9d25b2c51f9ba16e7a1395f7",
+    "audio": "SHA256=33f2108cc21eb614f9fdc9ba125100447d9bf8eeff0253d377775b2e5bf26b26",
+    "cover": 8.99
+  }
+]

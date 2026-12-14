@@ -1,0 +1,10 @@
+Ishq-Private/Films/01.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 218.8 static 0 cut 288 5.09 seam 0.42
+Ishq-Private/Films/02.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 111.6 static 0 cut 224 3.08 seam 0.98
+Ishq-Private/Films/03.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 50.7 static 0 cut 224 1.36 seam 0.48
+Ishq-Private/Films/04.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 206.8 static 61 cut 299 0.98 seam 0.47
+Ishq-Private/Films/05.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 92.1 static 0 cut 221 0.98 seam 0.45
+Ishq-Private/Films/06.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 49.4 static 0 cut 161 11.88 seam 1.23
+Ishq-Private/Films/07.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 45.8 static 117 cut 157 27.07 seam 0.46
+Ishq-Private/Films/08.mp4 540 960 307 10.211995 207aceae8d1f peak 0.492 dark 100.6 static 0 cut 292 1.19 seam 0.5
+Ishq-Private/Films/09.mp4 540 960 307 10.211995 207aceae8d1f peak 0.492 dark 150.3 static 0 cut 293 14.93 seam 0.42
+Ishq-Private/Films/10.mp4 540 960 307 10.211995 207aceae8d1f peak 0.492 dark 124.8 static 4 cut 288 1.91 seam 0.51

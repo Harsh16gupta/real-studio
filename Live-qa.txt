@@ -1,0 +1,10 @@
+Ishq-Live/Films/01.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 62.6 static 34 cut 9 55.24 seam 5.87
+Ishq-Live/Films/02.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 51.5 static 13 cut 223 60.93 seam 67.63
+Ishq-Live/Films/03.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 35.0 static 2 cut 156 41.52 seam 42.13
+Ishq-Live/Films/04.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 11.1 static 24 cut 77 55.13 seam 19.63
+Ishq-Live/Films/05.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 45.6 static 9 cut 158 58.32 seam 70.64
+Ishq-Live/Films/06.mp4 540 960 307 10.211995 207aceae8d1f peak 0.492 dark 29.0 static 10 cut 160 30.68 seam 33.83
+Ishq-Live/Films/07.mp4 540 960 307 10.211995 207aceae8d1f peak 0.492 dark 10.0 static 67 cut 237 79.83 seam 45.07
+Ishq-Live/Films/08.mp4 540 960 307 10.211995 da5a580ba94b peak 0.734 dark 24.6 static 89 cut 158 60.76 seam 46.92
+Ishq-Live/Films/09.mp4 540 960 613 20.425011 411a1ac808dd peak 0.734 dark 8.0 static 25 cut 150 84.66 seam 49.15
+Ishq-Live/Films/10.mp4 540 960 307 10.211995 207aceae8d1f peak 0.492 dark 54.2 static 21 cut 74 64.25 seam 57.59

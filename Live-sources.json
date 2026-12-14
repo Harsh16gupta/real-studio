@@ -1,0 +1,430 @@
+{
+  "1": {
+    "inputs": [
+      {
+        "source": "REF-017",
+        "in_seconds": 22.015,
+        "decode_window_with_handles": 0.42666666666666664,
+        "source_speed": 0.74,
+        "frames": 10,
+        "end_approx": 22.2617
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 13.26,
+        "decode_window_with_handles": 1.332,
+        "source_speed": 0.96,
+        "frames": 36,
+        "end_approx": 14.412
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 14.69,
+        "decode_window_with_handles": 3.204,
+        "source_speed": 0.84,
+        "frames": 108,
+        "end_approx": 17.714
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 17.78,
+        "decode_window_with_handles": 3.963,
+        "source_speed": 0.97,
+        "frames": 117,
+        "end_approx": 21.563
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 21.51,
+        "decode_window_with_handles": 0.6839999999999999,
+        "source_speed": 0.42,
+        "frames": 36,
+        "end_approx": 22.014
+      }
+    ],
+    "filter_graph": "[0:v]setpts=(PTS-STARTPTS)/0.74,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=10,setpts=N/(30*TB)[s0];[1:v]setpts=(PTS-STARTPTS)/0.96,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=36,setpts=N/(30*TB)[s1];[2:v]setpts=(PTS-STARTPTS)/0.84,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=108,setpts=N/(30*TB)[s2];[3:v]setpts=(PTS-STARTPTS)/0.97,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=117,setpts=N/(30*TB)[s3];[4:v]setpts=(PTS-STARTPTS)/0.42,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=36,setpts=N/(30*TB)[s4];[s0][s1][s2][s3][s4]concat=n=5:v=1:a=0[f5];[f5]eq=brightness=-0.066:contrast=1.035:saturation=0.87,colorbalance=rs=-0.019:bs=0.019:rh=0.035:bh=-0.035,ass=v5/01.ass:fontsdir=fonts:shaping=complex,format=yuv420p[v]",
+    "cues": "\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 2,0:00:00.35,0:00:02.47,Type,,0,0,0,,{\\move(540,442,540,432,0,480)\\fnCaveat\\fs122\\i0\\fsp0\\1c&HF7FDFF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2\\frz4}ek phool tha.\nDialogue: 2,0:00:02.62,0:00:05.21,Type,,0,0,0,,{\\move(540,1438,540,1428,0,480)\\fnInstrument Serif\\fs112\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}bas ek phool.\nDialogue: 2,0:00:07.43,0:00:10.18,Type,,0,0,0,,{\\move(540,1393,540,1375,0,480)\\fnInstrument Serif\\fs184\\i1\\fsp0\\1c&HDEF6FF&\\fad(110,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}Ishq\nDialogue: 2,0:00:08.04,0:00:10.18,Type,,0,0,0,,{\\move(540,1511.96,540,1501.96,0,480)\\fnInstrument Serif\\fs103.04\\i0\\fsp2\\1c&HDEF6FF&\\fad(140,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}ho raha\nDialogue: 1,0:00:08.59,0:00:10.14,Type,,0,0,0,,{\\an7\\pos(686,1328)\\p1\\bord0\\shad0\\1c&H86D3FF&\\fscx82\\fscy82\\fad(300,310)\\blur0.5}m 19 12 b 11 -7 -5 4 3 16 b 7 22 14 26 20 31 b 27 23 41 16 38 6 b 36 -1 26 -3 19 12 m 19 16 b 27 2 34 1 35 7 b 37 14 27 22 20 28 b 12 22 1 15 4 7 b 6 1 13 3 19 16\n"
+  },
+  "9": {
+    "inputs": [
+      {
+        "source": "REF-017",
+        "in_seconds": 0.28,
+        "decode_window_with_handles": 4.961666666666666,
+        "source_speed": 0.95,
+        "frames": 151,
+        "end_approx": 5.0617
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 54.64,
+        "decode_window_with_handles": 2.624,
+        "source_speed": 0.94,
+        "frames": 78,
+        "end_approx": 57.084
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 59.92,
+        "decode_window_with_handles": 2.754,
+        "source_speed": 0.99,
+        "frames": 78,
+        "end_approx": 62.494
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 62.91,
+        "decode_window_with_handles": 4.58,
+        "source_speed": 0.88,
+        "frames": 150,
+        "end_approx": 67.31
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 69.1,
+        "decode_window_with_handles": 2.204,
+        "source_speed": 0.92,
+        "frames": 66,
+        "end_approx": 71.124
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 87.23,
+        "decode_window_with_handles": 3.15,
+        "source_speed": 0.99,
+        "frames": 90,
+        "end_approx": 90.2
+      }
+    ],
+    "filter_graph": "[0:v]setpts=(PTS-STARTPTS)/0.95,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=151,setpts=N/(30*TB)[s0];[1:v]setpts=(PTS-STARTPTS)/0.94,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=78,setpts=N/(30*TB)[s1];[2:v]setpts=(PTS-STARTPTS)/0.99,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=78,setpts=N/(30*TB)[s2];[3:v]setpts=(PTS-STARTPTS)/0.88,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=150,setpts=N/(30*TB)[s3];[4:v]setpts=(PTS-STARTPTS)/0.92,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=66,setpts=N/(30*TB)[s4];[5:v]setpts=(PTS-STARTPTS)/0.99,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=90,setpts=N/(30*TB)[s5];[s0][s1][s2][s3][s4][s5]concat=n=6:v=1:a=0[f6];[f6]eq=brightness=-0.066:contrast=1.035:saturation=0.87,colorbalance=rs=-0.019:bs=0.019:rh=0.035:bh=-0.035,ass=v3/09.ass:fontsdir=fonts:shaping=complex,format=yuv420p[v]",
+    "cues": "\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 2,0:00:00.02,0:00:04.97,Type,,0,0,0,,{\\move(540,1382,540,1372,0,480)\\fnCaveat\\fs117\\i0\\fsp0\\1c&HF7FDFF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}sirf ek din mila tha.\nDialogue: 2,0:00:05.38,0:00:07.37,Type,,0,0,0,,{\\move(540,1416,540,1406,0,480)\\fnInstrument Serif\\fs109\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}phir bhi...\nDialogue: 2,0:00:07.43,0:00:10.12,Type,,0,0,0,,{\\move(540,1398,540,1388,0,480)\\fnInstrument Serif\\fs136\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}ishq ho raha\nDialogue: 2,0:00:10.31,0:00:10.81,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs92\\i0\\fsp0\\1c&HDEF6FF&\\fad(90,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&H84D1FF&}ye {\\1c&HE9F9FF&}jo {\\1c&HE9F9FF&}pehle {\\1c&HE9F9FF&}kabhi {\\1c&HE9F9FF&}na {\\1c&HE9F9FF&}hua\nDialogue: 2,0:00:10.81,0:00:11.35,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs92\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}ye {\\1c&H84D1FF&}jo {\\1c&HE9F9FF&}pehle {\\1c&HE9F9FF&}kabhi {\\1c&HE9F9FF&}na {\\1c&HE9F9FF&}hua\nDialogue: 2,0:00:11.35,0:00:12.27,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs92\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}ye {\\1c&HE9F9FF&}jo {\\1c&H84D1FF&}pehle {\\1c&HE9F9FF&}kabhi {\\1c&HE9F9FF&}na {\\1c&HE9F9FF&}hua\nDialogue: 2,0:00:12.27,0:00:13.07,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs92\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}ye {\\1c&HE9F9FF&}jo {\\1c&HE9F9FF&}pehle {\\1c&H84D1FF&}kabhi {\\1c&HE9F9FF&}na {\\1c&HE9F9FF&}hua\nDialogue: 2,0:00:13.07,0:00:13.70,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs92\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}ye {\\1c&HE9F9FF&}jo {\\1c&HE9F9FF&}pehle {\\1c&HE9F9FF&}kabhi {\\1c&H84D1FF&}na {\\1c&HE9F9FF&}hua\nDialogue: 2,0:00:13.70,0:00:15.38,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs92\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,120)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}ye {\\1c&HE9F9FF&}jo {\\1c&HE9F9FF&}pehle {\\1c&HE9F9FF&}kabhi {\\1c&HE9F9FF&}na {\\1c&H84D1FF&}hua\nDialogue: 2,0:00:15.52,0:00:17.56,Type,,0,0,0,,{\\move(540,1447,540,1437,0,480)\\fnInstrument Serif\\fs90\\i1\\fsp0\\1c&HF7FDFF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}lag raha mujhko\nDialogue: 2,0:00:17.64,0:00:20.41,Type,,0,0,0,,{\\move(540,1388,540,1370,0,480)\\fnInstrument Serif\\fs166\\i1\\fsp0\\1c&HDEF6FF&\\fad(110,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}Ishq\nDialogue: 2,0:00:18.25,0:00:20.41,Type,,0,0,0,,{\\move(540,1494.54,540,1484.54,0,480)\\fnInstrument Serif\\fs92.96000000000001\\i0\\fsp2\\1c&HDEF6FF&\\fad(140,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}ho raha\n"
+  },
+  "2": {
+    "inputs": [
+      {
+        "source": "28801183",
+        "in_seconds": 1.6,
+        "decode_window_with_handles": 5.413333333333333,
+        "source_speed": 1.0,
+        "frames": 157,
+        "end_approx": 6.8333
+      },
+      {
+        "source": "REF-012",
+        "in_seconds": 6.27,
+        "decode_window_with_handles": 1.9220000000000002,
+        "source_speed": 0.78,
+        "frames": 67,
+        "end_approx": 8.012
+      },
+      {
+        "source": "REF-012",
+        "in_seconds": 11.92,
+        "decode_window_with_handles": 2.3241666666666667,
+        "source_speed": 0.775,
+        "frames": 83,
+        "end_approx": 14.0642
+      }
+    ],
+    "filter_graph": "[0:v]setpts=(PTS-STARTPTS)/1,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,eq=brightness=-0.11:saturation=0.78,gblur=sigma=32:sigmaV=3:enable='gte(t,5.05)',tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=157,setpts=N/(30*TB)[s0];[1:v]setpts=(PTS-STARTPTS)/0.78,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=67,setpts=N/(30*TB)[s1];[2:v]setpts=(PTS-STARTPTS)/0.775,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=83,setpts=N/(30*TB)[s2];[s0][s1][s2]concat=n=3:v=1:a=0[f3];[f3]eq=contrast=1.045:saturation=0.86:brightness=-0.042,colorbalance=rs=-0.012:bs=0.024:rh=0.025:bh=-0.027,ass=v3/02.ass:fontsdir=fonts:shaping=complex,format=yuv420p[v]",
+    "cues": "\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 2,0:00:00.06,0:00:04.82,Type,,0,0,0,,{\\move(540,524,540,514,0,480)\\fnInstrument Serif\\fs102\\i1\\fsp0\\1c&H191D25&\\fad(210,170)}raasta yaad nahi.\nDialogue: 2,0:00:05.41,0:00:07.37,Type,,0,0,0,,{\\move(540,1257,540,1247,0,480)\\fnCaveat\\fs124\\i0\\fsp0\\1c&HDEF6FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2\\frz4}tum yaad ho.\nDialogue: 2,0:00:07.44,0:00:10.18,Type,,0,0,0,,{\\move(540,1423,540,1405,0,480)\\fnInstrument Serif\\fs172\\i1\\fsp0\\1c&HDEF6FF&\\fad(110,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}Ishq\nDialogue: 2,0:00:08.05,0:00:10.18,Type,,0,0,0,,{\\move(540,1533.68,540,1523.68,0,480)\\fnInstrument Serif\\fs96.32000000000001\\i0\\fsp2\\1c&HDEF6FF&\\fad(140,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}ho raha\n"
+  },
+  "4": {
+    "inputs": [
+      {
+        "source": "REF-010",
+        "in_seconds": 1.08,
+        "decode_window_with_handles": 1.9220000000000002,
+        "source_speed": 0.67,
+        "frames": 78,
+        "end_approx": 2.822
+      },
+      {
+        "source": "REF-010",
+        "in_seconds": 3.08,
+        "decode_window_with_handles": 2.338,
+        "source_speed": 0.83,
+        "frames": 78,
+        "end_approx": 5.238
+      },
+      {
+        "source": "9756926",
+        "in_seconds": 2.3,
+        "decode_window_with_handles": 2.7800000000000002,
+        "source_speed": 1.0,
+        "frames": 78,
+        "end_approx": 4.9
+      },
+      {
+        "source": "28870917",
+        "in_seconds": 4.42,
+        "decode_window_with_handles": 5.213333333333333,
+        "source_speed": 1.0,
+        "frames": 151,
+        "end_approx": 9.4533
+      }
+    ],
+    "filter_graph": "[0:v]crop=iw:170:0:161,setpts=(PTS-STARTPTS)/0.67,fps=30,scale=540:188:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:188:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=78,setpts=N/(30*TB)[s0];[1:v]crop=iw:170:0:161,setpts=(PTS-STARTPTS)/0.83,fps=30,scale=540:188:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:188:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=78,setpts=N/(30*TB)[s1];[s0][s1]vstack=inputs=2[f2];[f2]pad=540:960:0:306:color=0x140f10[f3];[2:v]setpts=(PTS-STARTPTS)/1,fps=30,scale=540:374:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:374:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=78,setpts=N/(30*TB)[s2];[s2]pad=540:960:0:306:color=0x140f10[f5];[3:v]setpts=(PTS-STARTPTS)/1,fps=30,scale=540:374:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:374:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=151,setpts=N/(30*TB)[s3];[s3]pad=540:960:0:306:color=0x140f10[f7];[f3][f5][f7]concat=n=3:v=1:a=0[f8];[f8]eq=contrast=1.045:saturation=0.86:brightness=-0.042,colorbalance=rs=-0.012:bs=0.024:rh=0.025:bh=-0.027,ass=v4/04.ass:fontsdir=fonts:shaping=complex,format=yuv420p[v]",
+    "cues": "\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 2,0:00:00.03,0:00:04.99,Type,,0,0,0,,{\\move(540,342,540,332,0,480)\\fnInstrument Serif\\fs151\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)}pehli nazar\nDialogue: 2,0:00:00.90,0:00:04.99,Type,,0,0,0,,{\\move(540,482,540,472,0,480)\\fnCaveat\\fs99\\i0\\fsp0\\1c&H86D3FF&\\fad(210,170)}mein?\nDialogue: 2,0:00:05.32,0:00:07.37,Type,,0,0,0,,{\\move(540,442,540,432,0,480)\\fnRozha One\\fs113\\i0\\fsp0\\1c&HDEF6FF&\\fad(210,170)}लग रहा मुझको\nDialogue: 2,0:00:07.43,0:00:10.20,Type,,0,0,0,,{\\move(540,345,540,335,0,480)\\fnRozha One\\fs191\\i0\\fsp0\\1c&H86D3FF&\\fad(210,170)}इश्क़\nDialogue: 2,0:00:08.05,0:00:10.20,Type,,0,0,0,,{\\move(540,519,540,509,0,480)\\fnRozha One\\fs97\\i0\\fsp0\\1c&HDEF6FF&\\fad(210,170)}हो रहा\nDialogue: 2,0:00:00.10,0:00:10.20,Type,,0,0,0,,{\\move(540,1471,540,1461,0,480)\\fnMontserrat\\fs35\\i0\\fsp6\\1c&HDEF6FF&\\fad(210,170)}EHSAAS MUSIC\nDialogue: 1,0:00:00.13,0:00:10.15,Type,,0,0,0,,{\\an7\\pos(509,1391)\\p1\\bord0\\shad0\\1c&H86D3FF&\\fscx100\\fscy100\\fad(300,310)\\1a&H50&}m 0 0 l 62 0 62 2 0 2\n"
+  },
+  "5": {
+    "inputs": [
+      {
+        "source": "REF-013",
+        "in_seconds": 1.1,
+        "decode_window_with_handles": 5.4799999999999995,
+        "source_speed": 1.0,
+        "frames": 159,
+        "end_approx": 6.4
+      },
+      {
+        "source": "REF-013",
+        "in_seconds": 1.1,
+        "decode_window_with_handles": 5.4799999999999995,
+        "source_speed": 1.0,
+        "frames": 159,
+        "end_approx": 6.4
+      },
+      {
+        "source": "REF-015",
+        "in_seconds": 7.26,
+        "decode_window_with_handles": 4.718666666666667,
+        "source_speed": 0.92,
+        "frames": 148,
+        "end_approx": 11.7987
+      }
+    ],
+    "filter_graph": "[0:v]crop=iw:448:0:0,setpts=(PTS-STARTPTS)/1,fps=30,scale=540:384:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:384:(iw-ow)*0.5:(ih-oh)*0.87,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=159,setpts=N/(30*TB)[s0];[s0]pad=540:576:0:0:color=0x10171a[f1];[1:v]crop=iw:448:0:512,setpts=(PTS-STARTPTS)/1,fps=30,scale=540:384:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:384:(iw-ow)*0.5:(ih-oh)*0.04,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=159,setpts=N/(30*TB)[s1];[f1][s1]vstack=inputs=2[f3];[2:v]setpts=(PTS-STARTPTS)/0.92,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,eq=brightness=-0.04,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=148,setpts=N/(30*TB)[s2];[f3][s2]concat=n=2:v=1:a=0[f5];[f5]eq=contrast=1.045:saturation=0.86:brightness=-0.042,colorbalance=rs=-0.012:bs=0.024:rh=0.025:bh=-0.027,ass=v2/05.ass:fontsdir=fonts:shaping=complex,format=yuv420p[v]",
+    "cues": "\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 2,0:00:00.04,0:00:04.86,Type,,0,0,0,,{\\move(540,971,540,961,0,480)\\fnCaveat\\fs124\\i0\\fsp0\\1c&HF7FDFF&\\fad(210,170)}thoda aur chalein?\nDialogue: 2,0:00:07.43,0:00:10.16,Type,,0,0,0,,{\\move(540,1280,540,1270,0,480)\\fnInstrument Serif\\fs185\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}Ishq\nDialogue: 2,0:00:08.04,0:00:10.17,Type,,0,0,0,,{\\move(540,1409,540,1399,0,480)\\fnCaveat\\fs88\\i0\\fsp0\\1c&H86D3FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2\\frz5}ho raha\n"
+  },
+  "10": {
+    "inputs": [
+      {
+        "source": "REF-017",
+        "in_seconds": 26.85,
+        "decode_window_with_handles": 2.58,
+        "source_speed": 0.96,
+        "frames": 75,
+        "end_approx": 29.25
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 29.52,
+        "decode_window_with_handles": 2.8125,
+        "source_speed": 0.975,
+        "frames": 81,
+        "end_approx": 32.1525
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 33.59,
+        "decode_window_with_handles": 2.3190000000000004,
+        "source_speed": 0.93,
+        "frames": 69,
+        "end_approx": 35.729
+      },
+      {
+        "source": "REF-017",
+        "in_seconds": 37.84,
+        "decode_window_with_handles": 2.394,
+        "source_speed": 0.81,
+        "frames": 82,
+        "end_approx": 40.054
+      }
+    ],
+    "filter_graph": "[0:v]setpts=(PTS-STARTPTS)/0.96,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=75,setpts=N/(30*TB)[s0];[1:v]setpts=(PTS-STARTPTS)/0.975,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=81,setpts=N/(30*TB)[s1];[2:v]setpts=(PTS-STARTPTS)/0.93,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=69,setpts=N/(30*TB)[s2];[3:v]setpts=(PTS-STARTPTS)/0.81,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=82,setpts=N/(30*TB)[s3];[s0][s1][s2][s3]concat=n=4:v=1:a=0[f4];[f4]eq=brightness=-0.066:contrast=1.035:saturation=0.87,colorbalance=rs=-0.019:bs=0.019:rh=0.035:bh=-0.035,ass=v4/10.ass:fontsdir=fonts:shaping=complex,format=yuv420p[v]",
+    "cues": "\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 2,0:00:00.17,0:00:01.09,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs121\\i0\\fsp0\\1c&HDEF6FF&\\fad(90,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&H84D1FF&}Gulabi {\\1c&HE9F9FF&}samaa\nDialogue: 2,0:00:01.09,0:00:02.62,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs121\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,120)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}Gulabi {\\1c&H84D1FF&}samaa\nDialogue: 2,0:00:02.64,0:00:03.67,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs121\\i0\\fsp0\\1c&HDEF6FF&\\fad(90,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&H84D1FF&}Gulabi {\\1c&HE9F9FF&}aasmaan\nDialogue: 2,0:00:03.67,0:00:05.16,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs121\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,120)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}Gulabi {\\1c&H84D1FF&}aasmaan\nDialogue: 2,0:00:05.23,0:00:06.24,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs111\\i0\\fsp0\\1c&HDEF6FF&\\fad(90,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&H84D1FF&}Gulabi {\\1c&HE9F9FF&}saara {\\1c&HE9F9FF&}jahaan\nDialogue: 2,0:00:06.24,0:00:07.03,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs111\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}Gulabi {\\1c&H84D1FF&}saara {\\1c&HE9F9FF&}jahaan\nDialogue: 2,0:00:07.03,0:00:07.84,Type,,0,0,0,,{\\pos(540,1380)\\fnInstrument Serif\\fs111\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,120)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}Gulabi {\\1c&HE9F9FF&}saara {\\1c&H84D1FF&}jahaan\nDialogue: 2,0:00:07.90,0:00:08.54,Type,,0,0,0,,{\\pos(540,340)\\fnInstrument Serif\\fs127\\i0\\fsp0\\1c&HDEF6FF&\\fad(90,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&H84D1FF&}ho {\\1c&HE9F9FF&}raha {\\1c&HE9F9FF&}hai\nDialogue: 2,0:00:08.54,0:00:09.18,Type,,0,0,0,,{\\pos(540,340)\\fnInstrument Serif\\fs127\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,0)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}ho {\\1c&H84D1FF&}raha {\\1c&HE9F9FF&}hai\nDialogue: 2,0:00:09.18,0:00:10.14,Type,,0,0,0,,{\\pos(540,340)\\fnInstrument Serif\\fs127\\i0\\fsp0\\1c&HDEF6FF&\\fad(0,120)\\bord2.7\\blur5\\3a&H82&\\shad1.2}{\\1c&HE9F9FF&}ho {\\1c&HE9F9FF&}raha {\\1c&H84D1FF&}hai\n"
+  },
+  "3": {
+    "inputs": [
+      {
+        "source": "REF-016",
+        "in_seconds": 3.91,
+        "decode_window_with_handles": 4.680666666666666,
+        "source_speed": 0.86,
+        "frames": 157,
+        "end_approx": 8.4107
+      },
+      {
+        "source": "REF-016",
+        "in_seconds": 10.71,
+        "decode_window_with_handles": 4.7299999999999995,
+        "source_speed": 0.91,
+        "frames": 150,
+        "end_approx": 15.26
+      },
+      {
+        "source": "10756505",
+        "in_seconds": 12.0,
+        "decode_window_with_handles": 5.413333333333333,
+        "source_speed": 1.0,
+        "frames": 157,
+        "end_approx": 17.2333
+      },
+      {
+        "source": "30032743",
+        "in_seconds": 5.6,
+        "decode_window_with_handles": 5.18,
+        "source_speed": 1.0,
+        "frames": 150,
+        "end_approx": 10.6
+      }
+    ],
+    "filter_graph": "[0:v]crop=iw:308:0:300,setpts=(PTS-STARTPTS)/0.86,fps=30,scale=540:360:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:360:(iw-ow)*0.5:(ih-oh)*0.68,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=157,setpts=N/(30*TB)[s0];[1:v]crop=iw:308:0:300,setpts=(PTS-STARTPTS)/0.91,fps=30,scale=540:360:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:360:(iw-ow)*0.5:(ih-oh)*0.54,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=150,setpts=N/(30*TB)[s1];[s0][s1]concat=n=2:v=1:a=0[f2];[2:v]setpts=(PTS-STARTPTS)/1,fps=30,scale=540:360:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:360:(iw-ow)*0.5:(ih-oh)*0.75,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=157,setpts=N/(30*TB)[s2];[3:v]setpts=(PTS-STARTPTS)/1,fps=30,scale=540:360:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:360:(iw-ow)*0.57:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=150,setpts=N/(30*TB)[s3];[s2][s3]concat=n=2:v=1:a=0[f5];[f2]pad=540:600:0:0:color=0x211610[f6];[f6][f5]vstack=inputs=2[f7];[f7]eq=contrast=1.045:saturation=0.86:brightness=-0.042,colorbalance=rs=-0.012:bs=0.024:rh=0.025:bh=-0.027,ass=v2/03.ass:fontsdir=fonts:shaping=complex,format=yuv420p[v]",
+    "cues": "\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 2,0:00:00.03,0:00:05.17,Type,,0,0,0,,{\\move(540,963,540,953,0,480)\\fnInstrument Serif\\fs122\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)}itvaar ki dhoop.\nDialogue: 2,0:00:05.29,0:00:07.34,Type,,0,0,0,,{\\move(540,967,540,957,0,480)\\fnCaveat\\fs124\\i0\\fsp0\\1c&H86D3FF&\\fad(210,170)}aur tum.\nDialogue: 2,0:00:07.43,0:00:10.19,Type,,0,0,0,,{\\move(540,968,540,958,0,480)\\fnInstrument Serif\\fs133\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)}ishq ho raha\nDialogue: 1,0:00:07.48,0:00:10.14,Type,,0,0,0,,{\\an7\\pos(131,948)\\p1\\bord0\\shad0\\1c&H86D3FF&\\fscx50\\fscy50\\fad(300,310)\\blur0.7}m 20 0 b 22 15 24 18 40 20 b 24 22 22 25 20 40 b 18 25 16 22 0 20 b 16 18 18 15 20 0\nDialogue: 1,0:00:07.48,0:00:10.14,Type,,0,0,0,,{\\an7\\pos(929,948)\\p1\\bord0\\shad0\\1c&H86D3FF&\\fscx50\\fscy50\\fad(300,310)\\blur0.7}m 20 0 b 22 15 24 18 40 20 b 24 22 22 25 20 40 b 18 25 16 22 0 20 b 16 18 18 15 20 0\n"
+  },
+  "8": {
+    "inputs": [
+      {
+        "source": "REF-011",
+        "in_seconds": 3.48,
+        "decode_window_with_handles": 1.3186666666666667,
+        "source_speed": 0.56,
+        "frames": 61,
+        "end_approx": 4.6187
+      },
+      {
+        "source": "REF-011",
+        "in_seconds": 6.75,
+        "decode_window_with_handles": 1.1403333333333334,
+        "source_speed": 0.67,
+        "frames": 43,
+        "end_approx": 7.7103
+      },
+      {
+        "source": "REF-011",
+        "in_seconds": 10.5,
+        "decode_window_with_handles": 1.2616666666666665,
+        "source_speed": 0.59,
+        "frames": 55,
+        "end_approx": 11.5817
+      },
+      {
+        "source": "4603941",
+        "in_seconds": 1.0,
+        "decode_window_with_handles": 5.113333333333333,
+        "source_speed": 1.0,
+        "frames": 148,
+        "end_approx": 5.9333
+      }
+    ],
+    "filter_graph": "[0:v]crop=720:364:0:548,setpts=(PTS-STARTPTS)/0.56,fps=30,scale=540:368:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:368:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=61,setpts=N/(30*TB)[s0];[1:v]crop=720:364:0:548,setpts=(PTS-STARTPTS)/0.67,fps=30,scale=540:368:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:368:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=43,setpts=N/(30*TB)[s1];[2:v]crop=720:364:0:548,setpts=(PTS-STARTPTS)/0.59,fps=30,scale=540:368:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:368:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=55,setpts=N/(30*TB)[s2];[s0][s1][s2]concat=n=3:v=1:a=0[f3];[f3]pad=540:960:0:296:color=0x101517[f4];[3:v]setpts=(PTS-STARTPTS)/1,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=148,setpts=N/(30*TB)[s3];[f4][s3]concat=n=2:v=1:a=0[f6];[f6]eq=contrast=1.045:saturation=0.86:brightness=-0.042,colorbalance=rs=-0.012:bs=0.024:rh=0.025:bh=-0.027,ass=v5/08.ass:fontsdir=fonts:shaping=complex,format=yuv420p[v]",
+    "cues": "\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 2,0:00:00.04,0:00:04.97,Type,,0,0,0,,{\\move(540,332,540,322,0,480)\\fnInstrument Serif\\fs125\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)}tumhare saath\nDialogue: 2,0:00:01.17,0:00:04.97,Type,,0,0,0,,{\\move(540,476,540,466,0,480)\\fnCaveat\\fs98\\i0\\fsp0\\1c&H86D3FF&\\fad(210,170)}kahin bhi.\nDialogue: 2,0:00:05.31,0:00:07.39,Type,,0,0,0,,{\\move(540,472,540,462,0,480)\\fnInstrument Serif\\fs116\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}lag raha mujhko\nDialogue: 2,0:00:07.43,0:00:10.19,Type,,0,0,0,,{\\move(540,472,540,462,0,480)\\fnInstrument Serif\\fs164\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}Ishq ho raha\n"
+  },
+  "6": {
+    "inputs": [
+      {
+        "source": "REF-014",
+        "in_seconds": 0.24,
+        "decode_window_with_handles": 5.278333333333332,
+        "source_speed": 0.95,
+        "frames": 161,
+        "end_approx": 5.3383
+      },
+      {
+        "source": "13460566",
+        "in_seconds": 3.4,
+        "decode_window_with_handles": 5.046666666666666,
+        "source_speed": 1.0,
+        "frames": 146,
+        "end_approx": 8.2667
+      }
+    ],
+    "filter_graph": "[0:v]transpose=2,setpts=(PTS-STARTPTS)/0.95,fps=30,scale=540:398:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:398:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=161,setpts=N/(30*TB)[s0];[1:v]setpts=(PTS-STARTPTS)/1,fps=30,scale=540:398:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:398:(iw-ow)*0.5:(ih-oh)*0.585,setsar=1,format=yuv420p,eq=gamma=1.14:brightness=0.064:saturation=1.14,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=146,setpts=N/(30*TB)[s1];[s0][s1]concat=n=2:v=1:a=0[f2];[f2]pad=540:960:0:290:color=0x171416[f3];[f3]eq=contrast=1.045:saturation=0.86:brightness=-0.042,colorbalance=rs=-0.012:bs=0.024:rh=0.025:bh=-0.027,ass=v4/06.ass:fontsdir=fonts:shaping=complex,format=yuv420p[v]",
+    "cues": "\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 2,0:00:00.03,0:00:02.70,Type,,0,0,0,,{\\move(540,339,540,329,0,480)\\fnInstrument Serif\\fs152\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)}Gulabi\nDialogue: 2,0:00:01.04,0:00:02.70,Type,,0,0,0,,{\\move(540,485,540,475,0,480)\\fnInstrument Serif\\fs87\\i0\\fsp0\\1c&H86D3FF&\\fad(210,170)}samaa\nDialogue: 2,0:00:02.76,0:00:05.36,Type,,0,0,0,,{\\move(540,324,540,314,0,480)\\fnRozha One\\fs147\\i0\\fsp0\\1c&H86D3FF&\\fad(210,170)}गुलाबी\nDialogue: 2,0:00:03.62,0:00:05.36,Type,,0,0,0,,{\\move(540,483,540,473,0,480)\\fnRozha One\\fs102\\i0\\fsp0\\1c&HDEF6FF&\\fad(210,170)}आसमाँ\nDialogue: 2,0:00:05.42,0:00:10.12,Type,,0,0,0,,{\\move(540,328,540,318,0,480)\\fnInstrument Serif\\fs162\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)}Gulabi\nDialogue: 2,0:00:06.19,0:00:10.12,Type,,0,0,0,,{\\move(540,483,540,473,0,480)\\fnInstrument Serif\\fs98\\i0\\fsp0\\1c&H86D3FF&\\fad(210,170)}saara jahaan\nDialogue: 2,0:00:07.90,0:00:10.12,Type,,0,0,0,,{\\move(540,1519,540,1509,0,480)\\fnCaveat\\fs112\\i0\\fsp0\\1c&HDEF6FF&\\fad(210,170)}ho raha hai\n"
+  },
+  "7": {
+    "inputs": [
+      {
+        "source": "REF-019",
+        "in_seconds": 7.7,
+        "decode_window_with_handles": 1.9969999999999999,
+        "source_speed": 0.69,
+        "frames": 79,
+        "end_approx": 9.517
+      },
+      {
+        "source": "REF-019",
+        "in_seconds": 2.99,
+        "decode_window_with_handles": 0.6265000000000001,
+        "source_speed": 0.705,
+        "frames": 19,
+        "end_approx": 3.4365
+      },
+      {
+        "source": "REF-019",
+        "in_seconds": 5.25,
+        "decode_window_with_handles": 0.5961000000000001,
+        "source_speed": 0.657,
+        "frames": 19,
+        "end_approx": 5.6661
+      },
+      {
+        "source": "REF-018",
+        "in_seconds": 18.3,
+        "decode_window_with_handles": 0.74,
+        "source_speed": 0.8,
+        "frames": 21,
+        "end_approx": 18.86
+      },
+      {
+        "source": "REF-019",
+        "in_seconds": 10.1,
+        "decode_window_with_handles": 0.6315,
+        "source_speed": 0.645,
+        "frames": 21,
+        "end_approx": 10.5515
+      },
+      {
+        "source": "REF-019",
+        "in_seconds": 12.48,
+        "decode_window_with_handles": 0.5650666666666666,
+        "source_speed": 0.608,
+        "frames": 19,
+        "end_approx": 12.8651
+      },
+      {
+        "source": "REF-019",
+        "in_seconds": 13.41,
+        "decode_window_with_handles": 0.5663333333333334,
+        "source_speed": 0.61,
+        "frames": 19,
+        "end_approx": 13.7963
+      },
+      {
+        "source": "REF-019",
+        "in_seconds": 6.15,
+        "decode_window_with_handles": 0.5853333333333333,
+        "source_speed": 0.64,
+        "frames": 19,
+        "end_approx": 6.5553
+      },
+      {
+        "source": "REF-018",
+        "in_seconds": 12.26,
+        "decode_window_with_handles": 0.6493333333333333,
+        "source_speed": 0.64,
+        "frames": 22,
+        "end_approx": 12.7293
+      },
+      {
+        "source": "REF-018",
+        "in_seconds": 15.5,
+        "decode_window_with_handles": 0.7088000000000001,
+        "source_speed": 0.661,
+        "frames": 24,
+        "end_approx": 16.0288
+      },
+      {
+        "source": "REF-019",
+        "in_seconds": 14.38,
+        "decode_window_with_handles": 1.0875,
+        "source_speed": 0.605,
+        "frames": 45,
+        "end_approx": 15.2875
+      }
+    ],
+    "filter_graph": "[0:v]setpts=(PTS-STARTPTS)/0.69,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=79,setpts=N/(30*TB)[s0];[1:v]setpts=(PTS-STARTPTS)/0.705,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=19,setpts=N/(30*TB)[s1];[2:v]setpts=(PTS-STARTPTS)/0.657,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=19,setpts=N/(30*TB)[s2];[3:v]crop=720:780:0:500,setpts=(PTS-STARTPTS)/0.8,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=21,setpts=N/(30*TB)[s3];[4:v]setpts=(PTS-STARTPTS)/0.645,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=21,setpts=N/(30*TB)[s4];[5:v]setpts=(PTS-STARTPTS)/0.608,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=19,setpts=N/(30*TB)[s5];[6:v]setpts=(PTS-STARTPTS)/0.61,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=19,setpts=N/(30*TB)[s6];[7:v]setpts=(PTS-STARTPTS)/0.64,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=19,setpts=N/(30*TB)[s7];[8:v]crop=720:780:0:500,setpts=(PTS-STARTPTS)/0.64,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=22,setpts=N/(30*TB)[s8];[9:v]crop=720:780:0:500,setpts=(PTS-STARTPTS)/0.661,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=24,setpts=N/(30*TB)[s9];[10:v]setpts=(PTS-STARTPTS)/0.605,fps=30,scale=540:960:force_original_aspect_ratio=increase:force_divisible_by=2:flags=lanczos,crop=540:960:(iw-ow)*0.5:(ih-oh)*0.5,setsar=1,format=yuv420p,tpad=stop_mode=clone:stop_duration=0.18,trim=end_frame=45,setpts=N/(30*TB)[s10];[s0][s1][s2][s3][s4][s5][s6][s7][s8][s9][s10]concat=n=11:v=1:a=0[f11];[f11]eq=contrast=1.045:saturation=0.86:brightness=-0.042,colorbalance=rs=-0.012:bs=0.024:rh=0.025:bh=-0.027,ass=v3/07.ass:fontsdir=fonts:shaping=complex,format=yuv420p[v]",
+    "cues": "\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\nDialogue: 2,0:00:00.04,0:00:02.53,Type,,0,0,0,,{\\move(540,1250,540,1240,0,480)\\fnInstrument Serif\\fs165\\i1\\fsp0\\1c&HDEF6FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}Gulabi\nDialogue: 2,0:00:01.04,0:00:02.53,Type,,0,0,0,,{\\move(540,1393,540,1383,0,480)\\fnInstrument Serif\\fs92\\i0\\fsp0\\1c&HDEF6FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}samaa\nDialogue: 2,0:00:02.64,0:00:05.20,Type,,0,0,0,,{\\move(540,1401,540,1391,0,480)\\fnInstrument Serif\\fs108\\i1\\fsp0\\1c&HF7FDFF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}gulabi aasmaan\nDialogue: 2,0:00:05.36,0:00:07.82,Type,,0,0,0,,{\\move(540,1401,540,1391,0,480)\\fnInstrument Serif\\fs99\\i1\\fsp0\\1c&HF7FDFF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}gulabi saara jahaan\nDialogue: 2,0:00:07.92,0:00:10.18,Type,,0,0,0,,{\\move(540,1360,540,1350,0,480)\\fnCaveat\\fs142\\i0\\fsp0\\1c&HDEF6FF&\\fad(210,170)\\bord2.7\\blur5\\3a&H82&\\shad1.2}ho raha hai\n"
+  }
+}

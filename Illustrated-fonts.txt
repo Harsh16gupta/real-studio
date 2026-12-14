@@ -1,0 +1,9 @@
+dmserifdisplay Version 5.200; ttfautohint (v1.8.3) This Font Software is licensed under the SIL Open Font License, Version 1.1. This licens set()
+bodonimoda Version 2.005 This Font Software is licensed under the SIL Open Font License, Version 1.1. This licens set()
+anton Version 2.116; ttfautohint (v1.8.3) This Font Software is licensed under the SIL Open Font License, Version 1.1. This licens set()
+manrope Version 4.505 This Font Software is licensed under the SIL Open Font License, Version 1.1. This licens set()
+caveat Version 2.000 This Font Software is licensed under the SIL Open Font License, Version 1.1. This licens set()
+dev Version 2.006 This Font Software is licensed under the SIL Open Font License, Version 1.1. This licens set()
+rozhaone Version 1.301;PS 1.0;hotconv 1.0.78;makeotf.lib2.5.61930; ttfautohint (v1.1) -l 7 -r 28 -G 50 -x 13 -D latn -f deva -w G This Font Software is licensed under the SIL Open Font License, Version 1.1. This licens set()
+True
+The empty sets indicate no omissions from the tested character lists. Font binaries and license texts are in the private director/fonts directory. Devanagari uses dev-ofl.txt. No font files embedded in the videos.
