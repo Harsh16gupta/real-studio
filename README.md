@@ -4,6 +4,8 @@
 
 Real Studio is a local music reel studio for Fedora and macOS. The V2 goal is to turn one song into a collection of distinct reels built around its strongest hook. The owner can name a phrase or let the studio recommend one. Sirhaana V1 is the creative baseline.
 
+[Ishq Ho Raha · 20 reels](#ishq-ho-raha--ehsaas-music) · [Sirhaana · 6 reels](#sirhaana--ehsaas-music)
+
 ## Available now
 
 [Browser review](docs/private-access.md) supports private uploads, song auditions, manual trimming, optional lyric timing suggestions and song-only V2 previews with authored sample text. Add a video for manual editing. The [CLI](docs/cli.md) supports multi-shot plans, approved full-resolution exports and silent companions. Private media stays outside Git.
@@ -59,6 +61,16 @@ Both commands share one [song brief](src/real_studio/templates/song.md) and crea
 - [Design system](docs/design-system.md) and [style defaults](configs/styles.toml)
 - [Current status](docs/status.md), [roadmap](docs/roadmap.md) and [next specifications](specs/README.md)
 - [Architecture and storage](docs/architecture.md) and [Codex instructions](AGENTS.md)
+
+## Ishq Ho Raha · EHSAAS MUSIC
+
+[Browse all 20 reels](https://github.com/Harsh16gupta/real-studio/tree/ishq-ho-raha-001) · [Download the campaign ZIP](https://github.com/Harsh16gupta/real-studio/archive/refs/heads/ishq-ho-raha-001.zip)
+
+Start with [Ek phool](https://raw.githubusercontent.com/Harsh16gupta/real-studio/ishq-ho-raha-001/Live-01.mp4) for the flower behind her ear, [Ek din](https://raw.githubusercontent.com/Harsh16gupta/real-studio/ishq-ho-raha-001/Live-09.mp4) for the café scene and goodbye, or [Khidki](https://raw.githubusercontent.com/Harsh16gupta/real-studio/ishq-ho-raha-001/Live-02.mp4) for the transition from the train to the mountains.
+
+The [live-action contact sheet](https://raw.githubusercontent.com/Harsh16gupta/real-studio/ishq-ho-raha-001/Live-Contact.jpg) and [illustrated contact sheet](https://raw.githubusercontent.com/Harsh16gupta/real-studio/ishq-ho-raha-001/Illustrated-Contact.jpg) show the two sets. After extracting the ZIP, open **Live.html** or **Illustrated.html** to play each collection offline. The archive includes silent versions, covers, earlier cuts, captions, source notes and production scripts.
+
+These 540 × 960 review edits run at 30 fps. Music and footage rights remain with their respective owners. The collection grants no permission to reuse third-party material.
 
 ## Sirhaana · EHSAAS MUSIC
 
